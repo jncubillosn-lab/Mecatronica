@@ -114,8 +114,8 @@ const mecanica=leer('datos/programas/mecanica/academico.json');
 const suma={B:0,C:0,L:0,N:0};
 for(const p of mecanica.malla)suma[p.componente]+=p.creditos;
 assert.deepEqual(suma,{B:58,C:86,L:36,N:12});
-assert.equal(mecanica.requisitos.prerrequisitos.length,41);
-assert.equal(new Set(mecanica.requisitos.prerrequisitos.map(r=>r.desde+'|'+r.hasta)).size,41);
+assert.equal(mecanica.requisitos.prerrequisitos.length,43);
+assert.equal(new Set(mecanica.requisitos.prerrequisitos.map(r=>r.desde+'|'+r.hasta)).size,43);
 assert.equal(mecanica.programa.planId,'acuerdo-10-2023');
 const indiceMecanica=new Map(mecanica.malla.map(p=>[p.codigoAsignatura,p.id]));
 const arista=(desde,hasta)=>mecanica.requisitos.prerrequisitos.some(r=>
@@ -128,9 +128,23 @@ assert.deepEqual(mecanica.requisitos.minimosCreditos,[
   {destino:indiceMecanica.get('2017295'),minimo:69,componentes:['C']}
 ]);
 const conocidos=new Set(mecanica.malla.map(p=>p.id));
+const optativas=mecanica.malla.filter(p=>!p.codigoAsignatura&&p.caracter==='opt');
+const termicas=optativas.filter(p=>p.componente==='C');
+const fisicas=optativas.filter(p=>p.componente==='B');
+assert.deepEqual(termicas.map(p=>p.semestre),[7,8]);
+assert.deepEqual(fisicas.map(p=>p.semestre),[3,5]);
+for (const p of termicas){
+  assert.match(p.nota,/Turbomaquinaria/);
+  assert.deepEqual(mecanica.requisitos.prerrequisitos.filter(r=>r.hasta===p.id),[
+    {desde:indiceMecanica.get('2017262'),hasta:p.id,metodo:'Acuerdo 10 de 2023, art. 1'}
+  ]);
+}
+for (const p of fisicas){
+  assert.match(p.nota,/Física de Radiaciones: Matemáticas Básicas/);
+  assert(!mecanica.requisitos.prerrequisitos.some(r=>r.hasta===p.id));
+}
 for(const r of mecanica.requisitos.prerrequisitos){
   assert(conocidos.has(r.desde)&&conocidos.has(r.hasta));
-  assert.equal(r.metodo,'flecha');
 }
 const gruposMecanica=mecanica.oferta.flatMap(a=>a.actividades.flatMap(t=>t.grupos));
 assert.equal(mecanica.procedencia.oferta.periodo,null);

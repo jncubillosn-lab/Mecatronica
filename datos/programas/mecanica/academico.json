@@ -970,7 +970,7 @@
       "creditos": 4,
       "componente": "B",
       "caracter": "opt",
-      "nota": "Posición flexible; no identifica asignatura SIA ni grupo."
+      "nota": "Optativa de Física. Oscilaciones, Ondas y Óptica: Fundamentos de Mecánica y Cálculo Integral. Física Moderna: Ecuaciones Diferenciales. Mecánica de Fluidos: Fundamentos de Mecánica. Física de Radiaciones: Matemáticas Básicas. El Acuerdo 10 marca Fundamentos de Electricidad y Magnetismo (1000017) como obligatorio, con Fundamentos de Mecánica y Cálculo Integral. Su ubicación en la malla está pendiente."
     },
     {
       "id": "mecanica:pos:5:optativa-sin-asignatura-especificada:3",
@@ -980,7 +980,7 @@
       "creditos": 3,
       "componente": "B",
       "caracter": "opt",
-      "nota": "Posición flexible; no identifica asignatura SIA ni grupo."
+      "nota": "Optativa de Física. Oscilaciones, Ondas y Óptica: Fundamentos de Mecánica y Cálculo Integral. Física Moderna: Ecuaciones Diferenciales. Mecánica de Fluidos: Fundamentos de Mecánica. Física de Radiaciones: Matemáticas Básicas."
     },
     {
       "id": "mecanica:pos:7:optativa-sin-asignatura-especificada:4",
@@ -990,7 +990,7 @@
       "creditos": 3,
       "componente": "C",
       "caracter": "opt",
-      "nota": "Posición flexible; no identifica asignatura SIA ni grupo."
+      "nota": "Optativa de Ingeniería Térmica y Fluidos. Plantas Térmicas, Motores de Combustión Interna, Fundamentos de Turbomaquinaria y Termodinámica de Sistemas Energéticos exigen Fundamentos de Transferencia de Calor."
     },
     {
       "id": "mecanica:pos:8:libre-eleccion:5",
@@ -1020,7 +1020,7 @@
       "creditos": 3,
       "componente": "C",
       "caracter": "opt",
-      "nota": "Posición flexible; no identifica asignatura SIA ni grupo."
+      "nota": "Optativa de Ingeniería Térmica y Fluidos. Plantas Térmicas, Motores de Combustión Interna, Fundamentos de Turbomaquinaria y Termodinámica de Sistemas Energéticos exigen Fundamentos de Transferencia de Calor."
     },
     {
       "id": "mecanica:pos:9:libre-eleccion:8",
@@ -1299,6 +1299,16 @@
         "desde": "mecanica:pos:2:1000003",
         "hasta": "mecanica:pos:4:1000007",
         "metodo": "flecha"
+      },
+      {
+        "desde": "mecanica:pos:6:2017262",
+        "hasta": "mecanica:pos:7:optativa-sin-asignatura-especificada:4",
+        "metodo": "Acuerdo 10 de 2023, art. 1"
+      },
+      {
+        "desde": "mecanica:pos:6:2017262",
+        "hasta": "mecanica:pos:8:optativa-sin-asignatura-especificada:7",
+        "metodo": "Acuerdo 10 de 2023, art. 1"
       }
     ],
     "minimosCreditos": [
