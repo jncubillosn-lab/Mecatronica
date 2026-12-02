@@ -1,39 +1,16 @@
-# REQ-C-01 — Requisitos disciplinares de TPI y PAI
+# REQ-C-01 — Mínimos disciplinares de Mecatrónica
 
-**Fecha de adopción:** 8 de noviembre de 2026 · **Versión:** 0.7.3 · **Programa:** Ingeniería Mecatrónica (plan `acuerdo-6-2022`).
+El Consejo de Facultad expidió el Acuerdo 6 de 2022 el 2 de junio de 2022. El Régimen Legal registra la entrada en vigencia ese mismo día. El Acuerdo 9 de 2022 se expidió el 28 de julio y entró en vigencia el 17 de agosto de 2022. Su artículo 1 prorrogó la transición durante 2022-2 y fijó la aplicación de los prerrequisitos del Acuerdo 6 desde 2023-1. [Acuerdo 6](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=100648) · [Acuerdo 9](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=101786)
 
-## Criterio académico explícitamente suministrado
+| Asignatura | Código | Créditos de la asignatura | Créditos aprobados del componente disciplinar (C) |
+|---|---|---:|---:|
+| Taller de Proyectos Interdisciplinarios | 2024045 | 3 | 52 |
+| Proyecto Aplicado de Ingeniería | 2017275 | 4 | 65 |
+| Trabajo de Grado | 2017297 | 6 | 69 |
+| Trabajo de Grado - Asignaturas de Posgrado | 2017298 | 6 | 69 |
 
-| Asignatura | Código SIA | Créditos de la asignatura | Requisito de inscripción |
-|---|---|---:|---|
-| Taller de Proyectos Interdisciplinarios (TPI) | `2024045` | 3 | Haber aprobado **52 créditos del componente disciplinar (C)** |
-| Proyecto Aplicado de Ingeniería (PAI) | `2017275` | 4 | Haber aprobado **65 créditos del componente disciplinar (C)** |
+Ingeniería y Desarrollo Sostenible (2017265) también es prerrequisito de TPI. Los mínimos se guardan por ID de posición en `datos/programas/mecatronica/academico.json`. La posición de Trabajo de Grado registra la opción 2017297. La modalidad 2017298 se documenta aquí porque comparte los seis créditos de Trabajo de Grado.
 
-**Procedencia de esta corrección:** criterio específico proporcionado por la persona responsable de la edición del proyecto en la conversación del 8 de noviembre de 2026. No se atribuye aquí una comprobación independiente del articulado SIA/acuerdo que no se haya realizado.
+La comprobación del mapa suma créditos del componente indicado en los semestres previos de una distribución hipotética. La aprobación efectiva se consulta en la historia académica. Las ediciones personales explícitas se conservan como diferencias por posición y propiedad según [REG-01](REG-01.md).
 
-## Cambio en la fuente estandarizada
-
-Archivo: `datos/academico.json`, **única entrada académica** (ARQ-01).
-
-- `malla[].nota` de TPI y PAI: reemplaza «créditos aprobados del plan» por «créditos aprobados del componente disciplinar (C)».
-- `requisitos.minimosCreditos[]` de PAI: `componentes` pasa de `["B","C","L"]` a `["C"]`; `minimo` continúa en 65.
-- El requisito de TPI ya estaba configurado con `["C"]` y `minimo:52`: **no** se modifica su umbral ni su conjunto de componentes.
-- Se preservan ambos códigos SIA, los créditos de las asignaturas (3 y 4), posiciones, semestres, grupos y relaciones.
-- **Trabajo de Grado permanece sin cambios** (`69` créditos, componentes `["B","C","L"]` en la referencia vigente), pendiente de análisis separado.
-- Tampoco se altera el requisito `70 % Prog.` no modelado todavía.
-
-El motor `PlanCurricular` ya interpreta los componentes de cada requisito como datos; no necesita una regla especial para Mecatrónica. El cálculo de contraste sobre la **distribución curricular de semestres anteriores** ahora contabiliza únicamente créditos C para ambas asignaturas.
-
-## Precisión de interpretación
-
-**«Haber aprobado» no equivale a estar ubicado en un semestre anterior**. Esta aplicación, que no recibe expedientes individuales de aprobación, no puede certificar si una persona cumple el requisito administrativo de inscripción. La vista de Prerrequisitos representa la regla de aprobación y ofrece solo una comprobación hipotética de distribución curricular. No debe mostrarse como verificación de créditos aprobados por un estudiante real.
-
-## Compatibilidad posterior (REG-01, v0.7.4)
-
-Si un escenario antiguo almacena **toda** la colección de requisitos, la referencia puede diferir de sus valores guardados. La corrección general de escenarios [REG-01](REG-01.md) evita que una edición distinta congele PAI en futuros archivos y presenta las reglas ambiguas de archivos anteriores para que el usuario elija por asignatura entre «Usar referencia vigente» y «Conservar guardado», sin perder otros cambios personales. No se agregan excepciones en el motor por PAI.
-
-## Compatibilidad y pruebas
-
-- `tests/requisitos-tpi-pai.js`: verifica identidad SIA, créditos, texto, umbral y componente en la única entrada; el adaptador de lectura; que B/L/N no sustituyan C al evaluar escenarios de prueba, y que Trabajo de Grado quede intacto.
-- `npm test` conserva el conjunto completo de contrato ARQ-01, escenarios personales, filtros, las ocho vistas y la integración.
-- Los escenarios personales actuales se reconstruyen sobre la nueva referencia. Las modificaciones explícitas y previas de requisitos realizadas por una persona en su escenario deben seguir tratándose como **ediciones personales**, no sobrescribirse silenciosamente.
+`tests/requisitos-tpi-pai.js` comprueba los tres mínimos activos y verifica que únicamente se contabilicen créditos disciplinares.

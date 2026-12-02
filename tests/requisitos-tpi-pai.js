@@ -9,7 +9,8 @@ const {PlanCurricular}=require('../js/modelo.js');
 const d=JSON.parse(fs.readFileSync(path.join(__dirname,'../datos/programas/mecatronica/academico.json'),'utf8'));
 const reglas=[
   {nombre:'Taller de Proyectos Interdisciplinarios',id:'mecatronica:pos:taller-de-proyectos-interdisciplinarios',codigo:'2024045',creditos:3,minimo:52},
-  {nombre:'Proyecto Aplicado de Ingeniería',id:'mecatronica:pos:proyecto-aplicado-de-ingenieria',codigo:'2017275',creditos:4,minimo:65}
+  {nombre:'Proyecto Aplicado de Ingeniería',id:'mecatronica:pos:proyecto-aplicado-de-ingenieria',codigo:'2017275',creditos:4,minimo:65},
+  {nombre:'Trabajo de Grado',id:'mecatronica:pos:trabajo-de-grado',codigo:'2017297',creditos:6,minimo:69}
 ];
 const proyeccion=new EntradaAcademica(d).generarEscenarioBase();
 for(const item of reglas){
@@ -32,10 +33,14 @@ for(const item of reglas){
   assert.equal(convertido[1],item.minimo);
   assert.deepEqual(convertido[2],['C']);
 }
-// El tercer mínimo no fue autorizado para modificarlo.
-const grado=d.requisitos.minimosCreditos.find(r=>r.destino==='mecatronica:pos:trabajo-de-grado');
-assert.equal(grado.minimo,69);
-assert.deepEqual(grado.componentes,['B','C','L']);
+const optativasConRequisitosPorAlternativa=[
+  'mecatronica:pos:optativa-fisica-v',
+  'mecatronica:pos:optativa-cs-economicas-vii'
+];
+for (const id of optativasConRequisitosPorAlternativa) {
+  assert(d.malla.find(p=>p.id===id)?.nota);
+  assert(!d.requisitos.prerrequisitos.some(r=>r.hasta===id));
+}
 
 // El cálculo de escenarios curriculares suma únicamente créditos C previos:
 // B/L/N, aunque sumen muchos créditos, no satisfacen el requisito.
@@ -61,4 +66,4 @@ for(const item of reglas){
   assert.equal(despues.total,item.minimo);
   assert.equal(despues.low,false,'La condición se cumple exactamente en su mínimo C');
 }
-console.log('OK: TPI (2024045) 3 cr/52 C; PAI (2017275) 4 cr/65 C, sin cambios de grado.');
+console.log('OK: TPI (2024045) 3 cr/52 C; PAI (2017275) 4 cr/65 C; Trabajo de Grado (2017297) 6 cr/69 C.');

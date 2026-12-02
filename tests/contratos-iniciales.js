@@ -116,8 +116,17 @@ for(const p of mecanica.malla)suma[p.componente]+=p.creditos;
 assert.deepEqual(suma,{B:58,C:86,L:36,N:12});
 assert.equal(mecanica.requisitos.prerrequisitos.length,41);
 assert.equal(new Set(mecanica.requisitos.prerrequisitos.map(r=>r.desde+'|'+r.hasta)).size,41);
-assert.deepEqual(mecanica.requisitos.minimosCreditos,[],
-  'Los porcentajes sin base normativa verificada no son mínimos absolutos');
+assert.equal(mecanica.programa.planId,'acuerdo-10-2023');
+const indiceMecanica=new Map(mecanica.malla.map(p=>[p.codigoAsignatura,p.id]));
+const arista=(desde,hasta)=>mecanica.requisitos.prerrequisitos.some(r=>
+  r.desde===indiceMecanica.get(desde)&&r.hasta===indiceMecanica.get(hasta));
+assert(!arista('1000004-B','1000003-B'));
+assert(arista('1000003-B','1000007-B'));
+assert(arista('1000005-B','1000007-B'));
+assert.deepEqual(mecanica.requisitos.minimosCreditos,[
+  {destino:indiceMecanica.get('2017275'),minimo:65,componentes:['C']},
+  {destino:indiceMecanica.get('2017295'),minimo:69,componentes:['C']}
+]);
 const conocidos=new Set(mecanica.malla.map(p=>p.id));
 for(const r of mecanica.requisitos.prerrequisitos){
   assert(conocidos.has(r.desde)&&conocidos.has(r.hasta));

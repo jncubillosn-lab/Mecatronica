@@ -2,7 +2,7 @@
 
 Cada oferta declara su periodo cuando la fuente lo informa. Véase la [programación departamental 2027-1](#6-programación-departamental-2027-1) para Mecánica y Mecatrónica y la [revisión de agrupaciones de 2026-2](AGRUPACIONES-OFERTA-2026.md) para las ofertas de ese periodo.
 
-**Estado vigente:** 1.1.19. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
+**Estado vigente:** 1.1.20. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
 
 ## 1. Propiedad y ubicación
 
@@ -76,3 +76,22 @@ Mecánica y Mecatrónica incorporan el Excel oficial «Programación 2027-1S Ing
 Una fila por docente puede repetir la misma sesión. El grupo conserva los docentes informados y una franja por día e intervalo, con las aulas en `detalleHorario`. `cuposDisponibles` es la diferencia entre cupo e inscritos al corte del Excel. Las fechas de cada grupo proceden del archivo.
 
 La programación informa actividades y franjas. Se conservaron relaciones explícitas del contrato inmediatamente anterior únicamente cuando coincidían los grupos constituyentes y sus franjas en la nueva programación. Conservar una relación con esos datos mantiene la identidad de sus bloques. Las actividades sin relación respaldada se consultan por separado. TPI (2024045) queda con su único grupo de referencia de lunes y miércoles de 14:00 a 16:00 en las dos carreras. El Excel departamental no informa un horario para TPI en 2027-1.
+
+
+## 7. Vigencia y prerrequisitos de Mecánica y Mecatrónica
+
+| Carrera y norma | Expedición | Entrada en vigencia según Régimen Legal | Aplicación de sus prerrequisitos |
+|---|---|---|---|
+| Mecatrónica · [Acuerdo 6 de 2022](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=100648) | 2 de junio de 2022 | 2 de junio de 2022 | Desde 2023-1 por el Acuerdo 9 |
+| Mecatrónica · [Acuerdo 9 de 2022](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=101786) | 28 de julio de 2022 | 17 de agosto de 2022 | Durante 2022-2 se aplicaron aún los del Acuerdo 18 de 2014 |
+| Mecánica · [Acuerdo 10 de 2023](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=109293) | 26 de octubre de 2023, Acta 31 | 1 de octubre de 2024 | Desde 2025-1S, según su artículo 4 |
+
+El Acuerdo 10 de Mecánica cierra con la fecha del 5 de septiembre de 2024. Se conserva esa fecha como la que figura al pie del acto. Los artículos 4 y 5 distinguen el periodo de transición 2024-2S de la entrada en vigencia por publicación. El 2 de diciembre de 2026 que figura en los PDF consultados es la fecha de impresión.
+
+**Mecatrónica.** El artículo 1 confirma los 52 créditos de C y el prerrequisito de Ingeniería y Desarrollo Sostenible para TPI, los 65 de C para Proyecto Aplicado de Ingeniería y los 69 de C para Trabajo de Grado. La versión del Gestor aplica 69 C a la posición existente (2017297). La modalidad 2017298 comparte ese requisito y los seis créditos del Trabajo de Grado. El contrato conserva los requisitos comunes de las optativas de Informática, Materiales y Procesos y Automatización y Control. En Física y Ciencias Económicas se muestran como nota las condiciones de cada alternativa en las dos casillas genéricas.
+
+**Mecánica.** El artículo 1 fija Álgebra Lineal y Cálculo Integral como prerrequisitos de Ecuaciones Diferenciales. La tabla de Álgebra Lineal carece de requisito. Se cargan los 65 créditos C de Proyecto Aplicado de Ingeniería (2017275) y los 69 créditos C de Trabajo de Grado (2017295). La modalidad 2017296 comparte el umbral de 69 C. Para TPI el artículo 1 enumera 2017276, 47 créditos C e Ingeniería y Desarrollo Sostenible. El Gestor conserva la oferta de referencia asociada al código 2024045, con su vínculo a Ingeniería y Desarrollo Sostenible. La equivalencia de códigos está pendiente y el mínimo de 47 C figura como nota en la casilla, sin activarse como regla de la oferta 2024045.
+
+**Condiciones adicionales.** Ambos acuerdos indican Matemáticas Básicas para Cálculo Diferencial. Se muestra como nota porque la nivelación depende de la clasificación individual, según la [Dirección Nacional de Admisiones](https://admisiones.unal.edu.co/otras-pruebas/examen-final-de-matematicas-basicas/). El 70 % del plan se exige para las asignaturas de profundización y las prácticas especificadas por cada acuerdo. La regla corresponde a esas opciones de libre elección, cuyos créditos y requisitos se consultan en las tablas respectivas del acuerdo. En Mecánica, el Acuerdo 10 marca Fundamentos de Electricidad y Magnetismo (1000017) como obligatorio y exige Fundamentos de Mecánica y Cálculo Integral. La malla gráfica de referencia conserva una casilla flexible de Física y el catálogo capturado tenía otra tipología. La incorporación de esa posición y de las optativas específicas queda pendiente de conciliar la distribución curricular con la Coordinación. Para Física de Radiaciones (2020122) el Acuerdo 10 establece Matemáticas Básicas.
+
+El [programa de Mecánica](https://ingenieria.bogota.unal.edu.co/es/programas-academicos/ingenieria-mecanica/) y el [programa de Mecatrónica](https://ingenieria.bogota.unal.edu.co/es/programas-academicos/ingenieria-mecatronica/) publican sus acuerdos de referencia. La malla gráfica aporta la distribución sugerida por semestre. Las tablas de los acuerdos respaldan los requisitos cotejados en esta sección.

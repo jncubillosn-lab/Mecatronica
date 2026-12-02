@@ -3,7 +3,7 @@
   "programa": {
     "id": "mecanica",
     "nombre": "Ingeniería Mecánica",
-    "planId": "acuerdo-68-2018"
+    "planId": "acuerdo-10-2023"
   },
   "componentes": [
     {
@@ -520,7 +520,7 @@
       "creditos": 4,
       "componente": "B",
       "caracter": "obl",
-      "nota": null
+      "nota": "Prerrequisito normativo: Matemáticas Básicas (1000001), según la condición individual de nivelación."
     },
     {
       "id": "mecanica:pos:1:2015734",
@@ -810,7 +810,7 @@
       "creditos": 3,
       "componente": "C",
       "caracter": "obl",
-      "nota": null
+      "nota": "El Acuerdo 10 de 2023 exige 47 créditos disciplinares para TPI con código 2017276. La referencia de oferta usa 2024045; correspondencia de códigos pendiente."
     },
     {
       "id": "mecanica:pos:7:2015942",
@@ -900,7 +900,7 @@
       "creditos": 4,
       "componente": "C",
       "caracter": "obl",
-      "nota": null
+      "nota": "Requiere 65 créditos aprobados del componente disciplinar (C)"
     },
     {
       "id": "mecanica:pos:10:2017295",
@@ -910,7 +910,7 @@
       "creditos": 6,
       "componente": "C",
       "caracter": "obl",
-      "nota": null
+      "nota": "Requiere 69 créditos aprobados del componente disciplinar (C)"
     },
     {
       "id": "mecanica:pos:0:ingles-i",
@@ -1095,11 +1095,6 @@
   ],
   "requisitos": {
     "prerrequisitos": [
-      {
-        "desde": "mecanica:pos:1:1000004",
-        "hasta": "mecanica:pos:2:1000003",
-        "metodo": "flecha"
-      },
       {
         "desde": "mecanica:pos:1:1000004",
         "hasta": "mecanica:pos:2:1000005",
@@ -1299,9 +1294,29 @@
         "desde": "mecanica:pos:8:2015215",
         "hasta": "mecanica:pos:9:2017261",
         "metodo": "flecha"
+      },
+      {
+        "desde": "mecanica:pos:2:1000003",
+        "hasta": "mecanica:pos:4:1000007",
+        "metodo": "flecha"
       }
     ],
-    "minimosCreditos": []
+    "minimosCreditos": [
+      {
+        "destino": "mecanica:pos:9:2017275",
+        "minimo": 65,
+        "componentes": [
+          "C"
+        ]
+      },
+      {
+        "destino": "mecanica:pos:10:2017295",
+        "minimo": 69,
+        "componentes": [
+          "C"
+        ]
+      }
+    ]
   },
   "oferta": [
     {
@@ -7390,20 +7405,19 @@
       "periodo": null
     },
     "malla": {
-      "descripcion": "Malla curricular del Acuerdo No. 68 de 2018, PDF página 1: 180 créditos (B58/C86/L36) y 12 adicionales de inglés.",
-      "version": "acuerdo-68-2018"
+      "descripcion": "Distribución por semestres de la malla de referencia y requisitos contrastados con el Acuerdo 10 de 2023. El plan exige 180 créditos (B58/C86/L36). El requisito de idioma se registra aparte.",
+      "version": "Acuerdo 10 de 2023"
     },
     "metadatos": {
-      "malla": "MallaCurricular-IngenieraMecnicaUNAL_Ac_86_-18_.pdf",
+      "malla": "Acuerdo 10 de 2023 · expedido 26/10/2023 · vigente 01/10/2024 · prerrequisitos desde 2025-1S.",
       "tipologias": "Malla inicial y Mecanica.txt; diferencias conservadas para revisión.",
       "horarios": "Referencia previa + actualización departamental 2027-1 (20/11/2026). Los horarios conservados de la referencia previa están pendientes de confirmación para 2027-1.",
-      "requisitos": "Condiciones, evidencia y umbrales: data/programas/mecanica/revision-prerrequisitos-2026.json"
+      "requisitos": "Acuerdo 10 de 2023 · cotejo y diferencias pendientes en DAT-01, §7."
     },
     "requisitos": {
-      "descripcion": "41 relaciones explícitas de la malla; 29 corroboradas por alternativas actuales del SIA y 12 documentadas solo en la malla. Se conservan externamente 30 condiciones SIA completas, códigos antiguos y umbrales 55/75/80 sin conversión normativa inventada.",
+      "descripcion": "Prerrequisitos y mínimos para posiciones identificadas, contrastados con el Acuerdo 10 de 2023. DAT-01 registra discrepancias de código y condiciones sin posición propia.",
       "fuentes": [
-        "MallaCurricular-IngenieraMecnicaUNAL_Ac_86_-18_(2).pdf, página 1",
-        "Mecanica horarios(1).txt"
+        "https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=109293"
       ]
     }
   }
