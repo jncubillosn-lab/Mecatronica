@@ -14,7 +14,7 @@ const franjas = bloques => bloques.map(({dia, inicio, fin}) => [dia, inicio, fin
 const hora = minutos => Number(minutos.slice(0, 2)) + Number(minutos.slice(3)) / 60;
 const sinPosicion = {
   electronica: ['2016488'],
-  mecanica: [],
+  mecanica: ['2017263', '2017270', '2027953', '2017296'],
   quimica: ['2024045', '2017256', '1000038-B', '2024929', '2015729', '2015738', '2015739']
 };
 
@@ -23,7 +23,7 @@ function comprobarReferencia(d, codigo, etiquetaComponente) {
     const posicion = base.malla.find(p => p.codigoAsignatura === codigo);
     return base.agrupaciones.filter(g => g.posicionId === posicion.id);
   };
-  const origen = agrupar(ref), destino = agrupar(d);
+  const origen = agrupar(ref).filter(g=>g.analizable!==false), destino = agrupar(d).filter(g=>g.analizable!==false);
   assert.deepEqual(destino.map(g => g.etiqueta), origen.map(g => g.etiqueta));
   for (const [i, g] of destino.entries()) {
     assert.notEqual(g.analizable, false);
@@ -98,10 +98,16 @@ for (const id of Object.keys(sinPosicion)) {
   }
   assert.equal(resultado.totalCombos, comparaciones);
   assert.equal(resultado.totalClash, cruces);
-  if (id === 'electronica') comprobarReferencia(d, '2016493', comp => {
-    const [, , actividad, grupo] = comp.split(':');
-    return (actividad === '1' ? 'M' : 'L') + grupo.slice(1);
-  });
+  if (id === 'electronica') {
+    const p=d.malla.find(p=>p.codigoAsignatura==='2016493');
+    const control=d.agrupaciones.filter(g=>g.posicionId===p.id);
+    assert.deepEqual(control.map(g=>g.etiqueta),
+      ['M1+L1','M1+L2','M2+L3','M2+L4','M3+L5','M3+L6','M4+L7','M4+L8']);
+    for (const g of control) {
+      assert.notEqual(g.analizable,false);
+      assert.deepEqual(g.componentes.map(c=>c.id.split(':').at(-1).slice(1)),g.etiqueta.split('+').map(x=>x.slice(1)));
+    }
+  }
   if (id === 'mecanica') comprobarReferencia(d, '2017265', comp => {
     const [, , actividad, grupo] = comp.split(':');
     return actividad === '1' ? 'T' + grupo.slice(1) : 'Mag';

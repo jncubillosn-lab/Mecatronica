@@ -1,6 +1,6 @@
 # ARQ-01 — Arquitectura de referencia del sistema
 
-> **Estado:** documento rector de arquitectura, principios y requisitos **vigentes** para el corte multicarrera 1.1.17. **La migración ARQ-01 está terminada y cerrada.**
+> **Estado:** documento rector de arquitectura, principios y requisitos **vigentes** para el corte multicarrera 1.1.18. **La migración ARQ-01 está terminada y cerrada.**
 > **Revisión operativa:** 13 de noviembre de 2026. **Antecedente:** ARQ-01 adoptada el 7 de noviembre de 2026 e integrada desde v0.5.0.
 > **Alcance:** Gestor de horarios, aplicación web estática estudiantil **no oficial** para Ingeniería Mecatrónica. El motor se diseña sin reglas fijas de una carrera, la selección de nueve carreras ya existe desde 1.1.0, con ocho contratos académicos preliminares adicionales sin oferta de grupos y Mecatrónica con oferta operativa.  
 > **Propósito:** regresar a **una referencia común** antes de modificar, diagnosticar, limpiar o mantener el sistema. Este documento reúne frontera, flujo efectivo, requisitos, principios, responsabilidades, restricciones y criterios de verificación; no constituye una nueva arquitectura.  
@@ -167,7 +167,7 @@ Se mantienen como necesidades **vigentes**:
 - Un escenario personal de diferencias `escenario-personal/version:1`,
   aplicable sobre futuras referencias. No se interpretan snapshots `{S}`
   ni listas `reqCred` completas creadas durante desarrollo.
-- **Multicarrera:** el motor es independiente de Mecatrónica y el selector permite elegir nueve programas. Los nueve programas ya tienen contratos académicos; los ocho nuevos aún no tienen oferta de grupos ni horarios verificables. No se inventan actividades ni choques.
+- **Multicarrera:** el motor es independiente de Mecatrónica y el selector permite elegir nueve programas. Los nueve programas ya tienen contratos académicos; cinco tienen oferta de grupos y las otras cuatro tienen la malla y el catálogo. No se inventan actividades ni choques.
 - **Resiliencia solicitada:** validar integridad técnica, permitir información
   incompleta y prevenir riesgos sin eliminar defensas por no haber vivido
   incidentes. Valorar su costo solo si se demuestra degradación real.
