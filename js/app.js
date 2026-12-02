@@ -209,6 +209,12 @@ function changes() {
   if (S.params.dists.join() !== S0.params.dists.join()) out.push(['Parámetro', `Distancia entre semestres: ${distNames(S0.params.dists)} → ${distNames(S.params.dists)}`]);
   if (S.params.indirect !== S0.params.indirect) out.push(['Parámetro', `Excluir prerrequisitos indirectos: ${S0.params.indirect ? 'sí' : 'no'} → ${S.params.indirect ? 'sí' : 'no'}`]);
   S.malla.forEach(m => { const o = S0.malla.find(x => x.n === m.n); if (!o) out.push(['Malla', `Asignatura nueva: ${m.n} (sem ${m.s})`]); else { if (o.s !== m.s) out.push(['Semestre', `${m.n}: semestre ${o.s} → ${m.s}`]); if (o.cr !== m.cr) out.push(['Créditos', `${m.n}: ${o.cr} → ${m.cr} créditos`]); if (o.comp !== m.comp) out.push(['Tipología', `${m.n}: ${compName(o.comp)} → ${compName(m.comp)}`]); if (o.car !== m.car) out.push(['Tipología', `${m.n}: ${carName(o.car) || '—'} → ${carName(m.car) || '—'}`]); if ((o.unidad||'') !== (m.unidad||'')) out.push(['Unidad', `${m.n}: ${o.unidad||'Sin información'} → ${m.unidad||'Sin información'}`]); } });
+  for (const m of S.malla) {
+    const opcion = PlanCurricular.optativa(m);
+    if (opcion) out.push(['Optativa', `${m.tituloOptativa}: ${opcion.nombre}`]);
+  }
+  const semestresOrdenados = new Set(S.malla.filter(m => m.orden != null).map(m => m.s));
+  for (const semestre of semestresOrdenados) out.push(['Malla', `Orden personal del semestre ${semestre}`]);
   const pk = p => p.r + ' → ' + p.t;
   const a0 = new Set(S0.pre.map(pk)), a1 = new Set(S.pre.map(pk));
   a1.forEach(k => { if (!a0.has(k)) out.push(['Prerrequisito', `Agregado: ${k}`]); });
@@ -520,6 +526,16 @@ function onAct(act, d, el, ev) {
     case 'm-libres': ui.malla.libres = !ui.malla.libres; return render();
     case 'm-equilibrar': ui.malla.equilibrar = !ui.malla.equilibrar; return render();
     case 'm-sel': ui.malla.sel = ui.malla.sel === d.n ? null : d.n; return render();
+    case 'm-orden': {
+      const plan = planActual(), m = plan.asignatura(ui.malla.sel);
+      if (!m) return;
+      const columna = ordenVisibleMalla(m.s), paso = Number(d.dx);
+      const indice = columna.indexOf(m), destino = columna[indice + paso];
+      if (indice < 0 || !destino || !plan.ubicar(m.n, m.s, destino.n, paso > 0)) return;
+      if (m.comp === idComponenteLibre(S.tipos)) ui.malla.libresFijas.add(m.n);
+      save();
+      return render();
+    }
     case 'm-edges': ui.malla.edges = d.v; return render();
     case 'm-cr': { if (!planActual().ajustarCreditos(ui.malla.sel, +d.dx)) return; return commit(); }
     case 'm-sem': { const m = planActual().asignatura(ui.malla.sel); if (!m) return; const o = m.s; planActual().moverSemestre(m.n, m.s + +d.dx); if (m.comp === idComponenteLibre(S.tipos)) ui.malla.libresFijas.add(m.n); return commit(`${m.n}: semestre ${o} → ${m.s}`); }
@@ -588,6 +604,27 @@ function onChange(k, el) {
     case 'h-ov-add': if (el.value) { ui.hor.ov.push(el.value); } return render();
     case 'm-comp': { const m = planActual().cambiarComponente(ui.malla.sel, el.value); if (!m) return; return commit('Componente de ' + m.n + ': ' + compName(m.comp)); }
     case 'm-car': { const m = planActual().cambiarCaracter(ui.malla.sel, el.value); if (!m) return; return commit('Carácter de ' + m.n + ': ' + (carName(m.car) || 'No aplica')); }
+    case 'm-optativa': {
+      const m = planActual().asignatura(el.dataset.n);
+      if (!m?.optativas?.length) return;
+      const codigo = el.value;
+      const opcion = m.optativas.find(o => o.codigo === codigo);
+      if (codigo && (!opcion || S.malla.some(p => p !== m && p.optativa === codigo))) {
+        render();
+        return toast('Esa optativa ya está elegida o no está disponible para esta casilla.');
+      }
+      if (opcion?.prerrequisitos.some(id => {
+        const requisito = S.malla.find(p => p.idPos === id);
+        return requisito && wouldCycle(S, requisito.n, m.n);
+      })) {
+        render();
+        return toast('Esta optativa formaría un ciclo con los prerrequisitos del escenario.');
+      }
+      if (opcion) m.optativa = codigo;
+      else delete m.optativa;
+      ui.malla.sel = m.n;
+      return commit();
+    }
     case 'm-addreq': if (el.value) { S.pre.push({ r: el.value, t: ui.malla.sel, m: 'agregado' }); return commit(`Agregado: ${el.value} → ${ui.malla.sel}`); } return;
     case 'm-addopen': if (el.value) { S.pre.push({ r: ui.malla.sel, t: el.value, m: 'agregado' }); return commit(`Agregado: ${ui.malla.sel} → ${el.value}`); } return;
     case 'import-file': {
@@ -627,15 +664,39 @@ window.addEventListener('resize', () => { if (ui.page === 'malla') drawEdges(); 
 /* ---- arrastrar y soltar: bloques de horario y asignaturas de la malla ---- */
 let dragData = null;
 document.addEventListener('dragstart', e => {
+  if (e.target.closest?.('select')) return;
   const b = e.target.closest && e.target.closest('.hb[data-bid]'), c = e.target.closest && e.target.closest('.mcard[data-n]');
   if (b) { dragData = { t: 'b', id: +b.dataset.bid }; b.classList.add('dragging'); } else if (c) { dragData = { t: 'c', n: c.dataset.n }; c.classList.add('dragging'); } else return;
   try { e.dataTransfer.setData('text/plain', 'x'); e.dataTransfer.effectAllowed = 'move'; } catch (er) { }
 });
-document.addEventListener('dragend', () => { dragData = null; $$('.dragging,.drop').forEach(x => x.classList.remove('dragging', 'drop')); });
+const clasesArrastre = ['drop','malla-insercion-antes','malla-insercion-despues'];
+function limpiarArrastre() {
+  $$('.dragging,.drop,.malla-insercion-antes,.malla-insercion-despues').forEach(x =>
+    x.classList.remove('dragging', ...clasesArrastre));
+}
+/** La mitad de la tarjeta indica si la inserción es anterior o posterior. */
+function destinoMalla(e, columna) {
+  const tarjeta = e.target.closest('.mcard-opciones') || e.target.closest('.mcard[data-n]');
+  if (!tarjeta || !columna.contains(tarjeta)) return { tarjeta:null, despues:true };
+  const rect = tarjeta.getBoundingClientRect();
+  return { tarjeta, despues:e.clientY > rect.top + rect.height / 2 };
+}
+document.addEventListener('dragend', () => { dragData = null; limpiarArrastre(); });
 document.addEventListener('dragover', e => {
   if (!dragData) return;
+  $$('.drop,.malla-insercion-antes,.malla-insercion-despues').forEach(el => el.classList.remove(...clasesArrastre));
   const t = dragData.t === 'b' ? e.target.closest('.hc') : e.target.closest('.mcol');
-  if (!t) return; e.preventDefault(); $$('.drop').forEach(x => x !== t && x.classList.remove('drop')); t.classList.add('drop');
+  if (!t) return;
+  e.preventDefault();
+  if (dragData.t === 'c') {
+    const { tarjeta, despues } = destinoMalla(e,t);
+    if (tarjeta) {
+      if (tarjeta.dataset.n !== dragData.n)
+        tarjeta.classList.add(despues ? 'malla-insercion-despues' : 'malla-insercion-antes');
+      return;
+    }
+  }
+  t.classList.add('drop');
 });
 document.addEventListener('drop', e => {
   if (!dragData) return;
@@ -647,11 +708,18 @@ document.addEventListener('drop', e => {
     commit(`${b.c}: ${old} → ${fmtB(b)}`);
   } else {
     const col = e.target.closest('.mcol'); if (!col) return; e.preventDefault();
-    const m = planActual().asignatura(dragData.n), ns = +col.dataset.sem; dragData = null;
-    if (!m) return render();
+    const { tarjeta, despues } = destinoMalla(e,col);
+    const plan = planActual(), m = plan.asignatura(dragData.n), ns = Number(col.dataset.sem);
+    dragData = null;
+    limpiarArrastre();
+    if (!m) return;
+    ui.malla.sel = m.n;
+    const antes = m.s;
+    if (!plan.ubicar(m.n, ns, tarjeta?.dataset.n, despues)) return render();
     if (m.comp === idComponenteLibre(S.tipos)) ui.malla.libresFijas.add(m.n);
-    if (m.s === ns) { ui.malla.sel = m.n; return render(); }
-    const o = m.s; planActual().moverSemestre(m.n, ns); ui.malla.sel = m.n; commit(`${m.n}: semestre ${o} → ${m.s}`);
+    if (m.s !== antes) return commit(`${tituloMalla(m)}: semestre ${antes} → ${m.s}`);
+    save();
+    render();
   }
 });
 

@@ -54,6 +54,23 @@ class EntradaAcademica {
    */
   generarEscenarioBase() {
     const d = this.datos, nombreDe = id => this.posiciones.get(id)?.nombre || null;
+    const opcionesDe = p => {
+      if (p.optativas == null) return null;
+      if (!Array.isArray(p.optativas) || p.codigoAsignatura || p.caracter !== 'opt')
+        throw new Error('Alternativas inválidas para ' + p.id);
+      const codigos = new Set();
+      return p.optativas.map(o => {
+        if (!o || typeof o.codigo !== 'string' || !o.codigo.trim() ||
+            typeof o.nombre !== 'string' || !o.nombre.trim() || codigos.has(o.codigo) ||
+            (o.creditos != null && (!Number.isFinite(o.creditos) || o.creditos < 0)) ||
+            !Array.isArray(o.prerrequisitos) ||
+            o.prerrequisitos.some(id => id === p.id || !nombreDe(id)))
+          throw new Error('Alternativa o prerrequisito inválido para ' + p.id);
+        codigos.add(o.codigo);
+        return { codigo:o.codigo, nombre:o.nombre, creditos:o.creditos ?? null,
+          prerrequisitos:[...new Set(o.prerrequisitos)], nota:typeof o.nota === 'string' ? o.nota : '' };
+      });
+    };
     // Una relación presente pero mal referenciada es un error de integridad,
     // NO un dato académico ausente. Nunca omitirla silenciosamente.
     const nombreRequisito = (id, descripcion) => {
@@ -121,7 +138,7 @@ class EntradaAcademica {
     // disco ni se consulta como una fuente académica independiente.
     const raw = {
       programa: { ...d.programa },
-      malla: d.malla.map(p => [p.nombre, p.semestre, p.nota || '', p.creditos ?? null, p.componente || '', p.caracter || '', p.id]),
+      malla: d.malla.map(p => [p.nombre, p.semestre, p.nota || '', p.creditos ?? null, p.componente || '', p.caracter || '', p.id, opcionesDe(p), p.tituloOptativa]),
       componentes: (d.componentes || []).map(c => [c.id, c.nombre, c.enPlan]),
       caracteres: (d.caracteres || []).map(c => [c.id, c.nombre]),
       reqCred: (req.minimosCreditos || []).map(r => [

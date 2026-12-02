@@ -970,7 +970,42 @@
       "creditos": 4,
       "componente": "B",
       "caracter": "opt",
-      "nota": "Optativa de Física. Oscilaciones, Ondas y Óptica: Fundamentos de Mecánica y Cálculo Integral. Física Moderna: Ecuaciones Diferenciales. Mecánica de Fluidos: Fundamentos de Mecánica. Física de Radiaciones: Matemáticas Básicas. El Acuerdo 10 marca Fundamentos de Electricidad y Magnetismo (1000017) como obligatorio, con Fundamentos de Mecánica y Cálculo Integral. Su ubicación en la malla está pendiente."
+      "nota": "Optativa de Física. Oscilaciones, Ondas y Óptica: Fundamentos de Mecánica y Cálculo Integral. Física Moderna: Ecuaciones Diferenciales. Mecánica de Fluidos: Fundamentos de Mecánica. Física de Radiaciones: Matemáticas Básicas. El Acuerdo 10 marca Fundamentos de Electricidad y Magnetismo (1000017) como obligatorio, con Fundamentos de Mecánica y Cálculo Integral. Su ubicación en la malla está pendiente.",
+      "tituloOptativa": "Optativa de Física",
+      "optativas": [
+        {
+          "codigo": "1000020",
+          "nombre": "Fundamentos de Oscilaciones, Ondas y Óptica",
+          "creditos": 4,
+          "prerrequisitos": [
+            "mecanica:pos:2:1000019",
+            "mecanica:pos:2:1000005"
+          ]
+        },
+        {
+          "codigo": "1000018",
+          "nombre": "Fundamentos de Física Moderna",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:4:1000007"
+          ]
+        },
+        {
+          "codigo": "1000021",
+          "nombre": "Fundamentos de Mecánica de Fluidos",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:2:1000019"
+          ]
+        },
+        {
+          "codigo": "2020122",
+          "nombre": "Física de Radiaciones",
+          "creditos": 3,
+          "prerrequisitos": [],
+          "nota": "Matemáticas Básicas (1000001), según la clasificación individual de nivelación."
+        }
+      ]
     },
     {
       "id": "mecanica:pos:5:optativa-sin-asignatura-especificada:3",
@@ -980,7 +1015,42 @@
       "creditos": 3,
       "componente": "B",
       "caracter": "opt",
-      "nota": "Optativa de Física. Oscilaciones, Ondas y Óptica: Fundamentos de Mecánica y Cálculo Integral. Física Moderna: Ecuaciones Diferenciales. Mecánica de Fluidos: Fundamentos de Mecánica. Física de Radiaciones: Matemáticas Básicas."
+      "nota": "Optativa de Física. Oscilaciones, Ondas y Óptica: Fundamentos de Mecánica y Cálculo Integral. Física Moderna: Ecuaciones Diferenciales. Mecánica de Fluidos: Fundamentos de Mecánica. Física de Radiaciones: Matemáticas Básicas.",
+      "tituloOptativa": "Optativa de Física",
+      "optativas": [
+        {
+          "codigo": "1000020",
+          "nombre": "Fundamentos de Oscilaciones, Ondas y Óptica",
+          "creditos": 4,
+          "prerrequisitos": [
+            "mecanica:pos:2:1000019",
+            "mecanica:pos:2:1000005"
+          ]
+        },
+        {
+          "codigo": "1000018",
+          "nombre": "Fundamentos de Física Moderna",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:4:1000007"
+          ]
+        },
+        {
+          "codigo": "1000021",
+          "nombre": "Fundamentos de Mecánica de Fluidos",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:2:1000019"
+          ]
+        },
+        {
+          "codigo": "2020122",
+          "nombre": "Física de Radiaciones",
+          "creditos": 3,
+          "prerrequisitos": [],
+          "nota": "Matemáticas Básicas (1000001), según la clasificación individual de nivelación."
+        }
+      ]
     },
     {
       "id": "mecanica:pos:7:optativa-sin-asignatura-especificada:4",
@@ -990,7 +1060,42 @@
       "creditos": 3,
       "componente": "C",
       "caracter": "opt",
-      "nota": "Optativa de Ingeniería Térmica y Fluidos. Plantas Térmicas, Motores de Combustión Interna, Fundamentos de Turbomaquinaria y Termodinámica de Sistemas Energéticos exigen Fundamentos de Transferencia de Calor."
+      "nota": "Optativa de Ingeniería Térmica y Fluidos. Plantas Térmicas, Motores de Combustión Interna, Fundamentos de Turbomaquinaria y Termodinámica de Sistemas Energéticos exigen Fundamentos de Transferencia de Calor.",
+      "tituloOptativa": "Optativa de Térmica y Fluidos",
+      "optativas": [
+        {
+          "codigo": "2017270",
+          "nombre": "Plantas Térmicas",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        },
+        {
+          "codigo": "2017269",
+          "nombre": "Motores de Combustión Interna",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        },
+        {
+          "codigo": "2017263",
+          "nombre": "Fundamentos de Turbomaquinaria",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        },
+        {
+          "codigo": "2027953",
+          "nombre": "Termodinámica de Sistemas Energéticos",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        }
+      ]
     },
     {
       "id": "mecanica:pos:8:libre-eleccion:5",
@@ -1020,7 +1125,42 @@
       "creditos": 3,
       "componente": "C",
       "caracter": "opt",
-      "nota": "Optativa de Ingeniería Térmica y Fluidos. Plantas Térmicas, Motores de Combustión Interna, Fundamentos de Turbomaquinaria y Termodinámica de Sistemas Energéticos exigen Fundamentos de Transferencia de Calor."
+      "nota": "Optativa de Ingeniería Térmica y Fluidos. Plantas Térmicas, Motores de Combustión Interna, Fundamentos de Turbomaquinaria y Termodinámica de Sistemas Energéticos exigen Fundamentos de Transferencia de Calor.",
+      "tituloOptativa": "Optativa de Térmica y Fluidos",
+      "optativas": [
+        {
+          "codigo": "2017270",
+          "nombre": "Plantas Térmicas",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        },
+        {
+          "codigo": "2017269",
+          "nombre": "Motores de Combustión Interna",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        },
+        {
+          "codigo": "2017263",
+          "nombre": "Fundamentos de Turbomaquinaria",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        },
+        {
+          "codigo": "2027953",
+          "nombre": "Termodinámica de Sistemas Energéticos",
+          "creditos": 3,
+          "prerrequisitos": [
+            "mecanica:pos:6:2017262"
+          ]
+        }
+      ]
     },
     {
       "id": "mecanica:pos:9:libre-eleccion:8",

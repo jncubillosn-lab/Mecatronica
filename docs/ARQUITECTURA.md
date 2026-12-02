@@ -1,6 +1,6 @@
 # ARQ-01 — Arquitectura de referencia del sistema
 
-> **Estado:** documento rector de arquitectura, principios y requisitos **vigentes** para el corte multicarrera 1.1.21. **La migración ARQ-01 está terminada y cerrada.**
+> **Estado:** documento rector de arquitectura, principios y requisitos **vigentes** para el corte multicarrera 1.1.22. **La migración ARQ-01 está terminada y cerrada.**
 > **Revisión operativa:** 13 de noviembre de 2026. **Antecedente:** ARQ-01 adoptada el 7 de noviembre de 2026 e integrada desde v0.5.0.
 > **Alcance:** Gestor de horarios, aplicación web estática estudiantil **no oficial** para Ingeniería Mecatrónica. El motor se diseña sin reglas fijas de una carrera, la selección de nueve carreras ya existe desde 1.1.0, con ocho contratos académicos preliminares adicionales sin oferta de grupos y Mecatrónica con oferta operativa.  
 > **Propósito:** regresar a **una referencia común** antes de modificar, diagnosticar, limpiar o mantener el sistema. Este documento reúne frontera, flujo efectivo, requisitos, principios, responsabilidades, restricciones y criterios de verificación; no constituye una nueva arquitectura.  
@@ -77,7 +77,7 @@ No son obligatorias las **cantidades** de registros: una colección puede estar 
 | `programa` | Identifica programa y plan | Los identificadores se definen en los datos; no en funciones |
 | `componentes` y `caracteres` | Componentes del plan, inclusión en créditos y caracteres curriculares | Configurables; no se fijan B/C/N ni otros valores institucionales en el motor |
 | `catalogo` | Asignaturas institucionales, código, nombre, créditos, tipología y texto cuando exista | No depende de que el curso aparezca en la malla u oferta |
-| `malla` | Posiciones curriculares, semestre, componente y carácter | Una posición puede representar una optativa genérica y no tener código de asignatura |
+| `malla` | Posiciones curriculares, semestre, componente y carácter | Una posición genérica puede tener `tituloOptativa` y una lista opcional `optativas` con código, nombre, créditos, IDs de prerrequisitos y nota si aplica |
 | `requisitos` | Relaciones y mínimos de créditos definidos para un plan | No se copian automáticamente a otros planes; se expresa qué componentes cuentan |
 | `oferta` | Oferta por periodo, actividades, grupos y bloques horarios | Se preservan los grupos aunque no tengan bloques |
 | `agrupaciones` | Relaciones de grupos por actividad y su elegibilidad para el análisis | `analizable: false` conserva la agrupación como información sin incorporarla a cálculos; ausente equivale a `true` |
@@ -297,7 +297,7 @@ Esta sección define **qué debe hacer el programa y qué no puede presumir**. U
 | RF-06 | **Interferencias y proximidad curricular** | Comparar grupos y bloques reales, distinguir requisitos directos/indirectos y filtros de distancia; ofrecer resultados, matriz, detalle y CSV coherentes con la misma consulta. |
 | RF-07 | **Ocho páginas existentes** | Inicio, Interferencias, Asignaturas, Grupos, Horarios, Mapa de calor, Demanda y Prerrequisitos, con navegación y detalles sin pérdidas al filtrar. |
 | RF-08 | **Filtros no destructivos** | Componentes comparables desde el contrato y unidad responsable opcional en las ocho páginas. La selección no borra ni altera escenario, datos o exportación personal. |
-| RF-09 | **Edición de escenarios** | Seleccionar y modificar grupos, bloques, semestre, créditos, componente, carácter y relaciones; separar esas operaciones de `S0` y de `ui`. |
+| RF-09 | **Edición de escenarios** | Seleccionar y modificar grupos, bloques, semestre, orden de la malla, optativa elegida, créditos, componente, carácter y relaciones; separar esas operaciones de `S0` y de `ui`. |
 | RF-10 | **Guardar, importar, exportar y restablecer** | Persistir diferencias personales del formato vigente, aplicarlas sobre S0 y permitir retorno explícito a la referencia. No exigir archivos de desarrollo anteriores. |
 | RF-11 | **Requisitos académicos configurables** | Leer relaciones y mínimos por posición/componente del contrato. La simulación por semestres no certifica materias o créditos aprobados de un estudiante real. |
 | RF-12 | **Unidad responsable opcional** | Permitir anotar departamento o facultad por posición y filtrar por ese valor; ausencia por defecto, sin inferir desde nombre del profesor. |

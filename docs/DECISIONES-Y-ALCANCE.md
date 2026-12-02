@@ -1,7 +1,7 @@
 # DEC-01 — Decisiones, alcance y criterios de conservación
 
 **Estado:** acuerdos adoptados para el desarrollo de Gestor de horarios · Mecatrónica.  
-**Revisión de vigencia:** 18 de noviembre de 2026, versión 1.1.21. Esta tabla recoge reglas aplicables, no fases o propuestas históricas.
+**Revisión de vigencia:** 18 de noviembre de 2026, versión 1.1.22. Esta tabla recoge reglas aplicables, no fases o propuestas históricas.
 **Documento superior:** [ARQ-01](ARQUITECTURA.md).  
 **Estado del código y publicación:** [ESTADO-Y-PUBLICACION.md](ESTADO-Y-PUBLICACION.md).
 
@@ -51,6 +51,10 @@ La aplicación web ayuda a consultar el plan curricular, sus requisitos y la ofe
 
 La selección por componente conserva «Sin clasificar» sin mutar los datos. Un escenario importado exige validar programa e IDs antes de sustituir el estado; el semestre 0 no se convierte en un semestre de carrera. La ausencia legítima de grupos y de horarios no autoriza inventar datos.
 
+### Selección y orden en Prerrequisitos
+
+**2 de diciembre de 2026.** A solicitud del responsable del Gestor, las posiciones con alternativas documentadas permiten elegir una asignatura para simular sus créditos y prerrequisitos. Cualquier tarjeta curricular real puede reordenarse dentro del semestre o moverse a otro. La elección y el orden se guardan por posición en el escenario personal.
+
 ## 3. Distinciones que no pueden perderse
 
 - **Dato académico registrado** no equivale a **agrupación elegible para el análisis**. Una exclusión analítica no es una eliminación de datos.
@@ -59,7 +63,7 @@ La selección por componente conserva «Sin clasificar» sin mutar los datos. Un
 - **Tipología institucional** no equivale necesariamente a **componente curricular**: por ejemplo, Inglés puede conservar tipología institucional `E` mientras pertenece al componente `N` del plan.
 - **Selección de componentes para consulta** no equivale a **modificación del escenario**. Los filtros no alteran ni eliminan datos.
 - **Mapa de calor de grupos** no equivale a aulas ocupadas, estudiantes matriculados ni disponibilidad real de salones.
-- **Versión del contrato** (`versionEsquema: 1`), **versión del archivo de escenario personal** (`version: 1`) y **versión pública del sitio** (`1.1.21` en la entrega actual) son números independientes.
+- **Versión del contrato** (`versionEsquema: 1`), **versión del archivo de escenario personal** (`version: 1`) y **versión pública del sitio** (`1.1.22` en la entrega actual) son números independientes.
 
 ## 4. Qué constituye un problema y qué no
 
@@ -82,4 +86,4 @@ Para nuevas decisiones añadir identificador, fecha, motivo, impacto sobre datos
 
 Mecánica y Mecatrónica conservan la oferta de referencia para los códigos no cubiertos por la programación departamental 2027-1. Cada oferta conserva su periodo cuando consta. Electrónica, Industrial y Química disponen de oferta de 2026-2; las otras cuatro carreras no cuentan con horarios cargados. `oferta` conserva la información documental y `agrupaciones` define la proyección y analizabilidad de grupos. Las combinaciones de actividades deben estar respaldadas por el contrato académico, no por coincidencias de números o nombres. Los grupos informativos `analizable:false` se muestran como «solo consulta».
 
-En Química y Electrónica, TPI (`2024045`) tiene únicamente el grupo G1, lunes y miércoles de 14:00 a 16:00 en 2026-2. Mecánica y Mecatrónica conservan su grupo de referencia de TPI, pendiente de confirmación en la oferta 2027-1. En Electrónica, los grupos multiactividad se rigen por las asociaciones verificadas de la versión 1.1.21; no se sustituyen por los recuentos o reconstrucciones de versiones anteriores. Véase [cobertura vigente](AGRUPACIONES-OFERTA-2026.md).
+En Química y Electrónica, TPI (`2024045`) tiene únicamente el grupo G1, lunes y miércoles de 14:00 a 16:00 en 2026-2. Mecánica y Mecatrónica conservan su grupo de referencia de TPI, pendiente de confirmación en la oferta 2027-1. En Electrónica, los grupos multiactividad se rigen por las asociaciones verificadas de la versión 1.1.22; no se sustituyen por los recuentos o reconstrucciones de versiones anteriores. Véase [cobertura vigente](AGRUPACIONES-OFERTA-2026.md).

@@ -68,9 +68,9 @@ class EscenarioPersonal {
       const b=bm.get(m.idPos || m.n);
       if (!b) { out.malla.push({nombre:m.n,posicionId:m.idPos||null,nueva:EscenarioPersonal.copia(m)}); continue; }
       const valores={};
-      for(const k of ['s','cr','comp','car','nota']){
-        const actual=m[k];
-        const baseValor=b[k];
+      for(const k of ['s','cr','comp','car','nota','optativa','orden']){
+        const actual=m[k] ?? null;
+        const baseValor=b[k] ?? null;
         if(JSON.stringify(actual)!==JSON.stringify(baseValor))valores[k]=actual;
       }
       if((m.unidad||'')!==(b.unidad||''))valores.unidad=m.unidad||'';
@@ -153,9 +153,12 @@ class EscenarioPersonal {
       // El nombre solo identifica posiciones personales que no tienen ID.
       const m=s.malla.find(x=>r.posicionId ? x.idPos===r.posicionId : !x.idPos&&x.n===r.nombre);
       if(m){
-        EscenarioPersonal.asignarValores(m,r.valores||{},['s','cr','comp','car','nota','unidad']);
+        EscenarioPersonal.asignarValores(m,r.valores||{},['s','cr','comp','car','nota','unidad','optativa','orden']);
       }
-      else if(r.nueva)s.malla.push(EscenarioPersonal.copia(r.nueva));
+      else if(r.nueva) {
+        if (r.nueva.optativas != null) throw new Error('El escenario personal no incorpora listas de optativas');
+        s.malla.push(EscenarioPersonal.copia(r.nueva));
+      }
     }
     const pre=cambios.pre || {};
     const indicePos=EscenarioPersonal.indicePosiciones(s), quitarPre=new Set(pre.quitar||[]);
@@ -249,7 +252,7 @@ class EscenarioPersonal {
           .some(t => !t || !texto(t.id) || !texto(t.nombre)) ||
         estado.tipos.componentes.some(t => t.enPlan != null && typeof t.enPlan !== 'boolean')))
       throw new Error('Clasificaciones de escenario inválidas');
-    const posiciones = new Map(), nombres = new Set();
+    const posiciones = new Map(), nombres = new Set(), elegidas = new Set();
     for (const m of estado.malla) {
       // Ausencia no equivale a cero ni autoriza completar un semestre/crédito.
       // Un texto donde se necesita un número es un error técnico del archivo.
@@ -263,6 +266,19 @@ class EscenarioPersonal {
         posiciones.set(m.idPos,m);
       }
       nombres.add(m.n);
+      if (m.orden != null && (!Number.isSafeInteger(m.orden) || m.orden < 0))
+        throw new Error('Orden curricular inválido');
+      if (m.optativa != null) {
+        if (!texto(m.optativa)) throw new Error('Código de optativa inválido');
+        if (!m.optativas?.some(o => o.codigo === m.optativa)) {
+          // Una lista institucional actualizada puede retirar una opción
+          // guardada; el resto de las diferencias sigue siendo aplicable.
+          delete m.optativa;
+        } else {
+          if (elegidas.has(m.optativa)) throw new Error('Optativa repetida en el escenario');
+          elegidas.add(m.optativa);
+        }
+      }
       if(m.unidad!=null && (typeof m.unidad!=='string' || m.unidad.length>180))
         throw new Error('Unidad académica inválida en el escenario');
     }
