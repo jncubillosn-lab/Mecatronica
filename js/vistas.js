@@ -740,8 +740,8 @@ function mallaSide(n, L) {
       <span class="stepper"><button id="m-orden-subir" data-act="m-orden" data-dx="-1" aria-label="Subir tarjeta" ${indice < 1 ? 'disabled' : ''}>↑</button>
       <button id="m-orden-bajar" data-act="m-orden" data-dx="1" aria-label="Bajar tarjeta" ${indice < 0 || indice === columna.length - 1 ? 'disabled' : ''}>↓</button></span>
     </div>
-    ${optativa?.nota ? `<p class="hint">${esc(optativa.nota)}</p>` : !optativa && m.optativas?.length && m.nota ? `<p class="hint">${esc(m.nota)}</p>` : ''}
-    ${creditRequirementNote(m)}
+    ${optativa?.nota ? `<p class="hint">${esc(optativa.nota)}</p>` : ''}
+    ${creditRequirementNote(m.optativas?.length ? {...m,nota:''} : m)}
     <div><div class="lab" style="margin-bottom:6px">Requiere (directos)</div><div class="rel">${rel(dirIn, 'in', 'r')}</div>
       <select data-chg="m-addreq" aria-label="Agregar requisito" style="margin-top:6px;width:100%"><option value="">+ Agregar requisito…</option>${optsReq.map(c => `<option value="${esc(c.n)}">${esc(c.n)} (sem ${c.s})</option>`).join('')}</select>
       ${indUp.length ? `<div class="hint" style="margin-top:6px">Indirectos: ${indUp.map(esc).join(', ')}</div>` : ''}</div>
