@@ -2,7 +2,7 @@
 
 Cada oferta declara su periodo cuando la fuente lo informa. Véase la [programación departamental 2027-1](#6-programación-departamental-2027-1) para Mecánica y Mecatrónica y la [revisión de agrupaciones de 2026-2](AGRUPACIONES-OFERTA-2026.md) para las ofertas de ese periodo.
 
-**Estado vigente:** 1.1.20. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
+**Estado vigente:** 1.1.21. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
 
 ## 1. Propiedad y ubicación
 
@@ -92,6 +92,24 @@ El Acuerdo 10 de Mecánica cierra con la fecha del 5 de septiembre de 2024. Se c
 
 **Mecánica.** El artículo 1 fija Álgebra Lineal y Cálculo Integral como prerrequisitos de Ecuaciones Diferenciales. La tabla de Álgebra Lineal carece de requisito. Se cargan los 65 créditos C de Proyecto Aplicado de Ingeniería (2017275) y los 69 créditos C de Trabajo de Grado (2017295). La modalidad 2017296 comparte el umbral de 69 C. Para TPI el artículo 1 enumera 2017276, 47 créditos C e Ingeniería y Desarrollo Sostenible. El Gestor conserva la oferta de referencia asociada al código 2024045, con su vínculo a Ingeniería y Desarrollo Sostenible. La equivalencia de códigos está pendiente y el mínimo de 47 C figura como nota en la casilla, sin activarse como regla de la oferta 2024045.
 
-**Condiciones adicionales.** Ambos acuerdos indican Matemáticas Básicas para Cálculo Diferencial. Se muestra como nota porque la nivelación depende de la clasificación individual, según la [Dirección Nacional de Admisiones](https://admisiones.unal.edu.co/otras-pruebas/examen-final-de-matematicas-basicas/). El 70 % del plan se exige para las asignaturas de profundización y las prácticas especificadas por cada acuerdo. La regla corresponde a esas opciones de libre elección, cuyos créditos y requisitos se consultan en las tablas respectivas del acuerdo. En Mecánica, el Acuerdo 10 marca Fundamentos de Electricidad y Magnetismo (1000017) como obligatorio y exige Fundamentos de Mecánica y Cálculo Integral. La malla gráfica de referencia conserva una casilla flexible de Física y el catálogo capturado tenía otra tipología. La incorporación de esa posición y de las optativas específicas queda pendiente de conciliar la distribución curricular con la Coordinación. Para Física de Radiaciones (2020122) el Acuerdo 10 establece Matemáticas Básicas.
+**Condiciones adicionales.** Ambos acuerdos indican Matemáticas Básicas para Cálculo Diferencial. Se muestra como nota porque la nivelación depende de la clasificación individual, según la [Dirección Nacional de Admisiones](https://admisiones.unal.edu.co/otras-pruebas/examen-final-de-matematicas-basicas/). El 70 % del plan se exige para las asignaturas de profundización y las prácticas especificadas por cada acuerdo. La regla corresponde a esas opciones de libre elección, cuyos créditos y requisitos se consultan en las tablas respectivas del acuerdo. En Mecánica, el Acuerdo 10 marca Fundamentos de Electricidad y Magnetismo (1000017) como obligatorio y exige Fundamentos de Mecánica y Cálculo Integral. La malla gráfica de referencia conserva una casilla flexible de Física y el catálogo capturado tenía otra tipología. Su ubicación por semestre queda pendiente de conciliar la distribución curricular con la Coordinación.
 
 El [programa de Mecánica](https://ingenieria.bogota.unal.edu.co/es/programas-academicos/ingenieria-mecanica/) y el [programa de Mecatrónica](https://ingenieria.bogota.unal.edu.co/es/programas-academicos/ingenieria-mecatronica/) publican sus acuerdos de referencia. La malla gráfica aporta la distribución sugerida por semestre. Las tablas de los acuerdos respaldan los requisitos cotejados en esta sección.
+
+
+### Optativas de Mecánica
+
+La malla gráfica identifica las casillas de Física en III y V y de Ingeniería Térmica y Fluidos en VII y VIII. Los requisitos siguientes provienen del artículo 1 del Acuerdo 10. Las casillas conservan los créditos de referencia. La elección concreta debe cubrir los créditos exigidos en la agrupación.
+
+| Agrupación | Alternativa | Prerrequisitos |
+|---|---|---|
+| Física | 1000020 · Fundamentos de Oscilaciones, Ondas y Óptica | Fundamentos de Mecánica y Cálculo Integral |
+| Física | 1000018 · Fundamentos de Física Moderna | Ecuaciones Diferenciales |
+| Física | 1000021 · Fundamentos de Mecánica de Fluidos | Fundamentos de Mecánica |
+| Física | 2020122 · Física de Radiaciones | Matemáticas Básicas según clasificación individual |
+| Ingeniería Térmica y Fluidos | 2017270 · Plantas Térmicas | Fundamentos de Transferencia de Calor |
+| Ingeniería Térmica y Fluidos | 2017269 · Motores de Combustión Interna | Fundamentos de Transferencia de Calor |
+| Ingeniería Térmica y Fluidos | 2017263 · Fundamentos de Turbomaquinaria | Fundamentos de Transferencia de Calor |
+| Ingeniería Térmica y Fluidos | 2027953 · Termodinámica de Sistemas Energéticos | Fundamentos de Transferencia de Calor |
+
+El Gestor muestra las condiciones de Física en notas por alternativa. Para las dos posiciones de Ingeniería Térmica y Fluidos, el mapa representa el prerrequisito común de las cuatro opciones. [Artículo 1 del Acuerdo 10 de 2023](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=109293) · [Malla gráfica de Mecánica](https://ingenieria.bogota.unal.edu.co/images/recursos/pregrado/IngMecanica/MallaCurricular-IngenieraMecnicaUNAL_Ac_86_-18_.pdf)
