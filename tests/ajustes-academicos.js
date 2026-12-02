@@ -11,7 +11,7 @@ const contrato = cargar('datos/programas/mecatronica/academico.json');
 const registro = cargar('data/programas/mecatronica/ajustes.json');
 
 assert.equal(registro.programaId,'mecatronica');
-assert(registro.ajustes.length>=3);
+assert(registro.ajustes.length===2);
 const base=JSON.stringify(contrato);
 const verificado=aplicarAjustes(contrato,registro);
 assert.deepEqual(verificado.cambios,[], 'Las correcciones documentadas deben estar integradas');
@@ -21,14 +21,14 @@ assert.equal(JSON.stringify(contrato),base,'La verificación no puede mutar el o
 const cambiable=structuredClone(contrato);
 const ruta=registro.ajustes[0].ruta;
 const grupo=localizar(cambiable,ruta,'prueba');
-const horarioAnterior=[{dia:'L',inicio:'13:00',fin:'15:00'}];
-grupo.horarios=horarioAnterior;
+const minimoAnterior=50;
+grupo.minimo=minimoAnterior;
 assert.throws(()=>aplicarAjustes(cambiable,registro),/Valor anterior no verificado/);
 const editable=structuredClone(registro);
-editable.ajustes[0].anterior=horarioAnterior;
+editable.ajustes[0].anterior=minimoAnterior;
 const resultado=aplicarAjustes(cambiable,editable);
-assert.deepEqual(resultado.cambios,['tpi-horario-grupo-1']);
-assert.deepEqual(localizar(resultado.contrato,ruta,'prueba').horarios,
+assert.deepEqual(resultado.cambios,['tpi-minimo-disciplinar']);
+assert.deepEqual(localizar(resultado.contrato,ruta,'prueba').minimo,
   registro.ajustes[0].valor);
 assert.deepEqual(aplicarAjustes(resultado.contrato,editable).cambios,[],
   'Aplicar dos veces debe ser idempotente');
@@ -43,7 +43,7 @@ assert.deepEqual(aplicarAjustes(otro,otroRegistro).cambios,[],
   'Los mismos valores pueden verificarse sin tocar los datos de otro contexto');
 
 const roto=structuredClone(registro);
-roto.ajustes[0].ruta[2]={id:'sin-actividad'};
+roto.ajustes[0].ruta[2]={destino:'sin-posicion'};
 assert.throws(()=>aplicarAjustes(contrato,roto),/inexistente o ambigua|fuera de lista/);
 const repetido=structuredClone(registro);
 repetido.ajustes.push({...repetido.ajustes[0]});

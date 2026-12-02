@@ -1,6 +1,6 @@
 # EST-01 — Estado operativo y publicación vigente
 
-**Versión pública de referencia:** 1.1.17 · **Rama de ejecución:** `main`.
+**Versión pública de referencia:** 1.1.18 · **Rama de ejecución:** `main`.
 
 La [arquitectura vigente](ARQUITECTURA.md) rige el comportamiento; el [alcance actual](DECISIONES-Y-ALCANCE.md), el [contrato por programa](CONTRATOS-POR-PROGRAMA.md) y la [revisión de agrupaciones 2026-2](AGRUPACIONES-OFERTA-2026.md) permiten comprobar reglas y datos. No se utilizan como instrucciones los antecedentes de versiones anteriores.
 
@@ -8,7 +8,7 @@ La [arquitectura vigente](ARQUITECTURA.md) rige el comportamiento; el [alcance a
 
 La aplicación estática y no oficial mantiene ocho vistas: Inicio, Interferencias, Asignaturas, Grupos, Horarios, Mapa de calor, Demanda y Prerrequisitos. `js/programas.js` elige uno de los nueve contratos `datos/programas/<id>/academico.json`, `EntradaAcademica` valida el contexto y construye `S0`; `EscenarioPersonal` aplica diferencias autorizadas sin alterar la referencia institucional. El motor y las consultas filtradas producen las vistas compartidas.
 
-Los contratos de Mecatrónica, Electrónica, Industrial, Mecánica y Química incluyen oferta de grupos; Eléctrica, Sistemas, Civil y Agrícola no tienen oferta de horarios cargada. Las vistas no desaparecen por ausencia de información; los valores desconocidos no se presentan como ceros ni como resultados reales.
+Los contratos de Mecánica y Mecatrónica incorporan [programación departamental parcial de 2027-1](CONTRATOS-POR-PROGRAMA.md#6-programación-departamental-2027-1). Electrónica, Industrial y Química conservan oferta de 2026-2; Eléctrica, Sistemas, Civil y Agrícola no tienen oferta de horarios cargada. Las vistas no desaparecen por ausencia de información; los valores desconocidos no se presentan como ceros ni como resultados reales.
 
 ## 2. Frontera de datos y escenarios
 
