@@ -1,6 +1,6 @@
 # Gestor de horarios · Facultad de Ingeniería
 
-**Versión pública:** 1.1.18 · **Estado:** nueve carreras con contratos; cinco con oferta de grupos (una previa y cuatro nuevas), cuatro aún sin oferta de horarios · **Rama publicada:** `main`
+**Versión pública:** 1.1.19 · **Estado:** nueve carreras con contratos; cinco con oferta de grupos (una previa y cuatro nuevas), cuatro aún sin oferta de horarios · **Rama publicada:** `main`
 
 [**Abrir la aplicación**](https://jncubillosn-lab.github.io/Mecatronica/) · [**Consultar el código vigente**](https://github.com/jncubillosn-lab/Mecatronica/tree/main)
 
@@ -14,7 +14,7 @@ Aplicación web estudiantil **no oficial** de la Facultad de Ingeniería de la U
 
 ## Selector multicarrera
 
-En la esquina superior izquierda puede elegirse entre **nueve carreras**, con el nombre y el color ya establecidos en `js/identidad.js`. Ahora los nueve programas tienen un contrato académico propio. Mecánica y Mecatrónica tienen programación departamental parcial de 2027-1. Electrónica, Industrial y Química tienen ofertas documentadas para agosto–diciembre de 2026; Eléctrica, Sistemas, Civil y Agrícola todavía carecen de oferta cargada. Se conservan las mismas ocho vistas y no se suponen choques de horarios. No se crean horarios o estadísticas ficticias.
+En la esquina superior izquierda puede elegirse entre **nueve carreras**, con el nombre y el color ya establecidos en `js/identidad.js`. Ahora los nueve programas tienen un contrato académico propio. Mecánica y Mecatrónica conservan la oferta de referencia y la complementan con la programación departamental de 2027-1. Electrónica, Industrial y Química tienen ofertas documentadas para agosto–diciembre de 2026; Eléctrica, Sistemas, Civil y Agrícola todavía carecen de oferta cargada. Se conservan las mismas ocho vistas y no se suponen choques de horarios. No se crean horarios o estadísticas ficticias.
 
 La selección se refleja en la URL (`?programa=civil`, `?programa=mecatronica`). `js/programas.js` registra solamente rutas de contratos disponibles, y `js/iniciar.js` carga un contrato normalizado por sesión y valida la identidad antes de iniciar el motor. Un error técnico no se disfraza de ausencia de datos. En un programa sin contrato (caso futuro), `js/app.js` se carga igualmente y reutiliza las mismas vistas con un **contexto de presentación sin datos**, que no es una entrada académica ni genera cálculos. Los botones de edición/importación se muestran deshabilitados. La cuadrícula de horario es únicamente visual, no un calendario confirmado. El escenario personal de Mecatrónica conserva su clave histórica; futuros programas tienen claves propias.
 
@@ -48,7 +48,7 @@ La entrada admite datos faltantes: desconocer un horario, profesor o crédito no
 
 Los escenarios personales se guardan como diferencias sobre la referencia vigente; se pueden importar, exportar y restablecer. El formato actual es `escenario-personal/version:1`, sin lectores de archivos de desarrollo anteriores.
 
-**Multicarrera:** la selección de nueve carreras funciona desde la 1.1.0. Hay nueve contratos normalizados: Mecánica y Mecatrónica tienen oferta departamental parcial de 2027-1 y tres carreras tienen oferta parcial de agosto–diciembre de 2026; las cuatro restantes solo disponen de malla y catálogo. No se asumen horarios, combinaciones ni cifras de capacidad.
+**Multicarrera:** la selección de nueve carreras funciona desde la 1.1.0. Hay nueve contratos normalizados: Mecánica y Mecatrónica combinan su oferta de referencia con la programación departamental de 2027-1 y tres carreras tienen oferta parcial de agosto–diciembre de 2026; las cuatro restantes solo disponen de malla y catálogo. No se asumen horarios, combinaciones ni cifras de capacidad.
 
 ## Contratos académicos vigentes
 

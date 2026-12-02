@@ -19,7 +19,7 @@ assert.deepEqual(Object.keys(programas.fuentes).sort(), ids.sort());
 const esperado = {
  agricola:[66,61,0,0], civil:[66,60,0,0], electrica:[65,54,0,0],
  electronica:[63,56,23,93], industrial:[67,49,34,20],
- mecanica:[59,58,29,98], quimica:[72,63,29,54], sistemas:[96,55,0,0]
+ mecanica:[59,58,32,111], quimica:[72,63,29,54], sistemas:[96,55,0,0]
 };
 const ofertaDocumentada = new Set(['electronica','industrial','mecanica','quimica']);
 for(const id of ids){
@@ -83,7 +83,7 @@ for(const id of ids){
  assert.equal(ajuste.versionAjustes,1);
  assert.equal(ajuste.programaId,id);
  assert(Array.isArray(ajuste.ajustes));
- if (['quimica', 'electronica'].includes(id)) {
+ if (['mecanica', 'quimica', 'electronica'].includes(id)) {
    const horarios = [
      {dia: 'L', inicio: '14:00', fin: '16:00'},
      {dia: 'X', inicio: '14:00', fin: '16:00'}
@@ -109,7 +109,7 @@ for(const id of ids){
    assert.deepEqual(ajuste.ajustes, []);
  }
 }
-// Regresión integral del contrato normalizado de Mecánica (malla 2018 + programación 2027-1).
+// Regresión del contrato de Mecánica con la actualización departamental sobre la referencia anterior.
 const mecanica=leer('datos/programas/mecanica/academico.json');
 const suma={B:0,C:0,L:0,N:0};
 for(const p of mecanica.malla)suma[p.componente]+=p.creditos;
@@ -124,15 +124,17 @@ for(const r of mecanica.requisitos.prerrequisitos){
   assert.equal(r.metodo,'flecha');
 }
 const gruposMecanica=mecanica.oferta.flatMap(a=>a.actividades.flatMap(t=>t.grupos));
-assert.equal(mecanica.procedencia.oferta.periodo,'2027-1');
-assert(mecanica.oferta.every(o=>o.periodo==='2027-1'));
-assert.equal(gruposMecanica.length,108);
+assert.equal(mecanica.procedencia.oferta.periodo,null);
+assert.equal(new Set(mecanica.oferta.map(o=>o.codigoAsignatura)).size,32);
+assert.equal(mecanica.oferta.filter(o=>o.periodo==='2027-1').length,29);
+assert.deepEqual(mecanica.oferta.filter(o=>o.periodo==='2026-2').map(o=>o.codigoAsignatura).sort(),
+  ['2016506','2017266','2024045']);
+assert.equal(gruposMecanica.length,121);
 assert.equal(gruposMecanica.filter(g=>g.horarios.length===0).length,3);
-assert.equal(mecanica.agrupaciones.filter(g=>g.analizable!==false).length,73);
-assert.equal(mecanica.agrupaciones.filter(g=>g.analizable===false).length,25);
-assert(!mecanica.oferta.some(o=>o.codigoAsignatura==='2024045'));
+assert.equal(mecanica.agrupaciones.filter(g=>g.analizable!==false).length,80);
+assert.equal(mecanica.agrupaciones.filter(g=>g.analizable===false).length,31);
 assert.deepEqual(mecanica.exclusionesAgrupacion.map(x=>x.codigoAsignatura).sort(),
-  ['2015942','2017262','2017274','2017293']);
+  ['2015942','2017262','2017266','2017274','2017293']);
 const transferencia=mecanica.oferta.find(o=>o.codigoAsignatura==='2017262');
 assert.equal(transferencia.actividades.flatMap(a=>a.grupos).find(g=>g.id==='1M').cuposDisponibles,9);
 const electronica=mecanica.oferta.find(o=>o.codigoAsignatura==='2017260');
@@ -146,7 +148,6 @@ assert.equal(revisionMecanica.condicionesOriginalesSIA.length,30);
 assert.equal(revisionMecanica.evidenciaRelaciones.length,41);
 assert.deepEqual(revisionMecanica.porcentajesSinConversionAReglaDeCreditos
   .map(r=>r.porcentajePlan),[55,75,80]);
-assert.equal(leer('datos/programas/mecatronica/academico.json').agrupaciones.length,61);
 assert.equal(programas.contextoSinDatos('civil').sinDatos,true,
  'El estado sin fuente sigue disponible como estado visual futuro');
 console.log('OK: nueve contratos aislados; cuatro ofertas verificadas sin inferir combinaciones.');

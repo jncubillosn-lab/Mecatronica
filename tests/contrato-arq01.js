@@ -114,18 +114,29 @@ probar('Un plan pequeño y parcialmente vacío también se puede abrir', () => {
 });
 
 
-probar('La programación 2027-1 conserva fichas de consulta y los requisitos de TPI', () => {
-  assert.equal(datos.procedencia.oferta.periodo, '2027-1');
-  assert(datos.oferta.every(o=>o.periodo==='2027-1'));
-  assert.equal(datos.agrupaciones.length,61);
+probar('La actualización departamental conserva la oferta previa fuera de su cobertura', () => {
+  assert.equal(datos.procedencia.oferta.periodo,null);
+  const ofertas=new Map(datos.oferta.map(o=>[o.codigoAsignatura,o]));
+  assert.equal(ofertas.size,datos.oferta.length);
+  assert.equal(ofertas.size,64);
+  assert.equal(datos.oferta.filter(o=>o.periodo==='2027-1').length,22);
+  assert.equal(datos.oferta.filter(o=>o.periodo===null).length,42);
+  for (const codigo of ['1000004-B','1000005-B','2016493','2024045']) {
+    const oferta=ofertas.get(codigo);
+    assert(oferta && oferta.periodo===null,codigo);
+    assert(oferta.actividades.some(a=>a.grupos.some(g=>g.horarios.length)),codigo);
+    const pos=datos.malla.find(p=>p.codigoAsignatura===codigo);
+    assert(datos.agrupaciones.some(g=>g.posicionId===pos.id && g.analizable!==false),codigo);
+  }
+  assert.equal(ofertas.get('2015711').periodo,'2027-1');
   const base=new EntradaAcademica(datos).generarEscenarioBase();
-  assert.equal(base.gr.filter(g=>g[5]).length,54);
-  assert.equal(base.gr.filter(g=>!g[5]).length,7);
-  assert.equal(base.bl.length,106);
+  assert.equal(base.gr.filter(g=>g[5]).length,351);
+  assert.equal(base.gr.filter(g=>!g[5]).length,84);
+  assert.equal(base.bl.length,883);
   const tpi=datos.malla.find(p=>p.codigoAsignatura==='2024045');
-  assert(tpi && datos.requisitos.minimosCreditos.some(r=>r.destino===tpi.id && r.minimo===52));
-  assert(!datos.oferta.some(o=>o.codigoAsignatura==='2024045'));
-  assert(!datos.agrupaciones.some(g=>g.posicionId===tpi.id));
+  assert(datos.requisitos.minimosCreditos.some(r=>r.destino===tpi.id && r.minimo===52));
+  assert.deepEqual(datos.agrupaciones.filter(g=>g.posicionId===tpi.id).map(g=>g.id),
+    [tpi.id+'|G1']);
 });
 
 probar('Horarios técnicamente inválidos no se descartan silenciosamente', () => {
