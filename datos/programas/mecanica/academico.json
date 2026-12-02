@@ -1305,6 +1305,2436 @@
   },
   "oferta": [
     {
+      "codigoAsignatura": "2015215",
+      "nombre": "Análisis de sistemas dinámicos",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2015215:act:1",
+          "nombre": "CLASE TEORICA 2015215 (2015215)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2015215-1 Análisis de sistemas dinámicos",
+              "profesor": "Josue Fernando Roncancio Bernal",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–09:00 · Salón 401-208, edificio 119. J 07:00–09:00 · Salón 453-231, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2015215-2 Análisis de sistemas dinámicos",
+              "profesor": "Victor Hugo Grisales Palacio",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "18:00",
+                  "fin": "20:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "18:00",
+                  "fin": "20:00"
+                }
+              ],
+              "detalleHorario": "M 18:00–20:00 · Salón 407-101, edificio 122. J 18:00–20:00 · Salón 407-101, edificio 122.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017256",
+      "nombre": "Ciencia e ingeniería de materiales",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017256:act:1",
+          "nombre": "CLASE TEORICA 2017256 (2017256)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017256-1 Ciencia e Ingeniería de Materiales",
+              "profesor": "Jhon Jairo Olaya Florez",
+              "facultad": null,
+              "cuposDisponibles": 32,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "L 07:00–09:00 · Salón 401-PAR-B, edificio 119. X 07:00–09:00 · Salón 401-PAR-B, edificio 119. V 07:00–09:00 · Salón 401-PAR-B, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017256-2 Ciencia e Ingeniería de Materiales",
+              "profesor": "Juan Hernando Reyes Pacheco",
+              "facultad": null,
+              "cuposDisponibles": 32,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "L 09:00–11:00 · Salón 407-101, edificio 122. M 09:00–11:00 · Salón 407-101, edificio 122. J 09:00–11:00 · Salón 407-101, edificio 122.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017256-3 Ciencia e Ingeniería de Materiales",
+              "profesor": "Luis Miguel Mendez Moreno",
+              "facultad": null,
+              "cuposDisponibles": 32,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "M",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "L 11:00–13:00 · Salón 453-232, edificio 71. M 11:00–13:00 · Salón 401-PAR-A, edificio 119. V 11:00–13:00 · Salón 401-PAR-A, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017256-4 Ciencia e Ingeniería de Materiales",
+              "profesor": "Monica Johanna Monsalve Arias",
+              "facultad": null,
+              "cuposDisponibles": 32,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "X 14:00–16:00 · Salón 453-411, edificio 71. L 14:00–16:00 · Salón 453-411, edificio 71. J 14:00–16:00 · Salón 453-411, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017257",
+      "nombre": "Dibujo de Máquinas",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 4,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017257:act:1",
+          "nombre": "CLASE TEORICA 2017257 (2017257)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017257-1 Dibujo de Máquinas",
+              "profesor": "Cesar Augusto Bacca Gonzalez",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "L 14:00–16:00 · Salón 453-221, edificio 71. X 14:00–16:00 · Salón 401-208, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017257-2 Dibujo de Máquinas",
+              "profesor": "Juan Felipe Escobar Huertas",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                },
+                {
+                  "dia": "L",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                }
+              ],
+              "detalleHorario": "X 16:00–18:00 · Salón 401-208, edificio 119. L 16:00–18:00 · Salón 453-221, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017257-3 Dibujo de Máquinas",
+              "profesor": "Juan Felipe Escobar Huertas",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "18:00",
+                  "fin": "20:00"
+                },
+                {
+                  "dia": "L",
+                  "inicio": "18:00",
+                  "fin": "20:00"
+                }
+              ],
+              "detalleHorario": "X 18:00–20:00 · Salón 401-208, edificio 119. L 18:00–20:00 · Salón 453-221, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017258",
+      "nombre": "Diseño de elementos de máquinas I",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017258:act:1",
+          "nombre": "CLASE TEORICA 2017258 (2017258)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017258-1 Diseño de elementos de máquinas I",
+              "profesor": "Henry Octavio Cortes Ramos",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "L 11:00–13:00 · Salón 401-202, edificio 119. X 11:00–13:00 · Salón 406-229, edificio 62.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017258-2 Diseño de elementos de máquinas I",
+              "profesor": "Fabian Andres Sanchez Ramirez",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "L 14:00–16:00 · Salón 407-101, edificio 122. X 14:00–16:00 · Salón 407-101, edificio 122.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017259",
+      "nombre": "Diseño de elementos de máquinas II",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017259:act:1",
+          "nombre": "CLASE TEORICA 2017259 (2017259)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017259-1 Diseño de Elementos de Máquinas II",
+              "profesor": "Juan Felipe Escobar Huertas",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "L 14:00–16:00 · Salón 453-409, edificio 71. X 14:00–16:00 · Salón 453-409, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017259-2 Diseño de Elementos de Máquinas II",
+              "profesor": "Juan Edilberto Rincon Pardo",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                }
+              ],
+              "detalleHorario": "L 16:00–18:00 · Salón 453-409, edificio 71. X 16:00–18:00 · Salón 453-409, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017260",
+      "nombre": "Electrónica básica",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017260:act:2",
+          "nombre": "CLASE MAGISTRAL (2017260)",
+          "grupos": [
+            {
+              "id": "1M",
+              "nombre": "2017260-1M Electrónica Básica - Clase Magistral",
+              "profesor": "Ricardo Emiro Ramirez Heredia / WILFER ARMANDO FIQUITIVA MENDEZ",
+              "facultad": null,
+              "cuposDisponibles": 80,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                }
+              ],
+              "detalleHorario": "M 16:00–18:00 · Salón 453-232, edificio 71. J 16:00–18:00 · Salón 453-232, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        },
+        {
+          "id": "2017260:act:1",
+          "nombre": "CLASE TEORICA (2017260)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017260-1 Electrónica Básica",
+              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
+              "facultad": null,
+              "cuposDisponibles": 20,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "X 09:00–11:00 · Salón 411-113, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017260-2 Electrónica Básica",
+              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
+              "facultad": null,
+              "cuposDisponibles": 20,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "V 07:00–09:00 · Salón 411-113, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017260-3 Electrónica Básica",
+              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
+              "facultad": null,
+              "cuposDisponibles": 20,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "V 09:00–11:00 · Salón 411-113, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017260-4 Electrónica Básica",
+              "profesor": "Didier Aldana Rodriguez",
+              "facultad": null,
+              "cuposDisponibles": 20,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "L",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "X 14:00–16:00 · Salón 411-113, edificio 125. X 09:00–11:00 · Salón 407-101, edificio 122. L 09:00–11:00 · Salón 453-407, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017261",
+      "nombre": "Fundamentos de control",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017261:act:1",
+          "nombre": "CLASE TEORICA 2017261 (2017261)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017261-1 Fundamentos de control",
+              "profesor": "Josue Fernando Roncancio Bernal",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 09:00–11:00 · Salón 401-105, edificio 119. J 09:00–11:00 · Salón 401-105, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017261-2 Fundamentos de control",
+              "profesor": "Jorge Ivan Sofrony Esmeral",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "L 14:00–16:00 · Salón 401-102, edificio 119. X 14:00–16:00 · Salón 401-102, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017262",
+      "nombre": "Fundamentos de transferencia de calor",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017262:act:3",
+          "nombre": "CLASE MAGISTRAL (2017262)",
+          "grupos": [
+            {
+              "id": "1M",
+              "nombre": "2017262-1M Fundamentos de Transferencia de Calor - Magistral",
+              "profesor": "Sonia Lucia Rincon Prat",
+              "facultad": null,
+              "cuposDisponibles": 9,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–09:00 · Salón 453-233, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        },
+        {
+          "id": "2017262:act:1",
+          "nombre": "CLASE TEORICA (2017262)",
+          "grupos": [
+            {
+              "id": "1T",
+              "nombre": "2017262-1 Fundamentos de Transferencia de Calor - Teórica",
+              "profesor": "Fabian Andres Sanchez Ramirez",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "J 07:00–09:00 · Salón 453-405, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2T",
+              "nombre": "2017262-2 Fundamentos de Transferencia de Calor - Teórica",
+              "profesor": "Sonia Lucia Rincon Prat",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "J 09:00–11:00 · Salón 453-405, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3T",
+              "nombre": "2017262-3 Fundamentos de Transferencia de Calor - Teórica",
+              "profesor": "Sonia Lucia Rincon Prat",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "J 11:00–13:00 · Salón 453-405, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        },
+        {
+          "id": "2017262:act:2",
+          "nombre": "CLASE LABORATORIO (2017262)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017262-1 Fundamentos de Transferencia de Calor - Laboratorio",
+              "profesor": "Fabian Andres Sanchez Ramirez",
+              "facultad": null,
+              "cuposDisponibles": 12,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "M 11:00–13:00 · Salón 411-109, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017262-2 Fundamentos de Transferencia de Calor - Laboratorio",
+              "profesor": "Fabian Andres Sanchez Ramirez",
+              "facultad": null,
+              "cuposDisponibles": 12,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 09:00–11:00 · Salón 411-109, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017262-3 Fundamentos de Transferencia de Calor - Laboratorio",
+              "profesor": "Fabian Andres Sanchez Ramirez",
+              "facultad": null,
+              "cuposDisponibles": 12,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "J 11:00–13:00 · Salón 411-109, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017262-4 Fundamentos de Transferencia de Calor - Laboratorio",
+              "profesor": "Fabian Andres Sanchez Ramirez",
+              "facultad": null,
+              "cuposDisponibles": 12,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "J 14:00–16:00 · Salón 411-109, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "5",
+              "nombre": "2017262-5 Fundamentos de Transferencia de Calor - Laboratorio",
+              "profesor": "Juan Miguel Mantilla",
+              "facultad": null,
+              "cuposDisponibles": 12,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "X 09:00–11:00 · Salón 411-109, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "6",
+              "nombre": "2017262-6 Fundamentos de Transferencia de Calor - Laboratorio",
+              "profesor": "Juan Miguel Mantilla",
+              "facultad": null,
+              "cuposDisponibles": 12,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "X 11:00–13:00 · Salón 411-109, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017264",
+      "nombre": "Ingeniería de Manufactura",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017264:act:1",
+          "nombre": "CLASE TEORICA 2017264 (2017264)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017264-1 Ingeniería de Manufactura",
+              "profesor": null,
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "M 14:00–16:00 · Salón 401-102, edificio 119. J 14:00–16:00 · Salón 401-102, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017264-2 Ingeniería de Manufactura",
+              "profesor": "Helia Bibiana Leon Molina",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 09:00–11:00 · Salón 401-101, edificio 119. J 09:00–11:00 · Salón 401-101, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017265",
+      "nombre": "Ingeniería y desarrollo sostenible",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017265:act:2",
+          "nombre": "CLASE MAGISTRAL (2017265)",
+          "grupos": [
+            {
+              "id": "1M",
+              "nombre": "2017265-1M Ingeniería y Desarrollo Sostenible - Magistral",
+              "profesor": "Carlos Julio Camacho Lopez",
+              "facultad": null,
+              "cuposDisponibles": 170,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "L 11:00–13:00 · Salón 453-231, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        },
+        {
+          "id": "2017265:act:1",
+          "nombre": "CLASE TEORICA (2017265)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017265-1 Ingeniería y Desarrollo Sostenible",
+              "profesor": "Nicolas Ortiz Godoy",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–09:00 · Salón 453-411, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017265-2 Ingeniería y Desarrollo Sostenible",
+              "profesor": "Nicolas Ortiz Godoy",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "X 07:00–09:00 · Salón 401-306, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017265-3 Ingeniería y Desarrollo Sostenible",
+              "profesor": "Carlos Julio Camacho Lopez",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "J 07:00–09:00 · Salón 453-415, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017265-4 Ingeniería y Desarrollo Sostenible",
+              "profesor": "Nicolas Ortiz Godoy",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "V 07:00–09:00 · Salón 453-405, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017266",
+      "nombre": "Instalaciones y máquinas eléctricas",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2026-2",
+      "actividades": [
+        {
+          "id": "2017266:act:1",
+          "nombre": "CLASE TEORICA 2017266 (2017266)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "Grupo 1",
+              "profesor": "Jorge Enrique Rodriguez Manrique.",
+              "facultad": null,
+              "cuposDisponibles": 0,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026LUNES de 14:00 a 16:00.SALÓN DE CLASE 401-305. 401-305. 401 - Julio Garavito Armero. SALON. MIÉRCOLES de 14:00 a 16:00.SALÓN DE CLASE 401-202. 401-202. 401 - Julio Garavito Armero. SALON.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "2",
+              "nombre": "Grupo 2",
+              "profesor": "Jorge Enrique Rodriguez Manrique.",
+              "facultad": null,
+              "cuposDisponibles": 4,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026MARTES de 14:00 a 16:00.SALON DE CLASE 453-415. 453-415. 453 - Guillermina Uribe Bone. SALON. JUEVES de 14:00 a 16:00.SALÓN DE CLASE 401-202. 401-202. 401 - Julio Garavito Armero. SALON.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            }
+          ]
+        },
+        {
+          "id": "2017266:act:2",
+          "nombre": "CLASE TALLER (2017266)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "Grupo 1 - Grupo Lab",
+              "profesor": "Edwin Fernando Pineda Vargas. Jorge Enrique Rodriguez Manrique.",
+              "facultad": null,
+              "cuposDisponibles": 0,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026JUEVES de 07:00 a 09:00.LABORATORIO DE INSTRUMENTACION. 411-104B. 411 - Laboratorios de Eléctrica y Mecánica. LABORATORIO.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "2",
+              "nombre": "Grupo 2 - Grupo Lab",
+              "profesor": "Edwin Fernando Pineda Vargas. Jorge Enrique Rodriguez Manrique.",
+              "facultad": null,
+              "cuposDisponibles": 0,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026JUEVES de 09:00 a 11:00.LABORATORIO DE CIRCUITOS. 411-202B. 411 - Laboratorios de Eléctrica y Mecánica. LABORATORIO.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "3",
+              "nombre": "Grupo 3 - Grupo Lab",
+              "profesor": "Edwin Fernando Pineda Vargas. Jorge Enrique Rodriguez Manrique.",
+              "facultad": null,
+              "cuposDisponibles": 6,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026MARTES de 07:00 a 09:00.LABORATORIO DE INSTRUMENTACION. 411-104B. 411 - Laboratorios de Eléctrica y Mecánica. LABORATORIO.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "4",
+              "nombre": "Grupo 4 - Grupo Lab",
+              "profesor": "Edwin Fernando Pineda Vargas. Jorge Enrique Rodriguez Manrique.",
+              "facultad": null,
+              "cuposDisponibles": 4,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026VIERNES de 07:00 a 09:00.LABORATORIO DE ELECTRONICA DE POTENCIA. 411-104A. 411 - Laboratorios de Eléctrica y Mecánica. LABORATORIO.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017267",
+      "nombre": "Materiales de Ingeniería",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017267:act:1",
+          "nombre": "CLASE TEORICA 2017267 (2017267)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017267-1 Materiales de Ingeniería",
+              "profesor": "Helia Bibiana Leon Molina",
+              "facultad": null,
+              "cuposDisponibles": 20,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "L 11:00–13:00 · Salón 407-101, edificio 122. X 11:00–13:00 · Salón 407-101, edificio 122. J 11:00–13:00 · Salón 407-101, edificio 122.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017267-2 Materiales de Ingeniería",
+              "profesor": "Jhon Jairo Olaya Florez",
+              "facultad": null,
+              "cuposDisponibles": 20,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "L 09:00–11:00 · Salón 401-PAR-B, edificio 119. X 09:00–11:00 · Salón 401-PAR-B, edificio 119. V 09:00–11:00 · Salón 401-PAR-B, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017268",
+      "nombre": "Mecanismos",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017268:act:1",
+          "nombre": "CLASE TEORICA 2017268 (2017268)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017268-1 Mecanismos",
+              "profesor": "Fernando José Rodríguez Mesa",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "X 07:00–09:00. V 07:00–09:00 · Salón 454-402, edificio 78.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017268-2 Mecanismos",
+              "profesor": "Henry Octavio Cortes Ramos",
+              "facultad": null,
+              "cuposDisponibles": 26,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "L 07:00–09:00. V 09:00–11:00 · Salón 454-402, edificio 78.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017271",
+      "nombre": "Principios de dinámica",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017271:act:1",
+          "nombre": "CLASE TEORICA 2017271 (2017271)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017271-1 Principios de dinámica",
+              "profesor": "Jaime Guillermo Guerrero Casadiego",
+              "facultad": null,
+              "cuposDisponibles": 40,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 09:00–11:00 · Salón 453-405, edificio 71. J 09:00–11:00 · Salón 453-411, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017271-2 Principios de dinámica",
+              "profesor": "Nelson Arzola De La Peña",
+              "facultad": null,
+              "cuposDisponibles": 40,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 11:00–13:00 · Salón 453-413, edificio 71. J 09:00–11:00 · Salón 453-407, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017271-3 Principios de dinámica",
+              "profesor": "Nelson Arzola De La Peña",
+              "facultad": null,
+              "cuposDisponibles": 40,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "X 11:00–13:00 · Salón 453-407, edificio 71. V 11:00–13:00 · Salón 453-407, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017271-4 Principios de dinámica",
+              "profesor": "Jaime Guillermo Guerrero Casadiego",
+              "facultad": null,
+              "cuposDisponibles": 40,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "M 11:00–13:00 · Salón 453-407, edificio 71. J 11:00–13:00 · Salón 453-407, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2016640",
+      "nombre": "Principios de Estática",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2016640:act:1",
+          "nombre": "CLASE TEORICA 2016640 (2016640)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2016640-1 Principios de Estática",
+              "profesor": "Jaime Guillermo Guerrero Casadiego",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "L 09:00–11:00 · Salón 453-405, edificio 71. X 09:00–11:00 · Salón 453-405, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2016640-2 Principios de Estática",
+              "profesor": "Huber Cabrales Contreras",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "M 14:00–16:00 · Salón 453-409, edificio 71. J 14:00–16:00 · Salón 453-409, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2016640-3 Principios de Estática",
+              "profesor": null,
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [],
+              "detalleHorario": null,
+              "fechaInicio": null,
+              "fechaFin": null,
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2016640-4 Principios de Estática",
+              "profesor": "Carlos Julio Camacho Lopez",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "L 09:00–11:00 · Salón 453-411, edificio 71. X 09:00–11:00 · Salón 401-207, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "5",
+              "nombre": "2016640-5 Principios de Estática",
+              "profesor": "Adriana Fernanda Sierra Alarcon",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–09:00 · Salón 453-315, edificio 71. J 07:00–09:00 · Salón 453-409, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "22/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "6",
+              "nombre": "2016640-6 Principios de Estática",
+              "profesor": "Juan Jairo Vaca González",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "M 11:00–13:00 · Salón 453-411, edificio 71. J 11:00–13:00 · Salón 453-413, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "27/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017272",
+      "nombre": "Principios de mecánica de fluidos",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017272:act:1",
+          "nombre": "CLASE TEORICA 2017272 (2017272)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017272-1 Principios de Mecánica de Fluidos",
+              "profesor": "Gabriel Meluk Orozco",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "L 14:00–16:00 · Salón 453-405, edificio 71. X 14:00–16:00 · Salón 453-405, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017272-2 Principios de Mecánica de Fluidos",
+              "profesor": "Gabriel Meluk Orozco",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "M 11:00–13:00 · Salón 453-409, edificio 71. X 11:00–13:00 · Salón 453-405, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017273",
+      "nombre": "Procesos de Manufactura I",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017273:act:1",
+          "nombre": "CLASE TEORICA (2017273)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017273-1 Procesos de Manufactura I",
+              "profesor": "Edgar Espejo Mora",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 09:00–11:00 · Salón 453-409, edificio 71. X 09:00–11:00 · Salón 453-409, edificio 71. V 09:00–11:00 · Salón 453-409, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "22/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017273-2 Procesos de Manufactura I",
+              "profesor": "Monica Johanna Monsalve Arias",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "L",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "X 07:00–09:00 · Salón 453-405, edificio 71. L 07:00–09:00 · Salón 453-409, edificio 71. J 07:00–09:00 · Salón 453-417, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017274",
+      "nombre": "Procesos de Manufactura II",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017274:act:1",
+          "nombre": "CLASE MAGISTRAL (2017274)",
+          "grupos": [
+            {
+              "id": "1M",
+              "nombre": "2017274 -1M Procesos de Manufactura II - Magistral",
+              "profesor": "Jose Manuel Arroyo Osorio",
+              "facultad": null,
+              "cuposDisponibles": 80,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "V 07:00–09:00 · Salón 401-201, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "22/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        },
+        {
+          "id": "2017274:act:2",
+          "nombre": "CLASE LABORATORIO (2017274)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017274-1 Procesos de Manufactura II",
+              "profesor": "Jose Manuel Arroyo Osorio",
+              "facultad": null,
+              "cuposDisponibles": 15,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "10:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–10:00 · Salón 411-107, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017274-2 Procesos de Manufactura II",
+              "profesor": "Jose Manuel Arroyo Osorio",
+              "facultad": null,
+              "cuposDisponibles": 15,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "10:00"
+                }
+              ],
+              "detalleHorario": "J 07:00–10:00 · Salón 411-107, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "22/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017274-3 Procesos de Manufactura II",
+              "profesor": "Jose Manuel Arroyo Osorio",
+              "facultad": null,
+              "cuposDisponibles": 15,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "14:00",
+                  "fin": "17:00"
+                }
+              ],
+              "detalleHorario": "M 14:00–17:00 · Salón 411-107, edificio 125.",
+              "fechaInicio": "05/04/2027",
+              "fechaFin": "22/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017274-4 Procesos de Manufactura II",
+              "profesor": "Jose Manuel Arroyo Osorio",
+              "facultad": null,
+              "cuposDisponibles": 15,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "17:00"
+                }
+              ],
+              "detalleHorario": "J 14:00–17:00 · Salón 411-107, edificio 125.",
+              "fechaInicio": "05/04/2027",
+              "fechaFin": "22/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017275",
+      "nombre": "Proyecto aplicado de ingeniería",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 4,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017275:act:2",
+          "nombre": "CLASE MAGISTRAL (2017275)",
+          "grupos": [
+            {
+              "id": "1M",
+              "nombre": "2017275-1M Proyecto aplicado de ingeniería - Magistral",
+              "profesor": "Juan Edilberto Rincon Pardo / JUAN CARLOS GARCIA VERGARA / Aníbal Alejandro Martinez Camelo",
+              "facultad": null,
+              "cuposDisponibles": 120,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "L 09:00–11:00 · Salón 401-PAR-A, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        },
+        {
+          "id": "2017275:act:1",
+          "nombre": "CLASE TEORICA (2017275)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017275-1 Proyecto Aplicado de Ingeniería",
+              "profesor": "JUAN CARLOS GARCIA VERGARA",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "V 07:00–09:00 · Salón 453-409, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017275-2 Proyecto Aplicado de Ingeniería",
+              "profesor": "Aníbal Alejandro Martinez Camelo",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "V 09:00–11:00.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017275-3 Proyecto Aplicado de Ingeniería",
+              "profesor": "Juan Edilberto Rincon Pardo",
+              "facultad": null,
+              "cuposDisponibles": 25,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "X 09:00–11:00 · Salón 453-407, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017277",
+      "nombre": "Resistencia de Materiales",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017277:act:1",
+          "nombre": "CLASE TEORICA 2017277 (2017277)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017277-1 Resistencia de Materiales",
+              "profesor": "Huber Cabrales Contreras",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–09:00 · Salón 453-409, edificio 71. J 07:00–09:00 · Salón 453-407, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017277-2 Resistencia de Materiales",
+              "profesor": "Henry Octavio Cortes Ramos",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "M 11:00–13:00 · Salón 453-405, edificio 71. J 11:00–13:00 · Salón 453-409, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017277-3 Resistencia de Materiales",
+              "profesor": "Nelson Arzola De La Peña",
+              "facultad": null,
+              "cuposDisponibles": 35,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "M 14:00–16:00 · Salón 453-407, edificio 71. J 14:00–16:00 · Salón 453-407, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2016506",
+      "nombre": "Señales y sistemas I",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2026-2",
+      "actividades": [
+        {
+          "id": "2016506:act:1",
+          "nombre": "CLASE MAGISTRAL (2016506)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "Grupo 1",
+              "profesor": "JAN BACCA RODRIGUEZ.",
+              "facultad": null,
+              "cuposDisponibles": 2,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                },
+                {
+                  "dia": "V",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026MIÉRCOLES de 11:00 a 13:00.SALÓN DE CLASE 401-202. 401-202. 401 - Julio Garavito Armero. SALON. VIERNES de 11:00 a 13:00.SALÓN DE CLASE 401-202. 401-202. 401 - Julio Garavito Armero. SALON.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "2",
+              "nombre": "Grupo 2",
+              "profesor": "Jorge Ivan Sofrony Esmeral.",
+              "facultad": null,
+              "cuposDisponibles": 7,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026LUNES de 16:00 a 18:00.MIÉRCOLES de 16:00 a 18:00.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "3",
+              "nombre": "Grupo 3",
+              "profesor": "Freddy Alexander Velandia Vivas.",
+              "facultad": null,
+              "cuposDisponibles": 0,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026LUNES de 14:00 a 16:00.AUDITORIO JUAN BAUTISTA GOMES RODRIGUEZ (PARANINFO B). 401-PAR-B. 401 - Julio Garavito Armero. AUDITORIO. MIÉRCOLES de 14:00 a 16:00.SALON DE CLASE 453-115. 453-115. 453 - Guillermina Uribe Bone. SALON.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "4",
+              "nombre": "Grupo 4",
+              "profesor": "PAULA ANDREA MOZUCA TAMAYO.",
+              "facultad": null,
+              "cuposDisponibles": 3,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026MARTES de 14:00 a 16:00.SALON DE CLASE 453-417. 453-417. 453 - Guillermina Uribe Bone. SALON. JUEVES de 14:00 a 16:00.SALON DE CLASE 453-417. 453-417. 453 - Guillermina Uribe Bone. SALON.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "5",
+              "nombre": "Grupo 5",
+              "profesor": "Diego Alejandro Monroy Ortiz.",
+              "facultad": null,
+              "cuposDisponibles": 2,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026MARTES de 16:00 a 18:00.SALÓN DE CLASE 401-101. 401-101. 401 - Julio Garavito Armero. SALON. JUEVES de 16:00 a 18:00.SALÓN DE CLASE 401-101. 401-101. 401 - Julio Garavito Armero. SALON.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            },
+            {
+              "id": "6",
+              "nombre": "Grupo 6",
+              "profesor": "Freddy Alexander Velandia Vivas.",
+              "facultad": null,
+              "cuposDisponibles": 3,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "16:00",
+                  "fin": "18:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:24/08/2026 - 12/12/2026LUNES de 16:00 a 18:00.SALÓN DE CLASE 401-304. 401-304. 401 - Julio Garavito Armero. SALON. MIÉRCOLES de 16:00 a 18:00.SALÓN DE CLASE 401-305. 401-305. 401 - Julio Garavito Armero. SALON.",
+              "fechaInicio": "24/08/2026",
+              "fechaFin": "12/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2024045",
+      "nombre": "Taller de proyectos interdisciplinarios",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2026-2",
+      "actividades": [
+        {
+          "id": "2024045:act:1",
+          "nombre": "CLASE TEORICA (2024045)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2024045-1 Taller de proyectos interdisciplinarios",
+              "profesor": "Hector Julian Garcia Otalora.",
+              "facultad": "FACULTAD DE INGENIERÍA",
+              "cuposDisponibles": 0,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                },
+                {
+                  "dia": "X",
+                  "inicio": "14:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "No informadoFecha:27/08/2026 - 17/12/2026LUNES de 14:00 a 16:00.SALON DE CLASE 454-207. 454-207. 454 - Luis Carlos Sarmiento Angulo. SALON. MIÉRCOLES de 14:00 a 16:00.SALON DE CLASE 454-207. 454-207. 454 - Luis Carlos Sarmiento Angulo. SALON.",
+              "fechaInicio": "27/08/2026",
+              "fechaFin": "17/12/2026",
+              "duracion": "Semestral",
+              "jornada": "DIURNO"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017278",
+      "nombre": "Tecnología mecánica básica",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017278:act:1",
+          "nombre": "CLASE TEORICA 2017278 (2017278)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017278-1 Tecnologia Mecánica Básica",
+              "profesor": "Ariel Augusto Amaya Avila",
+              "facultad": null,
+              "cuposDisponibles": 14,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–11:00 · Salón 411-107A, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017278-2 Tecnologia Mecánica Básica",
+              "profesor": "Ariel Augusto Amaya Avila",
+              "facultad": null,
+              "cuposDisponibles": 14,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "13:00",
+                  "fin": "17:00"
+                }
+              ],
+              "detalleHorario": "M 13:00–17:00 · Salón 411-107A, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017278-3 Tecnologia Mecánica Básica",
+              "profesor": "Camilo Andres Bayona Sanabria",
+              "facultad": null,
+              "cuposDisponibles": 14,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "07:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "X 07:00–11:00 · Salón 411-107A, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017278-4 Tecnologia Mecánica Básica",
+              "profesor": "Juan Hernando Reyes Pacheco",
+              "facultad": null,
+              "cuposDisponibles": 14,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "13:00",
+                  "fin": "17:00"
+                }
+              ],
+              "detalleHorario": "X 13:00–17:00 · Salón 411-107A, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "5",
+              "nombre": "2017278-5 Tecnologia Mecánica Básica",
+              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
+              "facultad": null,
+              "cuposDisponibles": 14,
+              "horarios": [
+                {
+                  "dia": "J",
+                  "inicio": "13:00",
+                  "fin": "17:00"
+                }
+              ],
+              "detalleHorario": "J 13:00–17:00 · Salón 411-107A, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "6",
+              "nombre": "2017278-6 Tecnologia Mecánica Básica",
+              "profesor": "Camilo Andres Bayona Sanabria",
+              "facultad": null,
+              "cuposDisponibles": 14,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "07:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "V 07:00–11:00 · Salón 411-107A, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "7",
+              "nombre": "2017278-7 Tecnologia Mecánica Básica",
+              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
+              "facultad": null,
+              "cuposDisponibles": 14,
+              "horarios": [
+                {
+                  "dia": "V",
+                  "inicio": "12:00",
+                  "fin": "16:00"
+                }
+              ],
+              "detalleHorario": "V 12:00–16:00 · Salón 411-107A, edificio 125.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigoAsignatura": "2017279",
+      "nombre": "Termodinámica técnica",
+      "tipologia": "DISCIPLINAR OBLIGATORIA",
+      "creditos": 3,
+      "periodo": "2027-1",
+      "actividades": [
+        {
+          "id": "2017279:act:1",
+          "nombre": "CLASE TEORICA (2017279)",
+          "grupos": [
+            {
+              "id": "1",
+              "nombre": "2017279-1 Termodinámica técnica",
+              "profesor": "Alexander Gomez Mejia",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "L",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "L 09:00–11:00 · Salón 453-413, edificio 71. M 09:00–11:00 · Salón 453-113, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "2",
+              "nombre": "2017279-2 Termodinámica técnica",
+              "profesor": "Aldo German Benavides Moran",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "09:00",
+                  "fin": "11:00"
+                }
+              ],
+              "detalleHorario": "M 09:00–11:00 · Salón 453-407, edificio 71. J 09:00–11:00 · Salón 401-208, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "3",
+              "nombre": "2017279-3 Termodinámica técnica",
+              "profesor": "Aldo German Benavides Moran",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "X",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "11:00",
+                  "fin": "13:00"
+                }
+              ],
+              "detalleHorario": "X 07:00–09:00 · Salón 453-309, edificio 71. J 11:00–13:00 · Salón 453-411, edificio 71.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            },
+            {
+              "id": "4",
+              "nombre": "2017279-4 Termodinámica técnica",
+              "profesor": "Nicolás Giraldo Peralta",
+              "facultad": null,
+              "cuposDisponibles": 30,
+              "horarios": [
+                {
+                  "dia": "M",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                },
+                {
+                  "dia": "J",
+                  "inicio": "07:00",
+                  "fin": "09:00"
+                }
+              ],
+              "detalleHorario": "M 07:00–09:00 · Salón 401-207, edificio 119. J 07:00–09:00 · Salón 401-203, edificio 119.",
+              "fechaInicio": "01/02/2027",
+              "fechaFin": "29/05/2027",
+              "duracion": null,
+              "jornada": null
+            }
+          ]
+        }
+      ]
+    },
+    {
       "codigoAsignatura": "2015711",
       "nombre": "Dibujo básico",
       "tipologia": "FUND. OBLIGATORIA (B)",
@@ -1704,1144 +4134,6 @@
       ]
     },
     {
-      "codigoAsignatura": "2017278",
-      "nombre": "Tecnología mecánica básica",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017278:act:1",
-          "nombre": "CLASE TEORICA 2017278 (2017278)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017278-1 Tecnologia Mecánica Básica",
-              "profesor": "Ariel Augusto Amaya Avila",
-              "facultad": null,
-              "cuposDisponibles": 14,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–11:00 · Salón 411-107A, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017278-2 Tecnologia Mecánica Básica",
-              "profesor": "Ariel Augusto Amaya Avila",
-              "facultad": null,
-              "cuposDisponibles": 14,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "13:00",
-                  "fin": "17:00"
-                }
-              ],
-              "detalleHorario": "M 13:00–17:00 · Salón 411-107A, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017278-3 Tecnologia Mecánica Básica",
-              "profesor": "Camilo Andres Bayona Sanabria",
-              "facultad": null,
-              "cuposDisponibles": 14,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "07:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "X 07:00–11:00 · Salón 411-107A, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017278-4 Tecnologia Mecánica Básica",
-              "profesor": "Juan Hernando Reyes Pacheco",
-              "facultad": null,
-              "cuposDisponibles": 14,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "13:00",
-                  "fin": "17:00"
-                }
-              ],
-              "detalleHorario": "X 13:00–17:00 · Salón 411-107A, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "5",
-              "nombre": "2017278-5 Tecnologia Mecánica Básica",
-              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
-              "facultad": null,
-              "cuposDisponibles": 14,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "13:00",
-                  "fin": "17:00"
-                }
-              ],
-              "detalleHorario": "J 13:00–17:00 · Salón 411-107A, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "6",
-              "nombre": "2017278-6 Tecnologia Mecánica Básica",
-              "profesor": "Camilo Andres Bayona Sanabria",
-              "facultad": null,
-              "cuposDisponibles": 14,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "07:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "V 07:00–11:00 · Salón 411-107A, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "7",
-              "nombre": "2017278-7 Tecnologia Mecánica Básica",
-              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
-              "facultad": null,
-              "cuposDisponibles": 14,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "12:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "V 12:00–16:00 · Salón 411-107A, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017265",
-      "nombre": "Ingeniería y desarrollo sostenible",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017265:act:2",
-          "nombre": "CLASE MAGISTRAL (2017265)",
-          "grupos": [
-            {
-              "id": "1M",
-              "nombre": "2017265-1M Ingeniería y Desarrollo Sostenible - Magistral",
-              "profesor": "Carlos Julio Camacho Lopez",
-              "facultad": null,
-              "cuposDisponibles": 170,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "L 11:00–13:00 · Salón 453-231, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        },
-        {
-          "id": "2017265:act:1",
-          "nombre": "CLASE TEORICA (2017265)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017265-1 Ingeniería y Desarrollo Sostenible",
-              "profesor": "Nicolas Ortiz Godoy",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–09:00 · Salón 453-411, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017265-2 Ingeniería y Desarrollo Sostenible",
-              "profesor": "Nicolas Ortiz Godoy",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "X 07:00–09:00 · Salón 401-306, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017265-3 Ingeniería y Desarrollo Sostenible",
-              "profesor": "Carlos Julio Camacho Lopez",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "J 07:00–09:00 · Salón 453-415, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017265-4 Ingeniería y Desarrollo Sostenible",
-              "profesor": "Nicolas Ortiz Godoy",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "V 07:00–09:00 · Salón 453-405, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017257",
-      "nombre": "Dibujo de Máquinas",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 4,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017257:act:1",
-          "nombre": "CLASE TEORICA 2017257 (2017257)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017257-1 Dibujo de Máquinas",
-              "profesor": "Cesar Augusto Bacca Gonzalez",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "L 14:00–16:00 · Salón 453-221, edificio 71. X 14:00–16:00 · Salón 401-208, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017257-2 Dibujo de Máquinas",
-              "profesor": "Juan Felipe Escobar Huertas",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "16:00",
-                  "fin": "18:00"
-                },
-                {
-                  "dia": "L",
-                  "inicio": "16:00",
-                  "fin": "18:00"
-                }
-              ],
-              "detalleHorario": "X 16:00–18:00 · Salón 401-208, edificio 119. L 16:00–18:00 · Salón 453-221, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017257-3 Dibujo de Máquinas",
-              "profesor": "Juan Felipe Escobar Huertas",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "18:00",
-                  "fin": "20:00"
-                },
-                {
-                  "dia": "L",
-                  "inicio": "18:00",
-                  "fin": "20:00"
-                }
-              ],
-              "detalleHorario": "X 18:00–20:00 · Salón 401-208, edificio 119. L 18:00–20:00 · Salón 453-221, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2016640",
-      "nombre": "Principios de Estática",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2016640:act:1",
-          "nombre": "CLASE TEORICA 2016640 (2016640)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2016640-1 Principios de Estática",
-              "profesor": "Jaime Guillermo Guerrero Casadiego",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "L 09:00–11:00 · Salón 453-405, edificio 71. X 09:00–11:00 · Salón 453-405, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2016640-2 Principios de Estática",
-              "profesor": "Huber Cabrales Contreras",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "M 14:00–16:00 · Salón 453-409, edificio 71. J 14:00–16:00 · Salón 453-409, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2016640-3 Principios de Estática",
-              "profesor": null,
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [],
-              "detalleHorario": null,
-              "fechaInicio": null,
-              "fechaFin": null,
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2016640-4 Principios de Estática",
-              "profesor": "Carlos Julio Camacho Lopez",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "L 09:00–11:00 · Salón 453-411, edificio 71. X 09:00–11:00 · Salón 401-207, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "5",
-              "nombre": "2016640-5 Principios de Estática",
-              "profesor": "Adriana Fernanda Sierra Alarcon",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–09:00 · Salón 453-315, edificio 71. J 07:00–09:00 · Salón 453-409, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "22/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "6",
-              "nombre": "2016640-6 Principios de Estática",
-              "profesor": "Juan Jairo Vaca González",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "M 11:00–13:00 · Salón 453-411, edificio 71. J 11:00–13:00 · Salón 453-413, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017271",
-      "nombre": "Principios de dinámica",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017271:act:1",
-          "nombre": "CLASE TEORICA 2017271 (2017271)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017271-1 Principios de dinámica",
-              "profesor": "Jaime Guillermo Guerrero Casadiego",
-              "facultad": null,
-              "cuposDisponibles": 40,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 09:00–11:00 · Salón 453-405, edificio 71. J 09:00–11:00 · Salón 453-411, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017271-2 Principios de dinámica",
-              "profesor": "Nelson Arzola De La Peña",
-              "facultad": null,
-              "cuposDisponibles": 40,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 11:00–13:00 · Salón 453-413, edificio 71. J 09:00–11:00 · Salón 453-407, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017271-3 Principios de dinámica",
-              "profesor": "Nelson Arzola De La Peña",
-              "facultad": null,
-              "cuposDisponibles": 40,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "V",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "X 11:00–13:00 · Salón 453-407, edificio 71. V 11:00–13:00 · Salón 453-407, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017271-4 Principios de dinámica",
-              "profesor": "Jaime Guillermo Guerrero Casadiego",
-              "facultad": null,
-              "cuposDisponibles": 40,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "M 11:00–13:00 · Salón 453-407, edificio 71. J 11:00–13:00 · Salón 453-407, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017256",
-      "nombre": "Ciencia e ingeniería de materiales",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017256:act:1",
-          "nombre": "CLASE TEORICA 2017256 (2017256)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017256-1 Ciencia e Ingeniería de Materiales",
-              "profesor": "Jhon Jairo Olaya Florez",
-              "facultad": null,
-              "cuposDisponibles": 32,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "V",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "L 07:00–09:00 · Salón 401-PAR-B, edificio 119. X 07:00–09:00 · Salón 401-PAR-B, edificio 119. V 07:00–09:00 · Salón 401-PAR-B, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017256-2 Ciencia e Ingeniería de Materiales",
-              "profesor": "Juan Hernando Reyes Pacheco",
-              "facultad": null,
-              "cuposDisponibles": 32,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "L 09:00–11:00 · Salón 407-101, edificio 122. M 09:00–11:00 · Salón 407-101, edificio 122. J 09:00–11:00 · Salón 407-101, edificio 122.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017256-3 Ciencia e Ingeniería de Materiales",
-              "profesor": "Luis Miguel Mendez Moreno",
-              "facultad": null,
-              "cuposDisponibles": 32,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "M",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "V",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "L 11:00–13:00 · Salón 453-232, edificio 71. M 11:00–13:00 · Salón 401-PAR-A, edificio 119. V 11:00–13:00 · Salón 401-PAR-A, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017256-4 Ciencia e Ingeniería de Materiales",
-              "profesor": "Monica Johanna Monsalve Arias",
-              "facultad": null,
-              "cuposDisponibles": 32,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "L",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "X 14:00–16:00 · Salón 453-411, edificio 71. L 14:00–16:00 · Salón 453-411, edificio 71. J 14:00–16:00 · Salón 453-411, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017279",
-      "nombre": "Termodinámica técnica",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017279:act:1",
-          "nombre": "CLASE TEORICA (2017279)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017279-1 Termodinámica técnica",
-              "profesor": "Alexander Gomez Mejia",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "L 09:00–11:00 · Salón 453-413, edificio 71. M 09:00–11:00 · Salón 453-113, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017279-2 Termodinámica técnica",
-              "profesor": "Aldo German Benavides Moran",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 09:00–11:00 · Salón 453-407, edificio 71. J 09:00–11:00 · Salón 401-208, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017279-3 Termodinámica técnica",
-              "profesor": "Aldo German Benavides Moran",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "X 07:00–09:00 · Salón 453-309, edificio 71. J 11:00–13:00 · Salón 453-411, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017279-4 Termodinámica técnica",
-              "profesor": "Nicolás Giraldo Peralta",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–09:00 · Salón 401-207, edificio 119. J 07:00–09:00 · Salón 401-203, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017277",
-      "nombre": "Resistencia de Materiales",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017277:act:1",
-          "nombre": "CLASE TEORICA 2017277 (2017277)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017277-1 Resistencia de Materiales",
-              "profesor": "Huber Cabrales Contreras",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–09:00 · Salón 453-409, edificio 71. J 07:00–09:00 · Salón 453-407, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017277-2 Resistencia de Materiales",
-              "profesor": "Henry Octavio Cortes Ramos",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "M 11:00–13:00 · Salón 453-405, edificio 71. J 11:00–13:00 · Salón 453-409, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017277-3 Resistencia de Materiales",
-              "profesor": "Nelson Arzola De La Peña",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "M 14:00–16:00 · Salón 453-407, edificio 71. J 14:00–16:00 · Salón 453-407, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017268",
-      "nombre": "Mecanismos",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017268:act:1",
-          "nombre": "CLASE TEORICA 2017268 (2017268)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017268-1 Mecanismos",
-              "profesor": "Fernando José Rodríguez Mesa",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "V",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "X 07:00–09:00. V 07:00–09:00 · Salón 454-402, edificio 78.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017268-2 Mecanismos",
-              "profesor": "Henry Octavio Cortes Ramos",
-              "facultad": null,
-              "cuposDisponibles": 26,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "V",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "L 07:00–09:00. V 09:00–11:00 · Salón 454-402, edificio 78.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017267",
-      "nombre": "Materiales de Ingeniería",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017267:act:1",
-          "nombre": "CLASE TEORICA 2017267 (2017267)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017267-1 Materiales de Ingeniería",
-              "profesor": "Helia Bibiana Leon Molina",
-              "facultad": null,
-              "cuposDisponibles": 20,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "L 11:00–13:00 · Salón 407-101, edificio 122. X 11:00–13:00 · Salón 407-101, edificio 122. J 11:00–13:00 · Salón 407-101, edificio 122.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017267-2 Materiales de Ingeniería",
-              "profesor": "Jhon Jairo Olaya Florez",
-              "facultad": null,
-              "cuposDisponibles": 20,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "V",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "L 09:00–11:00 · Salón 401-PAR-B, edificio 119. X 09:00–11:00 · Salón 401-PAR-B, edificio 119. V 09:00–11:00 · Salón 401-PAR-B, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017272",
-      "nombre": "Principios de mecánica de fluidos",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017272:act:1",
-          "nombre": "CLASE TEORICA 2017272 (2017272)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017272-1 Principios de Mecánica de Fluidos",
-              "profesor": "Gabriel Meluk Orozco",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "L 14:00–16:00 · Salón 453-405, edificio 71. X 14:00–16:00 · Salón 453-405, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017272-2 Principios de Mecánica de Fluidos",
-              "profesor": "Gabriel Meluk Orozco",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "M 11:00–13:00 · Salón 453-409, edificio 71. X 11:00–13:00 · Salón 453-405, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
       "codigoAsignatura": "2017293",
       "nombre": "Modelación matemática",
       "tipologia": "FUND. OBLIGATORIA (B)",
@@ -2935,427 +4227,6 @@
       ]
     },
     {
-      "codigoAsignatura": "2017273",
-      "nombre": "Procesos de Manufactura I",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017273:act:1",
-          "nombre": "CLASE TEORICA (2017273)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017273-1 Procesos de Manufactura I",
-              "profesor": "Edgar Espejo Mora",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "V",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 09:00–11:00 · Salón 453-409, edificio 71. X 09:00–11:00 · Salón 453-409, edificio 71. V 09:00–11:00 · Salón 453-409, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "22/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017273-2 Procesos de Manufactura I",
-              "profesor": "Monica Johanna Monsalve Arias",
-              "facultad": null,
-              "cuposDisponibles": 35,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "L",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "X 07:00–09:00 · Salón 453-405, edificio 71. L 07:00–09:00 · Salón 453-409, edificio 71. J 07:00–09:00 · Salón 453-417, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017262",
-      "nombre": "Fundamentos de transferencia de calor",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017262:act:3",
-          "nombre": "CLASE MAGISTRAL (2017262)",
-          "grupos": [
-            {
-              "id": "1M",
-              "nombre": "2017262-1M Fundamentos de Transferencia de Calor - Magistral",
-              "profesor": "Sonia Lucia Rincon Prat",
-              "facultad": null,
-              "cuposDisponibles": 9,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–09:00 · Salón 453-233, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        },
-        {
-          "id": "2017262:act:1",
-          "nombre": "CLASE TEORICA (2017262)",
-          "grupos": [
-            {
-              "id": "1T",
-              "nombre": "2017262-1 Fundamentos de Transferencia de Calor - Teórica",
-              "profesor": "Fabian Andres Sanchez Ramirez",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "J 07:00–09:00 · Salón 453-405, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2T",
-              "nombre": "2017262-2 Fundamentos de Transferencia de Calor - Teórica",
-              "profesor": "Sonia Lucia Rincon Prat",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "J 09:00–11:00 · Salón 453-405, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3T",
-              "nombre": "2017262-3 Fundamentos de Transferencia de Calor - Teórica",
-              "profesor": "Sonia Lucia Rincon Prat",
-              "facultad": null,
-              "cuposDisponibles": 30,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "J 11:00–13:00 · Salón 453-405, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        },
-        {
-          "id": "2017262:act:2",
-          "nombre": "CLASE LABORATORIO (2017262)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017262-1 Fundamentos de Transferencia de Calor - Laboratorio",
-              "profesor": "Fabian Andres Sanchez Ramirez",
-              "facultad": null,
-              "cuposDisponibles": 12,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "M 11:00–13:00 · Salón 411-109, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017262-2 Fundamentos de Transferencia de Calor - Laboratorio",
-              "profesor": "Fabian Andres Sanchez Ramirez",
-              "facultad": null,
-              "cuposDisponibles": 12,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 09:00–11:00 · Salón 411-109, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017262-3 Fundamentos de Transferencia de Calor - Laboratorio",
-              "profesor": "Fabian Andres Sanchez Ramirez",
-              "facultad": null,
-              "cuposDisponibles": 12,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "J 11:00–13:00 · Salón 411-109, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017262-4 Fundamentos de Transferencia de Calor - Laboratorio",
-              "profesor": "Fabian Andres Sanchez Ramirez",
-              "facultad": null,
-              "cuposDisponibles": 12,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "J 14:00–16:00 · Salón 411-109, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "5",
-              "nombre": "2017262-5 Fundamentos de Transferencia de Calor - Laboratorio",
-              "profesor": "Juan Miguel Mantilla",
-              "facultad": null,
-              "cuposDisponibles": 12,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "X 09:00–11:00 · Salón 411-109, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "6",
-              "nombre": "2017262-6 Fundamentos de Transferencia de Calor - Laboratorio",
-              "profesor": "Juan Miguel Mantilla",
-              "facultad": null,
-              "cuposDisponibles": 12,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "X 11:00–13:00 · Salón 411-109, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017260",
-      "nombre": "Electrónica básica",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017260:act:2",
-          "nombre": "CLASE MAGISTRAL (2017260)",
-          "grupos": [
-            {
-              "id": "1M",
-              "nombre": "2017260-1M Electrónica Básica - Clase Magistral",
-              "profesor": "Ricardo Emiro Ramirez Heredia / WILFER ARMANDO FIQUITIVA MENDEZ",
-              "facultad": null,
-              "cuposDisponibles": 80,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "16:00",
-                  "fin": "18:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "16:00",
-                  "fin": "18:00"
-                }
-              ],
-              "detalleHorario": "M 16:00–18:00 · Salón 453-232, edificio 71. J 16:00–18:00 · Salón 453-232, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        },
-        {
-          "id": "2017260:act:1",
-          "nombre": "CLASE TEORICA (2017260)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017260-1 Electrónica Básica",
-              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
-              "facultad": null,
-              "cuposDisponibles": 20,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "X 09:00–11:00 · Salón 411-113, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017260-2 Electrónica Básica",
-              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
-              "facultad": null,
-              "cuposDisponibles": 20,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "V 07:00–09:00 · Salón 411-113, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017260-3 Electrónica Básica",
-              "profesor": "WILFER ARMANDO FIQUITIVA MENDEZ",
-              "facultad": null,
-              "cuposDisponibles": 20,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "V 09:00–11:00 · Salón 411-113, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017260-4 Electrónica Básica",
-              "profesor": "Didier Aldana Rodriguez",
-              "facultad": null,
-              "cuposDisponibles": 20,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "L",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "X 14:00–16:00 · Salón 411-113, edificio 125. X 09:00–11:00 · Salón 407-101, edificio 122. L 09:00–11:00 · Salón 453-407, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
       "codigoAsignatura": "2015942",
       "nombre": "Aplicaciones de elementos finitos",
       "tipologia": "FUND. OBLIGATORIA (B)",
@@ -3441,534 +4312,6 @@
               "detalleHorario": "M 18:00–20:00 · Salón 406-104, edificio 62. V 11:00–13:00 · Salón 453-203, edificio 71.",
               "fechaInicio": "29/03/2027",
               "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017258",
-      "nombre": "Diseño de elementos de máquinas I",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017258:act:1",
-          "nombre": "CLASE TEORICA 2017258 (2017258)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017258-1 Diseño de elementos de máquinas I",
-              "profesor": "Henry Octavio Cortes Ramos",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "11:00",
-                  "fin": "13:00"
-                }
-              ],
-              "detalleHorario": "L 11:00–13:00 · Salón 401-202, edificio 119. X 11:00–13:00 · Salón 406-229, edificio 62.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017258-2 Diseño de elementos de máquinas I",
-              "profesor": "Fabian Andres Sanchez Ramirez",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "L 14:00–16:00 · Salón 407-101, edificio 122. X 14:00–16:00 · Salón 407-101, edificio 122.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017274",
-      "nombre": "Procesos de Manufactura II",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017274:act:1",
-          "nombre": "CLASE MAGISTRAL (2017274)",
-          "grupos": [
-            {
-              "id": "1M",
-              "nombre": "2017274 -1M Procesos de Manufactura II - Magistral",
-              "profesor": "Jose Manuel Arroyo Osorio",
-              "facultad": null,
-              "cuposDisponibles": 80,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "V 07:00–09:00 · Salón 401-201, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "22/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        },
-        {
-          "id": "2017274:act:2",
-          "nombre": "CLASE LABORATORIO (2017274)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017274-1 Procesos de Manufactura II",
-              "profesor": "Jose Manuel Arroyo Osorio",
-              "facultad": null,
-              "cuposDisponibles": 15,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "10:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–10:00 · Salón 411-107, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017274-2 Procesos de Manufactura II",
-              "profesor": "Jose Manuel Arroyo Osorio",
-              "facultad": null,
-              "cuposDisponibles": 15,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "10:00"
-                }
-              ],
-              "detalleHorario": "J 07:00–10:00 · Salón 411-107, edificio 125.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "22/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017274-3 Procesos de Manufactura II",
-              "profesor": "Jose Manuel Arroyo Osorio",
-              "facultad": null,
-              "cuposDisponibles": 15,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "14:00",
-                  "fin": "17:00"
-                }
-              ],
-              "detalleHorario": "M 14:00–17:00 · Salón 411-107, edificio 125.",
-              "fechaInicio": "05/04/2027",
-              "fechaFin": "22/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "4",
-              "nombre": "2017274-4 Procesos de Manufactura II",
-              "profesor": "Jose Manuel Arroyo Osorio",
-              "facultad": null,
-              "cuposDisponibles": 15,
-              "horarios": [
-                {
-                  "dia": "J",
-                  "inicio": "14:00",
-                  "fin": "17:00"
-                }
-              ],
-              "detalleHorario": "J 14:00–17:00 · Salón 411-107, edificio 125.",
-              "fechaInicio": "05/04/2027",
-              "fechaFin": "22/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017259",
-      "nombre": "Diseño de elementos de máquinas II",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017259:act:1",
-          "nombre": "CLASE TEORICA 2017259 (2017259)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017259-1 Diseño de Elementos de Máquinas II",
-              "profesor": "Juan Felipe Escobar Huertas",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "L 14:00–16:00 · Salón 453-409, edificio 71. X 14:00–16:00 · Salón 453-409, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017259-2 Diseño de Elementos de Máquinas II",
-              "profesor": "Juan Edilberto Rincon Pardo",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "16:00",
-                  "fin": "18:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "16:00",
-                  "fin": "18:00"
-                }
-              ],
-              "detalleHorario": "L 16:00–18:00 · Salón 453-409, edificio 71. X 16:00–18:00 · Salón 453-409, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017264",
-      "nombre": "Ingeniería de Manufactura",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017264:act:1",
-          "nombre": "CLASE TEORICA 2017264 (2017264)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017264-1 Ingeniería de Manufactura",
-              "profesor": null,
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "M 14:00–16:00 · Salón 401-102, edificio 119. J 14:00–16:00 · Salón 401-102, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017264-2 Ingeniería de Manufactura",
-              "profesor": "Helia Bibiana Leon Molina",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 09:00–11:00 · Salón 401-101, edificio 119. J 09:00–11:00 · Salón 401-101, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2015215",
-      "nombre": "Análisis de sistemas dinámicos",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2015215:act:1",
-          "nombre": "CLASE TEORICA 2015215 (2015215)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2015215-1 Análisis de sistemas dinámicos",
-              "profesor": "Josue Fernando Roncancio Bernal",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "M 07:00–09:00 · Salón 401-208, edificio 119. J 07:00–09:00 · Salón 453-231, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2015215-2 Análisis de sistemas dinámicos",
-              "profesor": "Victor Hugo Grisales Palacio",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "18:00",
-                  "fin": "20:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "18:00",
-                  "fin": "20:00"
-                }
-              ],
-              "detalleHorario": "M 18:00–20:00 · Salón 407-101, edificio 122. J 18:00–20:00 · Salón 407-101, edificio 122.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017261",
-      "nombre": "Fundamentos de control",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 3,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017261:act:1",
-          "nombre": "CLASE TEORICA 2017261 (2017261)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017261-1 Fundamentos de control",
-              "profesor": "Josue Fernando Roncancio Bernal",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "M",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                },
-                {
-                  "dia": "J",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "M 09:00–11:00 · Salón 401-105, edificio 119. J 09:00–11:00 · Salón 401-105, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017261-2 Fundamentos de control",
-              "profesor": "Jorge Ivan Sofrony Esmeral",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                },
-                {
-                  "dia": "X",
-                  "inicio": "14:00",
-                  "fin": "16:00"
-                }
-              ],
-              "detalleHorario": "L 14:00–16:00 · Salón 401-102, edificio 119. X 14:00–16:00 · Salón 401-102, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "27/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "codigoAsignatura": "2017275",
-      "nombre": "Proyecto aplicado de ingeniería",
-      "tipologia": "DISCIPLINAR OBLIGATORIA",
-      "creditos": 4,
-      "periodo": "2027-1",
-      "actividades": [
-        {
-          "id": "2017275:act:2",
-          "nombre": "CLASE MAGISTRAL (2017275)",
-          "grupos": [
-            {
-              "id": "1M",
-              "nombre": "2017275-1M Proyecto aplicado de ingeniería - Magistral",
-              "profesor": "Juan Edilberto Rincon Pardo / JUAN CARLOS GARCIA VERGARA / Aníbal Alejandro Martinez Camelo",
-              "facultad": null,
-              "cuposDisponibles": 120,
-              "horarios": [
-                {
-                  "dia": "L",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "L 09:00–11:00 · Salón 401-PAR-A, edificio 119.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            }
-          ]
-        },
-        {
-          "id": "2017275:act:1",
-          "nombre": "CLASE TEORICA (2017275)",
-          "grupos": [
-            {
-              "id": "1",
-              "nombre": "2017275-1 Proyecto Aplicado de Ingeniería",
-              "profesor": "JUAN CARLOS GARCIA VERGARA",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "07:00",
-                  "fin": "09:00"
-                }
-              ],
-              "detalleHorario": "V 07:00–09:00 · Salón 453-409, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "2",
-              "nombre": "2017275-2 Proyecto Aplicado de Ingeniería",
-              "profesor": "Aníbal Alejandro Martinez Camelo",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "V",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "V 09:00–11:00.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
-              "duracion": null,
-              "jornada": null
-            },
-            {
-              "id": "3",
-              "nombre": "2017275-3 Proyecto Aplicado de Ingeniería",
-              "profesor": "Juan Edilberto Rincon Pardo",
-              "facultad": null,
-              "cuposDisponibles": 25,
-              "horarios": [
-                {
-                  "dia": "X",
-                  "inicio": "09:00",
-                  "fin": "11:00"
-                }
-              ],
-              "detalleHorario": "X 09:00–11:00 · Salón 453-407, edificio 71.",
-              "fechaInicio": "01/02/2027",
-              "fechaFin": "29/05/2027",
               "duracion": null,
               "jornada": null
             }
@@ -4214,6 +4557,313 @@
     }
   ],
   "agrupaciones": [
+    {
+      "id": "mecanica:pos:6:2016506|G1",
+      "posicionId": "mecanica:pos:6:2016506",
+      "etiqueta": "G1",
+      "componentes": [
+        {
+          "id": "2016506:act:1:G1",
+          "bloques": [
+            {
+              "dia": "X",
+              "inicio": "11:00",
+              "fin": "13:00",
+              "nota": null
+            },
+            {
+              "dia": "V",
+              "inicio": "11:00",
+              "fin": "13:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "procedencia": "oferta-verificada-por-actividad-unica-2026"
+    },
+    {
+      "id": "mecanica:pos:6:2016506|G2",
+      "posicionId": "mecanica:pos:6:2016506",
+      "etiqueta": "G2",
+      "componentes": [
+        {
+          "id": "2016506:act:1:G2",
+          "bloques": [
+            {
+              "dia": "L",
+              "inicio": "16:00",
+              "fin": "18:00",
+              "nota": null
+            },
+            {
+              "dia": "X",
+              "inicio": "16:00",
+              "fin": "18:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "procedencia": "oferta-verificada-por-actividad-unica-2026"
+    },
+    {
+      "id": "mecanica:pos:6:2016506|G3",
+      "posicionId": "mecanica:pos:6:2016506",
+      "etiqueta": "G3",
+      "componentes": [
+        {
+          "id": "2016506:act:1:G3",
+          "bloques": [
+            {
+              "dia": "L",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            },
+            {
+              "dia": "X",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "procedencia": "oferta-verificada-por-actividad-unica-2026"
+    },
+    {
+      "id": "mecanica:pos:6:2016506|G4",
+      "posicionId": "mecanica:pos:6:2016506",
+      "etiqueta": "G4",
+      "componentes": [
+        {
+          "id": "2016506:act:1:G4",
+          "bloques": [
+            {
+              "dia": "M",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            },
+            {
+              "dia": "J",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "procedencia": "oferta-verificada-por-actividad-unica-2026"
+    },
+    {
+      "id": "mecanica:pos:6:2016506|G5",
+      "posicionId": "mecanica:pos:6:2016506",
+      "etiqueta": "G5",
+      "componentes": [
+        {
+          "id": "2016506:act:1:G5",
+          "bloques": [
+            {
+              "dia": "M",
+              "inicio": "16:00",
+              "fin": "18:00",
+              "nota": null
+            },
+            {
+              "dia": "J",
+              "inicio": "16:00",
+              "fin": "18:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "procedencia": "oferta-verificada-por-actividad-unica-2026"
+    },
+    {
+      "id": "mecanica:pos:6:2016506|G6",
+      "posicionId": "mecanica:pos:6:2016506",
+      "etiqueta": "G6",
+      "componentes": [
+        {
+          "id": "2016506:act:1:G6",
+          "bloques": [
+            {
+              "dia": "L",
+              "inicio": "16:00",
+              "fin": "18:00",
+              "nota": null
+            },
+            {
+              "dia": "X",
+              "inicio": "16:00",
+              "fin": "18:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "procedencia": "oferta-verificada-por-actividad-unica-2026"
+    },
+    {
+      "id": "mecanica:pos:6:2024045|G1",
+      "posicionId": "mecanica:pos:6:2024045",
+      "etiqueta": "G1",
+      "componentes": [
+        {
+          "id": "2024045:act:1:G1",
+          "bloques": [
+            {
+              "dia": "L",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            },
+            {
+              "dia": "X",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "procedencia": "oferta-verificada-por-actividad-unica-2026"
+    },
+    {
+      "id": "mecanica:pos:5:2017266|2017266:act:1:G1",
+      "posicionId": "mecanica:pos:5:2017266",
+      "etiqueta": "Teórica G1",
+      "componentes": [
+        {
+          "id": "2017266:act:1:G1",
+          "bloques": [
+            {
+              "dia": "L",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            },
+            {
+              "dia": "X",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "analizable": false,
+      "procedencia": "oferta-2026-2-actividad-sin-agrupacion-verificada"
+    },
+    {
+      "id": "mecanica:pos:5:2017266|2017266:act:1:G2",
+      "posicionId": "mecanica:pos:5:2017266",
+      "etiqueta": "Teórica G2",
+      "componentes": [
+        {
+          "id": "2017266:act:1:G2",
+          "bloques": [
+            {
+              "dia": "M",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            },
+            {
+              "dia": "J",
+              "inicio": "14:00",
+              "fin": "16:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "analizable": false,
+      "procedencia": "oferta-2026-2-actividad-sin-agrupacion-verificada"
+    },
+    {
+      "id": "mecanica:pos:5:2017266|2017266:act:2:G1",
+      "posicionId": "mecanica:pos:5:2017266",
+      "etiqueta": "Taller G1",
+      "componentes": [
+        {
+          "id": "2017266:act:2:G1",
+          "bloques": [
+            {
+              "dia": "J",
+              "inicio": "07:00",
+              "fin": "09:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "analizable": false,
+      "procedencia": "oferta-2026-2-actividad-sin-agrupacion-verificada"
+    },
+    {
+      "id": "mecanica:pos:5:2017266|2017266:act:2:G2",
+      "posicionId": "mecanica:pos:5:2017266",
+      "etiqueta": "Taller G2",
+      "componentes": [
+        {
+          "id": "2017266:act:2:G2",
+          "bloques": [
+            {
+              "dia": "J",
+              "inicio": "09:00",
+              "fin": "11:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "analizable": false,
+      "procedencia": "oferta-2026-2-actividad-sin-agrupacion-verificada"
+    },
+    {
+      "id": "mecanica:pos:5:2017266|2017266:act:2:G3",
+      "posicionId": "mecanica:pos:5:2017266",
+      "etiqueta": "Taller G3",
+      "componentes": [
+        {
+          "id": "2017266:act:2:G3",
+          "bloques": [
+            {
+              "dia": "M",
+              "inicio": "07:00",
+              "fin": "09:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "analizable": false,
+      "procedencia": "oferta-2026-2-actividad-sin-agrupacion-verificada"
+    },
+    {
+      "id": "mecanica:pos:5:2017266|2017266:act:2:G4",
+      "posicionId": "mecanica:pos:5:2017266",
+      "etiqueta": "Taller G4",
+      "componentes": [
+        {
+          "id": "2017266:act:2:G4",
+          "bloques": [
+            {
+              "dia": "V",
+              "inicio": "07:00",
+              "fin": "09:00",
+              "nota": null
+            }
+          ]
+        }
+      ],
+      "analizable": false,
+      "procedencia": "oferta-2026-2-actividad-sin-agrupacion-verificada"
+    },
     {
       "id": "mecanica:pos:1:2015711|G1",
       "posicionId": "mecanica:pos:1:2015711",
@@ -6645,6 +7295,11 @@
   ],
   "exclusionesAgrupacion": [
     {
+      "posicionId": "mecanica:pos:5:2017266",
+      "codigoAsignatura": "2017266",
+      "motivo": "actividades-multiples-sin-agrupacion-verificada"
+    },
+    {
       "posicionId": "mecanica:pos:6:2017293",
       "codigoAsignatura": "2017293",
       "motivo": "actividades-multiples-sin-agrupacion-verificada"
@@ -6730,9 +7385,9 @@
       "fechaCaptura": null
     },
     "oferta": {
-      "descripcion": "Programación oficial departamental de Ingeniería Mecánica y Mecatrónica, por códigos con correspondencia en el catálogo del programa. Cobertura parcial de la oferta 2027-1S. Cupos disponibles: cupo total menos inscritos en el corte del archivo.",
-      "fechaCaptura": "2026-11-20",
-      "periodo": "2027-1"
+      "descripcion": "Oferta de referencia complementada por código con la programación departamental 2027-1S del 20/11/2026. Cada oferta distingue su periodo cuando consta. En la actualización departamental, los cupos disponibles corresponden a cupo total menos inscritos en ese corte.",
+      "fechaCaptura": null,
+      "periodo": null
     },
     "malla": {
       "descripcion": "Malla curricular del Acuerdo No. 68 de 2018, PDF página 1: 180 créditos (B58/C86/L36) y 12 adicionales de inglés.",
@@ -6741,7 +7396,7 @@
     "metadatos": {
       "malla": "MallaCurricular-IngenieraMecnicaUNAL_Ac_86_-18_.pdf",
       "tipologias": "Malla inicial y Mecanica.txt; diferencias conservadas para revisión.",
-      "horarios": "Programación 2027-1S Ingeniería Mecánica y Mecatrónica · corte 20/11/2026 · oferta parcial departamental.",
+      "horarios": "Referencia previa + actualización departamental 2027-1 (20/11/2026). Los horarios conservados de la referencia previa están pendientes de confirmación para 2027-1.",
       "requisitos": "Condiciones, evidencia y umbrales: data/programas/mecanica/revision-prerrequisitos-2026.json"
     },
     "requisitos": {

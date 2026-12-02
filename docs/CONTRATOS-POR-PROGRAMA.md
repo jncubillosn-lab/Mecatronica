@@ -1,8 +1,8 @@
 # DAT-01 — Contratos independientes y ajustes académicos
 
-El periodo de la oferta se declara por programa. Véase la [programación departamental 2027-1](#6-programación-departamental-2027-1) para Mecánica y Mecatrónica y la [revisión de agrupaciones de 2026-2](AGRUPACIONES-OFERTA-2026.md) para las ofertas de ese periodo.
+Cada oferta declara su periodo cuando la fuente lo informa. Véase la [programación departamental 2027-1](#6-programación-departamental-2027-1) para Mecánica y Mecatrónica y la [revisión de agrupaciones de 2026-2](AGRUPACIONES-OFERTA-2026.md) para las ofertas de ese periodo.
 
-**Estado vigente:** 1.1.18. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
+**Estado vigente:** 1.1.19. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
 
 ## 1. Propiedad y ubicación
 
@@ -66,13 +66,13 @@ En los contratos con oferta 2026-2 de Química y Electrónica, TPI (`2024045`) d
 
 ## 6. Programación departamental 2027-1
 
-Mecánica y Mecatrónica incorporan el Excel oficial «Programación 2027-1S Ingeniería Mecánica y Mecatrónica» del 20 de noviembre de 2026. Es un corte departamental parcial. La asignación por programa usa los códigos que tienen correspondencia en sus catálogos. En conjunto se incorporaron 39 de los 82 códigos del archivo, 12 de ellos en ambos programas. Los 43 códigos sin correspondencia quedan pendientes de clasificación. Los cursos del catálogo ausentes del archivo, como TPI (2024045), carecen de oferta verificada en este corte.
+Mecánica y Mecatrónica incorporan el Excel oficial «Programación 2027-1S Ingeniería Mecánica y Mecatrónica» del 20 de noviembre de 2026. Es un corte departamental parcial. La asignación por programa usa los códigos que tienen correspondencia en sus catálogos. En conjunto se incorporaron 39 de los 82 códigos del archivo, 12 de ellos en ambos programas. Los 43 códigos sin correspondencia quedan pendientes de clasificación. El Excel actualiza los códigos cubiertos. Para los demás códigos se conservan oferta, agrupaciones y exclusiones de la referencia existente, con sus periodos e identidades originales. El estado combinado sirve de referencia para la planeación mientras se confirman los horarios faltantes de 2027-1.
 
-| Programa | Asignaturas ofertadas | Grupos de actividad | Opciones analizables | Fichas solo consulta |
-|---|---:|---:|---:|---:|
-| Mecánica | 29 | 108 | 73 | 25 |
-| Mecatrónica | 22 | 81 | 54 | 7 |
+| Programa | Códigos actualizados del Excel | Códigos conservados de la referencia | Total de asignaturas con registro de oferta |
+|---|---:|---:|---:|
+| Mecánica | 29 | 3 | 32 |
+| Mecatrónica | 22 | 42 | 64 |
 
 Una fila por docente puede repetir la misma sesión. El grupo conserva los docentes informados y una franja por día e intervalo, con las aulas en `detalleHorario`. `cuposDisponibles` es la diferencia entre cupo e inscritos al corte del Excel. Las fechas de cada grupo proceden del archivo.
 
-La programación informa actividades y franjas. Se conservaron relaciones explícitas del contrato inmediatamente anterior únicamente cuando coincidían los grupos constituyentes y sus franjas en la nueva programación. Conservar una relación con esos datos mantiene la identidad de sus bloques. Las actividades sin relación respaldada se consultan por separado. Los ajustes de TPI sobre horarios de 2026 dejan de aplicarse a los dos contratos de 2027-1. Los mínimos curriculares documentados siguen en sus respectivas referencias.
+La programación informa actividades y franjas. Se conservaron relaciones explícitas del contrato inmediatamente anterior únicamente cuando coincidían los grupos constituyentes y sus franjas en la nueva programación. Conservar una relación con esos datos mantiene la identidad de sus bloques. Las actividades sin relación respaldada se consultan por separado. TPI (2024045) queda con su único grupo de referencia de lunes y miércoles de 14:00 a 16:00 en las dos carreras. El Excel departamental no informa un horario para TPI en 2027-1.
