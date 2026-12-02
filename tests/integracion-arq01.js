@@ -221,6 +221,7 @@ async function main() {
     cambiarOptativa('2016500');
     assert.match(directos(),/Fundamentos de Mecánica/);
     assert.doesNotMatch(directos(),/Cálculo Integral/);
+    assert.doesNotMatch(d.querySelector('.sidecard').textContent,/Física Moderna exige/);
     cambiarOptativa('');
     assert.match(d.querySelector('.mcard-opciones .mcard.sel').textContent,/Optativa de Física/);
     assert.match(directos(),/Ninguno/);
