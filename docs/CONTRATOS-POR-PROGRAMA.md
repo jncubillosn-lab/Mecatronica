@@ -2,7 +2,7 @@
 
 Cada oferta declara su periodo cuando la fuente lo informa. Véase la [programación departamental 2027-1](#6-programación-departamental-2027-1) para Mecánica y Mecatrónica y la [revisión de agrupaciones de 2026-2](AGRUPACIONES-OFERTA-2026.md) para las ofertas de ese periodo.
 
-**Estado vigente:** 1.1.21. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
+**Estado vigente:** 1.1.22. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
 
 ## 1. Propiedad y ubicación
 
@@ -88,7 +88,7 @@ La programación informa actividades y franjas. Se conservaron relaciones explí
 
 El Acuerdo 10 de Mecánica cierra con la fecha del 5 de septiembre de 2024. Se conserva esa fecha como la que figura al pie del acto. Los artículos 4 y 5 distinguen el periodo de transición 2024-2S de la entrada en vigencia por publicación. El 2 de diciembre de 2026 que figura en los PDF consultados es la fecha de impresión.
 
-**Mecatrónica.** El artículo 1 confirma los 52 créditos de C y el prerrequisito de Ingeniería y Desarrollo Sostenible para TPI, los 65 de C para Proyecto Aplicado de Ingeniería y los 69 de C para Trabajo de Grado. La versión del Gestor aplica 69 C a la posición existente (2017297). La modalidad 2017298 comparte ese requisito y los seis créditos del Trabajo de Grado. El contrato conserva los requisitos comunes de las optativas de Informática, Materiales y Procesos y Automatización y Control. En Física y Ciencias Económicas se muestran como nota las condiciones de cada alternativa en las dos casillas genéricas.
+**Mecatrónica.** El artículo 1 confirma los 52 créditos de C y el prerrequisito de Ingeniería y Desarrollo Sostenible para TPI, los 65 de C para Proyecto Aplicado de Ingeniería y los 69 de C para Trabajo de Grado. La versión del Gestor aplica 69 C a la posición existente (2017297). La modalidad 2017298 comparte ese requisito y los seis créditos del Trabajo de Grado. El contrato conserva los requisitos comunes de las optativas de Informática, Materiales y Procesos y Automatización y Control. Cada casilla de optativa documentada permite proyectar los créditos y los requisitos de la alternativa elegida.
 
 **Mecánica.** El artículo 1 fija Álgebra Lineal y Cálculo Integral como prerrequisitos de Ecuaciones Diferenciales. La tabla de Álgebra Lineal carece de requisito. Se cargan los 65 créditos C de Proyecto Aplicado de Ingeniería (2017275) y los 69 créditos C de Trabajo de Grado (2017295). La modalidad 2017296 comparte el umbral de 69 C. Para TPI el artículo 1 enumera 2017276, 47 créditos C e Ingeniería y Desarrollo Sostenible. El Gestor conserva la oferta de referencia asociada al código 2024045, con su vínculo a Ingeniería y Desarrollo Sostenible. La equivalencia de códigos está pendiente y el mínimo de 47 C figura como nota en la casilla, sin activarse como regla de la oferta 2024045.
 
@@ -112,4 +112,12 @@ La malla gráfica identifica las casillas de Física en III y V y de Ingeniería
 | Ingeniería Térmica y Fluidos | 2017263 · Fundamentos de Turbomaquinaria | Fundamentos de Transferencia de Calor |
 | Ingeniería Térmica y Fluidos | 2027953 · Termodinámica de Sistemas Energéticos | Fundamentos de Transferencia de Calor |
 
-El Gestor muestra las condiciones de Física en notas por alternativa. Para las dos posiciones de Ingeniería Térmica y Fluidos, el mapa representa el prerrequisito común de las cuatro opciones. [Artículo 1 del Acuerdo 10 de 2023](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=109293) · [Malla gráfica de Mecánica](https://ingenieria.bogota.unal.edu.co/images/recursos/pregrado/IngMecanica/MallaCurricular-IngenieraMecnicaUNAL_Ac_86_-18_.pdf)
+Las casillas de Física permiten seleccionar una alternativa y mostrar sus propios prerrequisitos. Para las dos posiciones de Ingeniería Térmica y Fluidos, el mapa representa el prerrequisito común de las cuatro opciones. [Artículo 1 del Acuerdo 10 de 2023](https://legal.unal.edu.co/rlunal/home/doc.jsp?d_i=109293) · [Malla gráfica de Mecánica](https://ingenieria.bogota.unal.edu.co/images/recursos/pregrado/IngMecanica/MallaCurricular-IngenieraMecnicaUNAL_Ac_86_-18_.pdf)
+
+
+### Alternativas en el contrato
+
+En las posiciones flexibles con alternativas verificadas, `optativas` contiene el código institucional, el nombre,
+los créditos y los IDs curriculares de los prerrequisitos de cada opción. `nota` expresa condiciones que no tienen
+una posición propia, como la nivelación según clasificación individual. `tituloOptativa` identifica la agrupación
+en la malla. Mecánica y Mecatrónica incorporan las opciones comprobadas en los acuerdos citados.

@@ -90,3 +90,11 @@ El contexto del escenario y los archivos exportados conservan programaId del con
 Los archivos del formato vigente version:1 anteriores a la adición de programaId solo se aceptan manualmente si sus referencias permiten identificar inequívocamente la base. Una copia local sin metadato se recupera dentro de la clave ya separada por programa. Esto conserva el formato vigente y no restablece lectores de versiones retiradas. Los archivos sin contexto ni referencias suficientes se rechazan sin modificar el escenario activo.
 
 La validación incluye los tipos y las relaciones usados por motor y vistas, sin exigir datos completos. Los créditos y semestres desconocidos permanecen nulos; los grupos sin horarios son válidos. Los cambios no pueden sobrescribir IDs ni analizable de la referencia. [Las regresiones](../tests/frontera-escenarios.js) cubren los archivos ajenos, valores no utilizables y conservación del estado válido.
+
+
+## Optativas y orden del mapa
+
+Cada edición de malla puede guardar opcionalmente `optativa` (código de la alternativa elegida) y `orden`
+(posición numérica dentro del semestre). Las dos propiedades se guardan por ID curricular. Al importar se usan
+las alternativas de la referencia vigente para reconstruir créditos y prerrequisitos. Una alternativa que ya no
+figura en el contrato se limpia y se recuperan las demás modificaciones del archivo.

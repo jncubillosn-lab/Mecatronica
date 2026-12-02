@@ -5,12 +5,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { EntradaAcademica } = require('../js/entrada.js');
 const { EscenarioPersonal } = require('../js/escenarios.js');
+const { PlanCurricular, CalendarioAcademico } = require('../js/modelo.js');
 const raiz=path.join(__dirname,'..');
 const leer=p=>fs.readFileSync(path.join(raiz,p),'utf8');
 const contrato=JSON.parse(leer('datos/programas/mecatronica/academico.json'));
 const raw=new EntradaAcademica(contrato).generarEscenarioBase();
 const modulo=new Function('RAW',leer('js/modelo.js')+'\n'+leer('js/entrada.js')+'\n'+
-  leer('js/analisis.js')+'\nreturn {fromRaw,compute}')(raw);
+  leer('js/analisis.js')+'\nreturn {fromRaw,compute,lineage}')(raw);
 const base=modulo.fromRaw(raw);
 const copiar=EscenarioPersonal.copia;
 function probar(nombre,trabajo){trabajo();console.log('OK '+nombre);}
@@ -156,6 +157,42 @@ probar('Unidad opcional ausente no se inventa al calcular diferencias',()=>{
       inicio:raw.calendario.inicio,fin:raw.calendario.fin
     });
   },/Unidad académica inválida/);
+});
+
+probar('Las optativas sustituyen los requisitos de la alternativa anterior y cuentan sus créditos',()=>{
+  const s=copiar(base);
+  const m=s.malla.find(p=>p.idPos==='mecatronica:pos:optativa-fisica-v');
+  const plan=new PlanCurricular(s), creditos=plan.resumenSemestre(m.s).total;
+  assert.equal(m.optativas.length,4);
+  m.optativa='1000020';
+  assert.deepEqual([...modulo.lineage(s,m.n).up].filter(([,d])=>d===1).map(([n])=>n).sort(),
+    ['Cálculo Integral','Ecuaciones Diferenciales']);
+  assert.equal(plan.resumenSemestre(m.s).total,creditos+1);
+  m.optativa='2016500';
+  assert.deepEqual([...modulo.lineage(s,m.n).up].filter(([,d])=>d===1).map(([n])=>n),['Fundamentos de Mecánica']);
+  assert.equal(plan.resumenSemestre(m.s).total,creditos);
+  assert.deepEqual(s.pre,base.pre);
+  const archivo=EscenarioPersonal.empaquetar(base,s);
+  assert.deepEqual(archivo.cambios.malla.map(p=>p.valores),[{optativa:'2016500'}]);
+  const recuperado=EscenarioPersonal.recuperar(base,archivo,new CalendarioAcademico(raw.calendario));
+  assert.deepEqual(recuperado,s);
+  const actualizado=copiar(base);
+  actualizado.malla.find(p=>p.idPos===m.idPos).optativas=[];
+  const revisado=EscenarioPersonal.recuperar(actualizado,archivo,new CalendarioAcademico(raw.calendario));
+  assert.equal(revisado.malla.find(p=>p.idPos===m.idPos).optativa,undefined);
+});
+
+probar('Ordenar un semestre conserva créditos, posiciones y orden relativo al recuperar',()=>{
+  const s=copiar(base), plan=new PlanCurricular(s);
+  const columna=estado=>estado.malla.filter(p=>p.s===1).sort(PlanCurricular.compararOrden).map(p=>p.n);
+  const nombres=columna(base), resumen=plan.resumenSemestre(1);
+  assert(plan.ubicar(nombres[2],1,nombres[0],false));
+  assert.deepEqual(columna(s),[nombres[2],...nombres.slice(0,2),...nombres.slice(3)]);
+  assert.deepEqual(plan.resumenSemestre(1),resumen);
+  const archivo=EscenarioPersonal.empaquetar(base,s);
+  assert(archivo.cambios.malla.every(p=>p.posicionId && Object.keys(p.valores).join()==='orden'));
+  const recuperado=EscenarioPersonal.recuperar(base,archivo,new CalendarioAcademico(raw.calendario));
+  assert.deepEqual(columna(recuperado),columna(s));
 });
 
 console.log('Persistencia vigente: comprobaciones finalizadas.');

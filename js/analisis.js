@@ -37,7 +37,10 @@ function fromRaw(D) {
   return {
     programaId: D.programa?.id || null,
     params: { dists: [...D.opciones.distanciasIniciales], indirect: D.opciones.excluirIndirectos ? 1 : 0 },
-    malla: D.malla.map(([n, s, nota, cr, comp, car, idPos]) => ({ n, s, nota: nota || '', cr: cr == null ? null : cr, comp: comp || '', car: car || '', idPos: idPos || null, unidad: '' })),
+    malla: D.malla.map(([n, s, nota, cr, comp, car, idPos, optativas, tituloOptativa]) => ({
+      n, s, nota: nota || '', cr: cr ?? null, comp: comp || '', car: car || '', idPos: idPos || null, unidad: '',
+      ...(optativas?.length ? { optativas, tituloOptativa:typeof tituloOptativa === 'string' ? tituloOptativa : n } : {})
+    })),
     pre: D.pre.map(([r, t, m, rId, tId]) => ({ r, t, m: m || '', rId: rId || null, tId: tId || null })), // IDs del contrato, nombres para interfaz y ediciones personales sin ID
     asg: D.asg.map(a => a[0]),
     grupos: D.gr.map(([a, g, c1, c2, ref, analizable]) => ({ a, g, c1, c2: c2 || '', on: true, ref: ref || null, analizable: analizable !== false })),
@@ -68,9 +71,7 @@ function closure(S) {
   // El contrato utiliza IDs estables; las ediciones personales y la interfaz
   // todavía pueden conservar nombres. Resolver por ID evita depender del
   // texto visible cuando existe una referencia académica inequívoca.
-  const nombresPorId = new Map(S.malla.filter(m => m.idPos).map(m => [m.idPos, m.n]));
-  const nombre = (id, antiguo) => id && nombresPorId.has(id) ? nombresPorId.get(id) : antiguo;
-  const relaciones = S.pre.map(p => ({ r: nombre(p.rId, p.r), t: nombre(p.tId, p.t) }));
+  const relaciones = relacionesCurriculares(S);
   relaciones.forEach(p => { if (!adj.has(p.r)) adj.set(p.r, []); adj.get(p.r).push(p.t); });
   const desc = new Map();
   for (const n of adj.keys()) {
@@ -188,6 +189,26 @@ function wouldCycle(S, r, t) {
   return !!(desc.get(t) && desc.get(t).has(r));
 }
 
+/**
+ * Relaciones activas de S. Elegir una optativa añade sus requisitos al mapa
+ * sin guardar aristas derivadas en el escenario ni duplicar requisitos comunes.
+ */
+function relacionesCurriculares(S) {
+  const porId = new Map(S.malla.filter(p => p.idPos).map(p => [p.idPos, p.n]));
+  const relaciones = S.pre.map(p => ({ ...p, r:porId.get(p.rId) ?? p.r, t:porId.get(p.tId) ?? p.t }));
+  const claves = new Set(relaciones.map(p => JSON.stringify([p.r,p.t])));
+  for (const p of S.malla) {
+    const opcion = p.optativas?.find(o => o.codigo === p.optativa);
+    for (const id of opcion?.prerrequisitos || []) {
+      const r = porId.get(id), clave = JSON.stringify([r,p.n]);
+      if (!r || claves.has(clave)) continue;
+      claves.add(clave);
+      relaciones.push({ r, t:p.n, rId:id, tId:p.idPos, optativa:true });
+    }
+  }
+  return relaciones;
+}
+
 /* Ascendientes (requisitos) y descendientes (lo que abre), con profundidad. */
 function lineage(S, n) {
   const up = new Map(), down = new Map();
@@ -199,13 +220,11 @@ function lineage(S, n) {
       frontier = nxt;
     }
   };
-  const porId=new Map(S.malla.filter(m=>m.idPos).map(m=>[m.idPos,m.n]));
-  const nombre=(id, anterior)=>id&&porId.has(id)?porId.get(id):anterior;
-  const relaciones=S.pre.map(p=>({r:nombre(p.rId,p.r),t:nombre(p.tId,p.t)}));
+  const relaciones = relacionesCurriculares(S);
   walk(n, up, x => relaciones.filter(p => p.t === x).map(p => p.r));
   walk(n, down, x => relaciones.filter(p => p.r === x).map(p => p.t));
   return { up, down };
 }
 
-if (typeof module !== 'undefined') module.exports = { glabel, fromRaw, compute, closure, clone, wouldCycle, lineage, clashDetail, semOf, overlap };
+if (typeof module !== 'undefined') module.exports = { glabel, fromRaw, compute, closure, clone, wouldCycle, lineage, relacionesCurriculares, clashDetail, semOf, overlap };
 

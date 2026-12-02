@@ -293,6 +293,12 @@ table.mx{border-collapse:separate;border-spacing:2px;margin:0 auto}
 .mcols{display:grid;grid-auto-flow:column;grid-auto-columns:124px;gap:22px;position:relative;z-index:1;min-width:max-content}
 .mcol{display:flex;flex-direction:column;gap:9px;min-height:200px;border-radius:12px;padding:0 0 10px}
 .mcol.drop{background:var(--accent-soft);outline:2px dashed var(--accent)}
+.mcard-opciones{position:relative;min-width:0;display:grid;gap:3px}
+.mcard-opciones select{width:100%;min-width:0;text-overflow:ellipsis;font-size:11px;padding:4px 3px}
+.malla-insercion-antes,.malla-insercion-despues{position:relative}
+.malla-insercion-antes::after,.malla-insercion-despues::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--accent);pointer-events:none}
+.malla-insercion-antes::after{top:-6px}
+.malla-insercion-despues::after{bottom:-6px}
 .mcol h4{margin:0 0 4px;font:650 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:center}
 .mcard{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:8px 10px 9px;font-size:12.5px;font-weight:600;line-height:1.25;min-height:50px;display:grid;gap:5px;transition:opacity .15s,box-shadow .15s}
 .mcard small{font:500 10.5px var(--sans);color:var(--ink3);display:flex;justify-content:space-between;gap:6px}

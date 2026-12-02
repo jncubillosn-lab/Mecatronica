@@ -72,7 +72,7 @@ function pageInicio() {
   ${SIN_DATOS?'<div class="hint">Esta estructura mostrará los supuestos de la fuente cuando exista un contrato académico.</div>':`<details class="fold"><summary>Supuestos de los datos</summary><dl>
     <dt>Asignaturas incluidas</dt><dd>El contrato de ${esc(PROGRAMA.nombre)} registra ${S.malla.length} posiciones curriculares. ${S.asg.length} tienen agrupaciones cargadas para analizar horarios; las demás permanecen en la malla.</dd>
     <dt>Horas</dt><dd>Se consultan únicamente los días y franjas declarados en el contrato de la carrera; no se completan horarios faltantes.</dd>
-    <dt>Prerrequisitos</dt><dd>Se consideran las ${S.pre.length} relaciones expresamente registradas en este plan; las faltantes no se infieren. Los mínimos de créditos se consultan en la malla y no determinan choques de horarios.</dd>
+    <dt>Prerrequisitos</dt><dd>Se consideran las ${relacionesCurriculares(S).length} relaciones expresamente registradas en este plan; las faltantes no se infieren. Los mínimos de créditos se consultan en la malla y no determinan choques de horarios.</dd>
     <dt>Grupos y actividades</dt><dd>${SIN_GRUPOS_CARGADOS?'No hay grupos académicos cargados para este programa. No se pueden concluir interferencias.':'Solo se utilizan agrupaciones de actividades declaradas explícitamente en el contrato; no se combinan magistrales y laboratorios por suposiciones.'}</dd>
     <dt>Tus cambios</dt><dd>Se guardan solos en este navegador. «Guardar» descarga el escenario, «Cargar» lo recupera y «Restablecer» vuelve a los datos de referencia del programa.</dd></dl></details>`}`;
 }
@@ -589,15 +589,16 @@ function proyeccionLibresMalla(estado, referencia, fijadas = new Set(), equilibr
         libres.push({ ...m, _libreVirtual: false, _libreOrigen: m.n,
           _libreReferencia: m.s });
       }
-    } else if (componentes.get(m.comp)?.enPlan !== false && Number.isFinite(m.cr) &&
+    } else if (componentes.get(m.comp)?.enPlan !== false && Number.isFinite(PlanCurricular.creditosDe(m)) &&
                Number.isInteger(m.s) && m.s >= 1 && m.s <= maxSem) {
-      cargas[m.s] += m.cr;
+      cargas[m.s] += PlanCurricular.creditosDe(m);
     }
   }
   const creditos = estado.malla.filter(m => m.comp === libre && Number.isFinite(m.cr))
     .reduce((sum, m) => sum + m.cr, 0);
   const fijasAhora = libres.filter(m => !equilibrar ||
     fijadas.has(m._libreOrigen) ||
+    m.orden != null ||
     originales.get(m.idPos || m._libreOrigen) !== m._libreReferencia ||
     !Number.isFinite(m.cr) || m.cr <= 0);
   const porUbicar = libres.filter(m => !fijasAhora.includes(m));
@@ -630,6 +631,24 @@ function proyeccionLibresMalla(estado, referencia, fijadas = new Set(), equilibr
     incompleto:estado.malla.some(m => m.comp === libre && !Number.isFinite(m.cr)),
     cargas:cargas.slice(1) };
 }
+/** Orden de posiciones reales para los controles de subir y bajar. */
+function ordenVisibleMalla(semestre) {
+  return S.malla.filter(m => m.s === semestre && mallaVisible(m) &&
+    (!ui.malla.soloHor || S.asg.includes(m.n)) &&
+    !(m.comp === idComponenteLibre(S.tipos) && Number.isInteger(m.cr) && m.cr > 3))
+    .sort(PlanCurricular.compararOrden);
+}
+function tituloMalla(m) {
+  return PlanCurricular.optativa(m)?.nombre || m.tituloOptativa || m.n;
+}
+function selectorOptativa(m) {
+  const tomadas = new Set(S.malla.filter(p => p !== m && p.n !== m.n).map(p => p.optativa));
+  return `<select class="malla-optativa" id="optativa-${esc(m.idPos)}" data-chg="m-optativa" data-n="${esc(m.n)}"
+    aria-label="${esc(m.tituloOptativa)} · semestre ${m.s}">
+    <option value="">Elegir optativa</option>
+    ${m.optativas.map(o => `<option value="${esc(o.codigo)}" ${m.optativa === o.codigo ? 'selected' : ''} ${tomadas.has(o.codigo) ? 'disabled' : ''}>${esc(o.nombre)}${o.creditos == null ? '' : ' · ' + o.creditos + ' cr'}</option>`).join('')}
+  </select>`;
+}
 function semHead(s, visibles) {
   const c = semCred(s, visibles);
   return `<span class="semcr" title="${c.incompleto ? 'Créditos registrados (hay asignaturas sin créditos definidos): ' : ''}${c.total} créditos en total${c.adicionales ? ` (${c.plan} del plan + ${c.adicionales} adicionales)` : ''}"><b class="num">${c.plan}${c.adicionales ? '+' + c.adicionales : ''}</b></span>`;
@@ -654,7 +673,7 @@ function pageMalla() {
   const L=sel?lineage(S,sel):null;
   const maxSem=SIN_DATOS?0:maxSemester(S);
   const cols=Array.from({length:maxSem},(_,i)=>i+1).map(s=>{
-    const cs=visibles.filter(m=>m.s===s);
+    const cs=visibles.filter(m=>m.s===s).sort(PlanCurricular.compararOrden);
     return `<div class="mcol" data-sem="${s}"><h4>Semestre ${s} ${semHead(s,cs)}</h4>${cs.map(m=>{
       const virtual=!!m._libreVirtual;
       const esLibre=!!idLibre && m.comp===idLibre;
@@ -664,10 +683,14 @@ function pageMalla() {
       if(esLibre)cls+=' mcard-libre';
       if(L) cls+=m.n===M.sel?' sel':L.up.has(m.n)?' up':L.down.has(m.n)?' down':' dim';
       const sugerencia = esLibre && M.equilibrar && m.s !== m._libreReferencia;
-      return `<button class="mcard ${cls}"${atributoComponente(m.comp)} draggable="true" data-act="m-sel" data-n="${esc(m.n)}" aria-pressed="${m.n===M.sel}" title="${sugerencia?'Ubicación visual sugerida; ':''}Arrastra a otro semestre para cambiar tu escenario"><span class="mt"><span>${esc(m.n)}</span><span class="cr" title="Créditos">${m.cr==null?'—':m.cr} cr</span></span><small><span>${esc(compName(m.comp))}${m.car?' · '+esc(carName(m.car)):''}</span></small>${check&&check.low?`<small><span class="tag heat">Faltan ${req.min-check.total} cr. previos</span></small>`:''}${sc?`<small><span>${sc.grupos} grupos</span><span class="num">${sc.sumTotal ? pct(sc.idxG) + ' chocan' : 'Sin comparación'}</span></small><span class="heatbar"><i style="width:${Math.min(100,sc.idxG*200)}%"></i></span>`:esLibre?'<small><span>Créditos flexibles · sin asignatura definida</span></small>':'<small><span>sin horario</span></small>'}${!req&&m.nota?`<small title="${esc(m.nota)}"><span>${esc(m.nota.replace('Requiere el ','').replace(' de los créditos del plan',' de créditos'))}</span></small>`:''}</button>`;
+      const creditos = PlanCurricular.creditosDe(m);
+      const tarjeta = `<button type="button" class="mcard ${cls}"${atributoComponente(m.comp)} draggable="true" data-act="m-sel" data-n="${esc(m.n)}" aria-pressed="${m.n===M.sel}" title="${sugerencia?'Ubicación visual sugerida; ':''}Arrastra para ordenar o cambiar de semestre"><span class="mt"><span>${esc(tituloMalla(m))}</span><span class="cr" title="Créditos">${creditos ?? '-'} cr</span></span><small><span>${esc(compName(m.comp))}${m.car?' · '+esc(carName(m.car)):''}</span></small>${check&&check.low?`<small><span class="tag heat">Faltan ${req.min-check.total} cr. previos</span></small>`:''}${sc?`<small><span>${sc.grupos} grupos</span><span class="num">${sc.sumTotal ? pct(sc.idxG) + ' chocan' : 'Sin comparación'}</span></small><span class="heatbar"><i style="width:${Math.min(100,sc.idxG*200)}%"></i></span>`:esLibre?'<small><span>Créditos flexibles · sin asignatura definida</span></small>':'<small><span>sin horario</span></small>'}${!req&&m.nota&&!m.optativas?.length?`<small title="${esc(m.nota)}"><span>${esc(m.nota.replace('Requiere el ','').replace(' de los créditos del plan',' de créditos'))}</span></small>`:''}</button>`;
+      return m.optativas?.length
+        ? `<div class="mcard-opciones" data-n="${esc(m.n)}">${tarjeta}${selectorOptativa(m)}</div>`
+        : tarjeta;
     }).join('')}</div>`;
   }).join('');
-  return `<div class="page-title"><div><h1>Prerrequisitos</h1><p>La malla como grafo. Selecciona una asignatura para ver su cadena de requisitos (azul) y lo que abre (verde). <b>Arrastra</b> una asignatura a otra columna para cambiarla de semestre y mira cómo cambia la carga de créditos de cada uno, o edita sus relaciones en el panel: las comparaciones entre asignaturas que dejan de poder cursarse juntas salen del análisis.</p></div>
+  return `<div class="page-title"><div><h1>Prerrequisitos</h1><p>La malla como grafo. Selecciona una asignatura para ver su cadena de requisitos (azul) y lo que abre (verde). <b>Arrastra</b> las tarjetas para ordenarlas o cambiar de semestre. Usa el desplegable de una optativa para ver sus créditos y requisitos en la malla.</p></div>
     <div class="row"><div class="seg"><button data-act="m-edges" data-v="all" aria-pressed="${M.edges==='all'}">Todas las flechas</button><button data-act="m-edges" data-v="sel" aria-pressed="${M.edges==='sel'}">Solo la selección</button></div>
     <button class="btn sm malla-libre-toggle" data-act="m-libres" aria-pressed="${!!M.libres}" ${!libres.posiciones.length?'disabled':''}>Libre elección · ${!libres.posiciones.length?'sin posiciones':libres.incompleto?'≥'+libres.creditos+' cr informados':libres.creditos+' cr'}</button>
     <button class="btn sm" data-act="m-equilibrar" aria-pressed="${!!M.equilibrar}" ${!M.libres||SIN_DATOS?'disabled':''}>${M.equilibrar?'Carga equilibrada':'Semestres registrados'}</button>
@@ -689,27 +712,35 @@ function pageMalla() {
          <svg class="edges" id="edges" aria-hidden="true"></svg><div class="mcols" id="mcols">${SIN_DATOS?'<div class="mapa-sin-datos" role="status">Mapa curricular sin asignaturas cargadas. Los semestres y sus relaciones aparecerán cuando existan datos académicos.</div>':cols}</div>
        </div>
      </div>
-   </section>${mallaSide(L)}</div>
+   </section>${mallaSide(sel, L)}</div>
   <div class="legend" style="margin-top:10px"><span><i class="sw" style="background:var(--surface);border:1px solid var(--line2)"></i>con horario (barra = % de combinaciones que chocan)</span><span><i class="sw" style="border:1px dashed var(--line2)"></i>sin horario (no entra al análisis)</span><span><i class="sw" style="background:var(--ca-soft);border:1px solid var(--ca)"></i>requisitos</span><span><i class="sw" style="background:var(--ok-soft);border:1px solid var(--ok)"></i>la requieren</span><span style="color:var(--heat)">⟲ flecha roja punteada = requisito en el mismo semestre o posterior</span></div>`;
 }
-function mallaSide(L) {
-  const n = ui.malla.sel && mallaVisible(S.malla.find(m=>m.n===ui.malla.sel)) ? ui.malla.sel : null;
-  if (!n) return `<aside class="card sidecard"><h2>Selecciona una asignatura</h2><p class="hint" style="margin:0">Verás aquí sus requisitos directos e indirectos, lo que abre, y podrás cambiar su semestre o agregar y quitar relaciones.</p>${SIN_DATOS?'<p class="hint" style="margin:0">Sin datos académicos para presentar asignaturas, créditos o relaciones.</p>':`<p class="hint" style="margin:0">Los totales de ${S.pre.length} relaciones y ${S.malla.length} asignaturas corresponden al escenario curricular actual.</p>`}</aside>`;
+function mallaSide(n, L) {
+  if (!n) return `<aside class="card sidecard"><h2>Selecciona una asignatura</h2><p class="hint" style="margin:0">Verás aquí sus requisitos directos e indirectos, lo que abre, y podrás cambiar su semestre o agregar y quitar relaciones.</p>${SIN_DATOS?'<p class="hint" style="margin:0">Sin datos académicos para presentar asignaturas, créditos o relaciones.</p>':`<p class="hint" style="margin:0">Los totales de ${relacionesCurriculares(S).length} relaciones y ${S.malla.length} asignaturas corresponden al escenario curricular actual.</p>`}</aside>`;
   const m = S.malla.find(x => x.n === n), sc = RV.st[n];
-  const dirIn = S.pre.filter(p => p.t === n), dirOut = S.pre.filter(p => p.r === n);
+  const relaciones = relacionesCurriculares(S);
+  const dirIn = relaciones.filter(p => p.t === n), dirOut = relaciones.filter(p => p.r === n);
+  const columna = ordenVisibleMalla(m.s);
+  const indice = columna.indexOf(m);
+  const optativa = PlanCurricular.optativa(m);
   const indUp = [...L.up.keys()].filter(x => !dirIn.some(p => p.r === x)), indDown = [...L.down.keys()].filter(x => !dirOut.some(p => p.t === x));
   const optsReq = S.malla.filter(c => c.n !== n && !dirIn.some(p => p.r === c.n) && !wouldCycle(S, c.n, n)).sort((a, b) => a.s - b.s || a.n.localeCompare(b.n));
   const optsOut = S.malla.filter(c => c.n !== n && !dirOut.some(p => p.t === c.n) && !wouldCycle(S, n, c.n)).sort((a, b) => a.s - b.s || a.n.localeCompare(b.n));
-  const rel = (list, key, other) => list.length ? list.map(p => { const o = p[other], om = S.malla.find(x => x.n === o); const bad = key === 'in' ? om.s >= m.s : om.s <= m.s; return `<div class="it"><span><button style="all:unset;cursor:pointer;text-decoration:underline dotted" data-act="m-sel" data-n="${esc(o)}">${esc(o)}</button> <span class="sem">S${om.s}</span>${bad ? ' <span class="tag heat">mismo sem. o posterior</span>' : ''}</span><button data-act="m-del" data-r="${esc(p.r)}" data-t="${esc(p.t)}" aria-label="Quitar relación" title="Quitar relación">×</button></div>`; }).join('') : '<span class="hint">Ninguno.</span>';
+  const rel = (list, key, other) => list.length ? list.map(p => { const o = p[other], om = S.malla.find(x => x.n === o); const bad = key === 'in' ? om.s >= m.s : om.s <= m.s; return `<div class="it"><span><button style="all:unset;cursor:pointer;text-decoration:underline dotted" data-act="m-sel" data-n="${esc(o)}">${esc(tituloMalla(om))}</button> <span class="sem">S${om.s}</span>${bad ? ' <span class="tag heat">mismo sem. o posterior</span>' : ''}</span>${p.optativa ? '' : `<button data-act="m-del" data-r="${esc(p.r)}" data-t="${esc(p.t)}" aria-label="Quitar relación" title="Quitar relación">×</button>`}</div>`; }).join('') : '<span class="hint">Ninguno.</span>';
   return `<aside class="card sidecard">
-    <div><span class="eyebrow">Asignatura</span><h2 style="font:650 18px/1.25 var(--serif);margin-top:2px"><span class="asig-etiqueta"${atributoTipologia(n)}>${esc(n)}</span></h2></div>
-    <div class="row" style="justify-content:space-between"><span class="lab">Créditos</span><span class="stepper"><button data-act="m-cr" data-dx="-1" aria-label="Un crédito menos" ${m.cr <= 0 ? 'disabled' : ''}>−</button><b>${m.cr == null ? '—' : m.cr}</b><button data-act="m-cr" data-dx="1" aria-label="Un crédito más">+</button></span></div>
+    <div><span class="eyebrow">Asignatura</span><h2 style="font:650 18px/1.25 var(--serif);margin-top:2px"><span class="asig-etiqueta"${atributoTipologia(n)}>${esc(tituloMalla(m))}</span></h2>${optativa ? `<small class="hint">${esc(optativa.codigo)} · ${esc(m.tituloOptativa)}</small>` : ''}</div>
+    <div class="row" style="justify-content:space-between"><span class="lab">Créditos</span>${optativa ? `<b>${optativa.creditos ?? '–'}</b>` : `<span class="stepper"><button data-act="m-cr" data-dx="-1" aria-label="Un crédito menos" ${m.cr <= 0 ? 'disabled' : ''}>−</button><b>${m.cr == null ? '—' : m.cr}</b><button data-act="m-cr" data-dx="1" aria-label="Un crédito más">+</button></span>`}</div>
     <div class="row" style="justify-content:space-between;align-items:center"><span class="lab">Componente</span><select data-chg="m-comp" aria-label="Componente de la asignatura">${!m.comp?'<option value="" selected disabled>Sin clasificar</option>':''}${(S.tipos?.componentes || []).map(({id,nombre}) => `<option value="${esc(id)}" ${m.comp === id ? 'selected' : ''}>${esc(nombre)}</option>`).join('')}</select></div>
     <div class="row" style="justify-content:space-between;align-items:center"><span class="lab">Carácter</span><select data-chg="m-car" aria-label="Carácter de la asignatura">${[['','No aplica'], ...(S.tipos?.caracteres || []).map(({id,nombre})=>[id,nombre])].map(([k,v]) => `<option value="${esc(k)}" ${m.car === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
     ${ui.malla.equilibrar && mallaVisible(m) && ui.malla.ubicacionesLibres?.get(n) !== undefined && ui.malla.ubicacionesLibres.get(n) !== m.s ? `<div class="hint">Ubicación sugerida: semestre ${ui.malla.ubicacionesLibres.get(n)} · semestre registrado: ${m.s}. La sugerencia solo afecta a este mapa.</div>` : ''}
     ${editorUnidad(n)}
     <div class="row" style="justify-content:space-between"><span class="lab">Semestre</span><span class="stepper"><button data-act="m-sem" data-dx="-1" aria-label="Un semestre antes" ${m.s <= 1 ? 'disabled' : ''}>−</button><b>${m.s}</b><button data-act="m-sem" data-dx="1" aria-label="Un semestre después" ${m.s >= maxSemester(S) ? 'disabled' : ''}>+</button></span></div>
     ${sc && !sc.sumTotal ? `<div class="hint">Horario registrado · sin combinaciones comparables. <button class="btn sm" data-act="hor-go" data-n="${esc(n)}">Ver horarios</button></div>` : sc ? `<div class="note ok" style="background:var(--surface2)"><b>${sc.grupos} grupos</b> · choca el <b>${pct(sc.idxG, 1)}</b> de sus combinaciones (se cruza con ${sc.conChoque} de ${sc.pares} asignaturas).<div class="row" style="margin-top:6px"><button class="btn sm" data-act="inter-go" data-n="${esc(n)}">Ver sus choques</button><button class="btn sm" data-act="hor-go" data-n="${esc(n)}">Horarios</button></div></div>` : '<div class="hint">Sin horario cargado: no entra al análisis. Agrégala en <a href="#grupos" data-act="nav" data-p="grupos">Grupos</a>.</div>'}
+    <div class="row" style="justify-content:space-between"><span class="lab">Orden en el semestre</span>
+      <span class="stepper"><button id="m-orden-subir" data-act="m-orden" data-dx="-1" aria-label="Subir tarjeta" ${indice < 1 ? 'disabled' : ''}>↑</button>
+      <button id="m-orden-bajar" data-act="m-orden" data-dx="1" aria-label="Bajar tarjeta" ${indice < 0 || indice === columna.length - 1 ? 'disabled' : ''}>↓</button></span>
+    </div>
+    ${optativa?.nota ? `<p class="hint">${esc(optativa.nota)}</p>` : !optativa && m.optativas?.length && m.nota ? `<p class="hint">${esc(m.nota)}</p>` : ''}
     ${creditRequirementNote(m)}
     <div><div class="lab" style="margin-bottom:6px">Requiere (directos)</div><div class="rel">${rel(dirIn, 'in', 'r')}</div>
       <select data-chg="m-addreq" aria-label="Agregar requisito" style="margin-top:6px;width:100%"><option value="">+ Agregar requisito…</option>${optsReq.map(c => `<option value="${esc(c.n)}">${esc(c.n)} (sem ${c.s})</option>`).join('')}</select>
@@ -743,7 +774,7 @@ function drawEdges() {
   svg.setAttribute('width', W); svg.setAttribute('height', H);
   const semOf2 = n => (S.malla.find(m => m.n === n) || {}).s;
   let out = `<defs>${[['n', 'var(--ink3)'], ['u', 'var(--ca)'], ['d', 'var(--ok)'], ['w', 'var(--heat)']].map(([k, c]) => `<marker id="ar-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`).join('')}</defs>`;
-  const edges = S.pre.map(p => {
+  const edges = relacionesCurriculares(S).map(p => {
     const a = pos.get(p.r), b = pos.get(p.t); if (!a || !b) return null;
     let kind = 'n';
     if (L) {
