@@ -230,10 +230,17 @@ function datosInformeCambios(){
 /** Contenido común de la pestaña y el panel lateral de cambios. */
 function contenidoInformeCambios(){
   const {cambios:ch,pares:pd,resultado,anterior}=datosInformeCambios();
+  if(!ch.length)return '';
+  const indice=r=>r.totalCombos?r.totalClash/r.totalCombos:0;
+  const indicadores=[
+    ['Pares con choque',anterior.totalPairs,resultado.totalPairs],
+    ['Combinaciones con choque',anterior.totalClash,resultado.totalClash],
+    ['Índice global',pct(indice(anterior),1),pct(indice(resultado),1)]
+  ].filter(([,antes,despues])=>antes!==despues);
   return `<div class="informe-cambios">
-    <div class="kv"><div><div class="k">Pares con choque</div><div class="v num">${anterior.totalPairs} → ${resultado.totalPairs}</div></div><div><div class="k">Parejas en choque</div><div class="v num">${anterior.totalClash} → ${resultado.totalClash}</div></div><div><div class="k">Índice global</div><div class="v num">${pct(anterior.totalCombos ? anterior.totalClash / anterior.totalCombos : 0, 1)} → ${pct(resultado.totalCombos ? resultado.totalClash / resultado.totalCombos : 0, 1)}</div></div></div>
-    <section class="informe-seccion"><h3>Qué cambiaste</h3>${ch.length ? ch.map(([k, t]) => `<div class="chg-item"><span class="tag">${k}</span><span>${esc(t)}</span></div>`).join('') : '<div class="hint">Nada: estás viendo los datos originales.</div>'}</section>
-    <section class="informe-seccion"><h3>Pares afectados${pd.length?` (${pd.length})`:""}</h3>${pd.length ? pd.map(x => { const up = x.ni > x.bi + 1e-9, dn = x.ni < x.bi - 1e-9; return `<button class="prt" style="grid-template-columns:minmax(0,1fr) auto" data-act="pair-open" data-k="${esc(x.p.key)}"><span>${esc(x.p.A)} <span class="faint">⇄</span> ${esc(x.p.B)}</span><span class="num"><span class="faint">${pct(x.bi)}</span> → <b class="delta ${up ? 'up' : dn ? 'down' : 'zero'}">${pct(x.ni)}</b></span></button>`; }).join('') : '<div class="hint">Ningún par cambió todavía.</div>'}</section>
+    <section class="informe-seccion"><h3>Qué cambiaste</h3>${ch.map(([k,t])=>`<div class="chg-item"><span class="tag">${esc(k)}</span><span>${esc(t)}</span></div>`).join('')}</section>
+    ${indicadores.length?`<div class="kv">${indicadores.map(([label,antes,despues])=>`<div><div class="k">${label}</div><div class="v num">${antes} → ${despues}</div></div>`).join('')}</div>`:""}
+    ${pd.length?`<section class="informe-seccion"><h3>Pares afectados (${pd.length})</h3>${pd.map(x => { const up = x.ni > x.bi + 1e-9, dn = x.ni < x.bi - 1e-9; return `<button class="prt" style="grid-template-columns:minmax(0,1fr) auto" data-act="pair-open" data-k="${esc(x.p.key)}"><span>${esc(x.p.A)} <span class="faint">⇄</span> ${esc(x.p.B)}</span><span class="num"><span class="faint">${pct(x.bi)}</span> → <b class="delta ${up ? 'up' : dn ? 'down' : 'zero'}">${pct(x.ni)}</b></span></button>`; }).join('')}</section>`:""}
   </div>`;
 }
 function drawerCambios() {
