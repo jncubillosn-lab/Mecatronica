@@ -31,5 +31,14 @@
         "2016509"
       ]
     }
-  ]
+  ],
+  "excelSchedulesAndTeachers": {
+    "method": "FNV-1a de horarios/salón y nombres normalizados por clave; comparación de los 127 grupos contra la hoja cargada",
+    "matchedAfterCorrection": 127,
+    "corrections": [
+      "2017268 grupo 1, viernes 454-402",
+      "2017268 grupo 2, viernes 454-402"
+    ],
+    "missingRoomsKeptNull": true
+  }
 }

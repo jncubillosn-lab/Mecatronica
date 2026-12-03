@@ -80,5 +80,36 @@
     "key": "2015711|B927649T|1",
     "used": 0,
     "errors": []
-  }
+  },
+  "availability": {
+    "availableFalsePositives": 0,
+    "unavailableDetected": true
+  },
+  "mockDomViews": [
+    {
+      "name": "courses",
+      "rendered": true
+    },
+    {
+      "name": "professors",
+      "rendered": true
+    },
+    {
+      "name": "students",
+      "rendered": true
+    },
+    {
+      "name": "report",
+      "rendered": true
+    },
+    {
+      "name": "dashboard",
+      "rendered": true
+    },
+    {
+      "name": "library",
+      "rendered": true
+    }
+  ],
+  "realBrowserTested": false
 }
