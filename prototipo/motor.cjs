@@ -15,30 +15,121 @@ const GestorEngine = (function engine(){
  }
  const residual=g=>Math.max(0,g.capacity-(g.enrolled??0));
  const usable=g=>g&&g.slots.length>0&&g.slots.every(validSlot)&&!g.slots.some((a,i)=>g.slots.slice(i+1).some(b=>overlaps(a,b)))&&residual(g)>0;
+ // Demand is allocated in cohorts. Single-seat search is a fallback when cohort
+ // allocation leaves coverage below the known capacity bound.
  function solve(db,changes,demand,options={}){
   const m=model(db,changes),ids=Object.keys(m.careers);
   const N=Object.fromEntries(ids.map(c=>[c,demand[c]??0]));
   if(Object.values(N).some(n=>!Number.isSafeInteger(n)||n<0))throw Error("Demanda inválida");
-  const groups=m.groups,capacity=Object.fromEntries(Object.values(groups).map(g=>[g.key,residual(g)])),requirements={},diagnostics=[],upper={};
-  for(const c of ids){requirements[c]=[];for(const code of m.careers[c].first){const course=m.courses[code],acts=Object.values(course?.activities||{});if(!acts.length){requirements[c].push({code,kind:"?",keys:[]});diagnostics.push({career:c,code,reason:"Sin oferta"});}
-   for(const a of acts){const keys=a.keys.filter(k=>usable(groups[k]));requirements[c].push({code,kind:a.kind,keys});const count=keys.reduce((s,k)=>s+capacity[k],0);if(count<N[c])diagnostics.push({career:c,code,kind:a.kind,reason:"Capacidad nominal utilizable insuficiente",capacity:count,demand:N[c]});}}
-   upper[c]=Math.min(N[c],...requirements[c].map(a=>a.keys.reduce((s,k)=>s+capacity[k],0)));
+  const groups=m.groups;
+  const capacity=Object.fromEntries(Object.values(groups).map(g=>[g.key,residual(g)]));
+  const requirements=Object.fromEntries(ids.map(c=>[c,m.careers[c].first.flatMap(code=>{
+   const acts=Object.values(m.courses[code]?.activities||{});
+   return acts.length?acts.map(a=>({code,kind:a.kind,offered:a.keys.length,keys:a.keys.filter(k=>usable(groups[k]))})):[{code,kind:"?",offered:0,keys:[]}];
+  })]));
+  const requirementId=a=>a.code+"|"+a.kind;
+  const available=(keys,stock)=>keys.reduce((sum,k)=>sum+stock[k],0);
+  const upper=Object.fromEntries(ids.map(c=>[c,Math.min(N[c],...requirements[c].map(a=>available(a.keys,capacity)))]));
+  const active=ids.filter(c=>N[c]>0);
+  const shared=new Map();
+  const diagnostics=[];
+  const recordLimit=(a,careers,keys,offered)=>{
+   const count=available(keys,capacity);
+   const requested=careers.reduce((sum,c)=>sum+BigInt(N[c]),0n);
+   if(BigInt(count)>=requested)return;
+   const reason=!offered?"Sin grupos registrados":!keys.length?"Sin grupos con horario válido y cupo disponible":"Cupos utilizables insuficientes";
+   diagnostics.push({code:a.code,kind:a.kind,careers,reason,capacity:count,demand:requested.toString(),shortage:(requested-BigInt(count)).toString()});
+  };
+  for(const c of active)for(const a of requirements[c]){
+   recordLimit(a,[c],a.keys,a.offered);
+   const id=requirementId(a);
+   if(!shared.has(id))shared.set(id,[]);
+   shared.get(id).push({c,a});
   }
-  let bound=ids.reduce((s,c)=>s+upper[c],0);
-  for(const key of new Set(ids.flatMap(c=>requirements[c].map(a=>a.code+"|"+a.kind)))){const cs=ids.filter(c=>requirements[c].some(a=>a.code+"|"+a.kind===key));const keys=new Set(cs.flatMap(c=>requirements[c].find(a=>a.code+"|"+a.kind===key).keys));const cap=[...keys].reduce((s,k)=>s+capacity[k],0),outside=ids.filter(c=>!cs.includes(c)).reduce((s,c)=>s+upper[c],0);bound=Math.min(bound,cap+outside);}
-  let best=null,searchLimited=false;const restarts=options.restarts||8,steps=options.searchSteps||24000;
-  for(let run=0;run<restarts;run++){
-   let seed=(run+1)*17389;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-   const remaining={...capacity},assigned=Object.fromEntries(ids.map(c=>[c,0])),alloc={},blocked=new Set();
-   function one(c){const req=requirements[c].map(a=>({...a,keys:a.keys.filter(k=>remaining[k]>0).map(k=>({k,score:remaining[k]/Math.max(1,capacity[k])+rnd()*(run?1.2:0.01)})).sort((a,b)=>b.score-a.score).map(x=>x.k)})).sort((a,b)=>a.keys.length-b.keys.length);
-    let nodes=0,cut=false;function dfs(i,slots,selected){if(i===req.length)return selected;if(++nodes>steps){cut=true;return null;}for(const k of req[i].keys){const g=groups[k];if(!intersect(slots,g.slots)){const x=dfs(i+1,slots.concat(g.slots),selected.concat(k));if(x)return x;if(cut)return null;}}return null;}
-    const x=dfs(0,[],[]);if(cut)searchLimited=true;return x;}
-   while(true){const cs=ids.filter(c=>assigned[c]<N[c]&&!blocked.has(c)).sort((a,b)=>(assigned[a]/Math.max(1,N[a]))-(assigned[b]/Math.max(1,N[b]))||(run%2?b.localeCompare(a):a.localeCompare(b)));if(!cs.length)break;const c=cs[0],keys=one(c);if(!keys){blocked.add(c);continue;}const id=c+"::"+keys.slice().sort().join(";");alloc[id]??={career:c,keys:keys.slice().sort(),count:0};alloc[id].count++;assigned[c]++;for(const k of keys)remaining[k]--;}
-   const total=Object.values(assigned).reduce((a,b)=>a+b,0),minRatio=Math.min(...ids.filter(c=>N[c]>0).map(c=>assigned[c]/N[c]),1);
-   const out={assigned,total,allocations:Object.values(alloc),used:Object.fromEntries(Object.keys(capacity).map(k=>[k,capacity[k]-remaining[k]]).filter(x=>x[1]>0)),minRatio};
-   if(!best||out.total>best.total||out.total===best.total&&out.minRatio>best.minRatio)best=out;if(best.total===bound)break;
+  let bound=ids.reduce((sum,c)=>sum+upper[c],0);
+  for(const entries of shared.values()){
+   if(entries.length<2)continue;
+   const careers=entries.map(x=>x.c),keys=[...new Set(entries.flatMap(x=>x.a.keys))];
+   const cap=available(keys,capacity);
+   bound=Math.min(bound,cap+ids.filter(c=>!careers.includes(c)).reduce((sum,c)=>sum+upper[c],0));
+   // A shared pool contributes a distinct diagnosis only when its joint
+   // shortage is stronger than the individual capacity limits already shown.
+   if(cap<careers.reduce((sum,c)=>sum+upper[c],0))recordLimit(entries[0].a,careers,keys,entries.some(x=>x.a.offered));
   }
-  const result={...best,demand:N,upperBound:bound,diagnostics,searchLimited,certified:best.total===bound,method:"Búsqueda con poda y reinicios deterministas; cota superior por capacidad"};
+  const steps=options.searchSteps||24000;
+  function timetable(req,stock,score){
+   const sorted=req.map(a=>a.keys.filter(k=>stock[k]>0).map(k=>({k,rank:score(k)})).sort((a,b)=>b.rank-a.rank).map(x=>x.k))
+    .sort((a,b)=>a.length-b.length);
+   let nodes=0,limited=false;
+   function traverse(i,slots,path){
+    if(i===sorted.length)return path;
+    if(++nodes>steps){limited=true;return null;}
+    for(const key of sorted[i]){
+     if(intersect(slots,groups[key].slots))continue;
+     const found=traverse(i+1,slots.concat(groups[key].slots),path.concat(key));
+     if(found||limited)return found;
+    }
+    return null;
+   }
+   return {keys:traverse(0,[],[]),limited};
+  }
+  const groupUse=Object.fromEntries(active.map(c=>[c,new Set(requirements[c].flatMap(a=>a.keys))]));
+  function trial(run,cohort){
+   let seed=(run+1)*17389;
+   const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+   const stock={...capacity},assigned=Object.fromEntries(ids.map(c=>[c,0]));
+   const allocations=new Map(),blocked=new Set();
+   let limited=false,total=0;
+   while(total<bound){
+    const waiting=active.filter(c=>assigned[c]<upper[c]&&!blocked.has(c))
+      .sort((a,b)=>assigned[a]/N[a]-assigned[b]/N[b]||(run%2?b.localeCompare(a):a.localeCompare(b)));
+    if(!waiting.length)break;
+    const career=waiting[0];
+    const competitors=waiting.slice(1);
+    const competes=k=>competitors.some(c=>groupUse[c].has(k));
+    const rank=k=>cohort?stock[k]+(competes(k)?0:10)+rnd()*(run?16:.01):stock[k]/capacity[k]+rnd()*(run?1.2:.01);
+    const next=timetable(requirements[career],stock,rank);
+    limited||=next.limited;
+    if(!next.keys?.length){blocked.add(career);continue;}
+    const keys=next.keys.sort();
+    const free=Math.min(upper[career]-assigned[career],bound-total,...keys.map(k=>stock[k]));
+    // Reserve a proportional share in any group also needed by another
+    // waiting career. Always make progress, even for a one-seat group.
+    const share=keys.filter(competes).reduce((batch,k)=>{
+     const need=upper[career]-assigned[career];
+     const competing=competitors.filter(c=>groupUse[c].has(k)).reduce((sum,c)=>sum+upper[c]-assigned[c],0);
+     return Math.min(batch,Math.max(1,Math.ceil(stock[k]*need/(need+competing))));
+    },free);
+    const count=cohort?share:1;
+    const id=JSON.stringify([career,keys]);
+    if(!allocations.has(id))allocations.set(id,{career,keys,count:0});
+    allocations.get(id).count+=count;
+    assigned[career]+=count;
+    total+=count;
+    for(const k of keys)stock[k]-=count;
+   }
+   const used=Object.fromEntries(Object.keys(capacity).filter(k=>capacity[k]>stock[k]).map(k=>[k,capacity[k]-stock[k]]));
+   const minRatio=Math.min(1,...active.map(c=>assigned[c]/N[c]));
+   return {assigned,total,allocations:[...allocations.values()],used,minRatio,stock,limited};
+  }
+  const restarts=options.restarts||8;
+  let best=trial(0,true);
+  const retain=out=>{
+   if(out.total>best.total||
+      (out.total===best.total&&(out.minRatio>best.minRatio||
+       (out.minRatio===best.minRatio&&out.allocations.length<best.allocations.length))))best=out;
+  };
+  for(let run=1;run<restarts;run++)retain(trial(run,true));
+  for(let run=0;run<restarts&&best.total<bound;run++)retain(trial(run,false));
+  const pending=active.filter(c=>best.assigned[c]<N[c]).map(career=>{
+   const req=requirements[career];
+   const exhausted=req.filter(a=>available(a.keys,best.stock)===0).map(a=>({code:a.code,kind:a.kind}));
+   if(exhausted.length)return {career,reason:"cupos",requirements:exhausted};
+   const remaining=timetable(req,best.stock,k=>best.stock[k]);
+   return {career,reason:remaining.limited?"limite":remaining.keys?"redistribucion":"cruces",requirements:[]};
+  });
+  const {stock,limited,...solution}=best;
+  const result={...solution,demand:N,upperBound:bound,diagnostics,pending,searchLimited:limited||pending.some(p=>p.reason==="limite"),certified:best.total===bound,method:"Asignación por cohortes con cupos compartidos, reinicios deterministas y respaldo individual"};
   const errors=validate(db,changes,result);if(errors.length)throw Error("Validación de asignación: "+errors.join("; "));return result;
  }
  function validate(db,changes,result){

@@ -1,17 +1,21 @@
 # Prototipo aislado · planeación de oferta 2027-1S
 
-Este directorio es experimental y no cambia el contrato de `datos/programas/*/academico.json` ni la publicación principal. Se abre `index.html` directamente en un navegador; es autocontenido. La copia incrustada de datos corresponde a `datos/mecanica.json` y `datos/mecatronica.json`.
-
-[Abrir versión de evaluación](https://rawcdn.githack.com/jncubillosn-lab/Mecatronica/b0c87b629849b536482e91277219040a7ca9249b/prototipo/index.html). El visor puede mostrar el aviso **Open the page** antes de cargar el HTML.
+Este directorio es experimental y no cambia el contrato de `datos/programas/*/academico.json` ni la publicación principal. Las funciones experimentales se pueden abrir desde `index.html`. En la versión web, **Vistas anteriores** reutiliza los ocho módulos del Gestor de la misma revisión. La copia incrustada de datos corresponde a `datos/mecanica.json` y `datos/mecatronica.json`.
 
 ## Datos y límites
 - Fuente prioritaria: programación departamental 20/11/2026. La oferta 2027-1 ya importada en main se complementa con cupo total e inscritos verificados frente al Excel. Se cotejaron 127 claves de grupo departamental relevantes a ambos catálogos, incluyendo cupos, inscritos, horarios, salones y profesores; dos salones de Mecanismos se recuperaron directamente del Excel. No se incorpora posgrado ajeno a los dos catálogos.
 - La oferta externa de referencia se recupera de las dos bases anteriores y se etiqueta por periodo. Capacidad experimental: se usa el mayor valor entre 35 y el cupo disponible histórico como capacidad experimental. En ella, inscritos desconocidos no se restan (supuesto de simulación). Los nombres de departamento externos inferidos quedan por confirmar; otros permanecen vacíos.
 - Identidad de grupo: código de asignatura, actividad y grupo; los grupos compartidos se cuentan una vez. No se importan identificadores personales de docentes del Excel.
 - Se exige una actividad por tipo registrado y se descartan cruces; no se certifican emparejamientos no documentados. El motor de primíparos excluye nivelación y conserva 16 semanas como bloque. No incluye reservas institucionales de cupo ni otras carreras, ni garantiza disponibilidad de salones o profesores desconocida.
-- Búsqueda con poda y reinicios deterministas. Un resultado completo o que alcanza una cota superior de capacidad prueba máximo en el modelo; si no alcanza la cota, es una solución válida sin prueba de máximo. El resultado incluye validación de capacidad conjunta y de ausencia de cruces.
+- La búsqueda reutiliza un horario completo para varias personas mientras queden cupos en todos sus grupos. Conserva búsqueda individual como respaldo si la asignación por cohortes queda por debajo de la cota. El diagnóstico identifica cupos faltantes por asignatura y actividad, incluidos cupos compartidos, y distingue los cruces y una búsqueda inconclusa. Un resultado completo o que alcanza una cota superior de capacidad prueba máximo en el modelo; si no alcanza la cota, es una solución válida sin prueba de máximo. El resultado incluye validación de capacidad conjunta y de ausencia de cruces.
 - El informe identifica pares de grupos, no el número real de estudiantes afectados por cruces curriculares fuera de primer semestre. Alternativas automáticas: desplazamientos de 1–3 horas, no optimización exhaustiva ni creación de grupos. Comparación con demanda constante.
-- El sitio principal permanece sin modificaciones. La vista de evaluación sirve el HTML de esta rama fijado a un commit mediante un visor externo de archivos públicos de GitHub. El HTML también se puede descargar y abrir sin servidor.
+- El sitio principal permanece sin modificaciones. La vista de evaluación sirve el HTML de esta rama fijado a un commit mediante un visor externo de archivos públicos de GitHub. Desde el HTML descargado funcionan las seis funciones experimentales; las vistas anteriores requieren servir el repositorio por HTTP para cargar sus recursos y sus contratos.
+
+## Vistas anteriores y propuestas
+
+La consulta reutiliza Inicio, Interferencias, Asignaturas, Grupos, Horarios, Mapa de calor, Demanda y Prerrequisitos. Usa los contratos originales como referencia, complementados en memoria por grupos identificables de la base experimental, sin deducir nuevas agrupaciones de actividades. La copia de la propuesta aplica los horarios y cierres con correspondencia verificable. Los cupos parciales y el departamento por grupo se consultan en Diagnóstico y propuestas.
+
+En Profesores, el filtro de departamento consulta las unidades responsables de los grupos. Este filtro no atribuye una afiliación laboral al profesor y conserva su carga completa en la ficha.
 
 ## Ejecución y pruebas
 ```sh

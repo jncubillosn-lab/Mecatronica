@@ -7,3 +7,20 @@ const huge=E.solve(db,{}, {mecanica:100001,mecatronica:200000});
 assert.deepEqual(E.validate(db,{},huge),[]);
 assert.equal(huge.demand.mecanica,100001);
 assert.throws(()=>E.solve(db,{}, {mecanica:-1,mecatronica:0}),/Demanda inválida/);
+
+const cohort = E.solve(db,{}, {mecanica:50,mecatronica:50});
+assert.equal(cohort.total,100);
+assert.ok(cohort.allocations.length<20);
+assert.ok(cohort.allocations.some(a=>a.count>1));
+const sharedShortage = E.solve(db,{}, {mecanica:65,mecatronica:65});
+assert.equal(sharedShortage.total,120);
+assert.deepEqual(sharedShortage.assigned,{mecanica:60,mecatronica:60});
+assert.ok(sharedShortage.certified);
+assert.ok(sharedShortage.diagnostics.some(a=>a.code==="2017265"&&a.kind==="T"&&a.careers.length===2&&a.shortage==="10"));
+const conflictDB=[{career:"mecanica",name:"Mecánica",courses:[1,2].map(n=>({
+ code:String(n),name:"Prueba "+n,first:true,semesters:[1],
+ activities:[{kind:"T",name:"Teórica",groups:[{key:String(n),capacity:2,enrolled:0,professors:[],slots:[{day:"L",start:"08:00",end:"10:00"}]}]}]
+}))}];
+const conflict=E.solve(conflictDB,{}, {mecanica:1});
+assert.equal(conflict.total,0);
+assert.equal(conflict.pending[0].reason,"cruces");
