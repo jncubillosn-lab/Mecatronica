@@ -146,7 +146,9 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta}){
  function occupancy(){
   if(!result)return note("Ejecuta el plan para calcular ocupación compartida.");
   const used=Object.values(model.groups).filter(g=>result.used[g.key]).sort(orderGroup);
-  return table(["Grupo","Mecánica","Mecatrónica","Capacidad residual inicial","Restantes"],used.map(g=>[materia(g.code,groupLabel(g)),...["mecanica","mecatronica"].map(c=>num(result.allocations.filter(a=>a.career===c&&a.keys.includes(g.key)).reduce((s,a)=>s+a.count,0))),num(E.residual(g)),num(E.residual(g)-result.used[g.key])]),[1,2,3,4]);
+  const inicial=g=>result.capacityUsed[g.key].initial;
+  const fuente=g=>result.capacityUsed[g.key].estimated?' <span class="tag warn">Estimado</span>':"";
+  return table(["Grupo","Mecánica","Mecatrónica","Capacidad residual inicial","Restantes"],used.map(g=>[materia(g.code,groupLabel(g)),...["mecanica","mecatronica"].map(c=>num(result.allocations.filter(a=>a.career===c&&a.keys.includes(g.key)).reduce((s,a)=>s+a.count,0))),num(inicial(g))+fuente(g),num(inicial(g)-result.used[g.key])]),[1,2,3,4]);
  }
  const porTipologia=new Map();
  for(const d of DB)for(const c of d.courses){
@@ -183,8 +185,8 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta}){
  }
  function renderStudents(){
   const demand=state.demand;
-  return `<header class="page-title"><div><h1>Horarios para estudiantes de primer semestre</h1><p>Asignación conjunta, sin nivelación ni cruces, sobre un inventario único de cupos.</p></div></header><div class="toolbar">${field("Mecánica",`<input id="demand-m" type="number" min="0" step="1" value="${demand.mecanica}">`)}${field("Mecatrónica",`<input id="demand-t" type="number" min="0" step="1" value="${demand.mecatronica}">`)}${btn(working?"Calculando…":"Generar plan","solve","","primary")}${btn("Cancelar cálculo","cancel")}</div><div class="notice">Los grupos sin cupos confirmados se conservan. Para simular puedes incorporar cupos disponibles de la referencia histórica.
-   <label class="check"><input type="checkbox" id="plan-estimaciones" ${state.usarEstimaciones?"checked":""}> Simular con el mayor valor entre 35 y los cupos históricos disponibles</label></div><article class="panel">${coverage()}${result&&result.total>0?note(result.certified?"El resultado alcanza la cota superior del modelo.":`Solución factible; máximo no demostrado. Cota superior: ${result.upperBound}. ${result.searchLimited?"Se alcanzó un límite de búsqueda.":""}`):""}</article><article class="panel"><h3>Asignaturas requeridas</h3>${table(["Carrera","Asignaturas del primer semestre"],Object.entries(model.careers).map(([c,x])=>[h(titleCase(c)),`<ul class="plan-subjects">${x.first.map(k=>`<li>${materia(k,model.courses[k].name)}</li>`).join("")}</ul>`]))}</article>${result?`${shortageDetail()}${renderPlan()}<article class="panel"><h3>Ocupación conjunta de grupos</h3>${occupancy()}</article>`:""}`;
+  return `<header class="page-title"><div><h1>Horarios para estudiantes de primer semestre</h1><p>Asignación conjunta, sin nivelación ni cruces, sobre un inventario único de cupos.</p></div></header><div class="toolbar">${field("Mecánica",`<input id="demand-m" type="number" min="0" step="1" value="${demand.mecanica}">`)}${field("Mecatrónica",`<input id="demand-t" type="number" min="0" step="1" value="${demand.mecatronica}">`)}${btn(working?"Calculando…":"Generar plan","solve","","primary")}${btn("Cancelar cálculo","cancel")}</div><div class="notice">Los grupos sin cupos confirmados se conservan. En simulación, Cálculo Diferencial y Programación de Computadores tienen 20 cupos por grupo. En las demás asignaturas se conserva el criterio histórico de estimación. Para asignar un grupo, debe tener horario.
+   <label class="check"><input type="checkbox" id="plan-estimaciones" ${state.usarEstimaciones?"checked":""}> Simular con horarios de referencia de Bogotá y cupos estimados</label></div><article class="panel">${coverage()}${result&&result.total>0?note(result.certified?"El resultado alcanza la cota superior del modelo.":`Solución factible; máximo no demostrado. Cota superior: ${result.upperBound}. ${result.searchLimited?"Se alcanzó un límite de búsqueda.":""}`):""}</article><article class="panel"><h3>Asignaturas requeridas</h3>${table(["Carrera","Asignaturas del primer semestre"],Object.entries(model.careers).map(([c,x])=>[h(titleCase(c)),`<ul class="plan-subjects">${x.first.map(k=>`<li>${materia(k,model.courses[k].name)}</li>`).join("")}</ul>`]))}</article>${result?`${shortageDetail()}${renderPlan()}<article class="panel"><h3>Ocupación conjunta de grupos</h3>${occupancy()}</article>`:""}`;
  }
  function auditSummary(a=getAudit()){
   return `<div class="metrics">${stat("Pares con cruce curricular",a.counts.curricular,"Alternativas de grupos, no estudiantes")}${stat("Pares con docente coincidente",a.counts.teacher)}${stat("Pares con salón coincidente",a.counts.room)}${stat("Choques con otras actividades",a.counts.unavailable)}</div>`;
@@ -209,9 +211,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta}){
   return `<header class="section-head"><div><h2>Biblioteca</h2><p>Guarda y recupera escenarios de Mecánica y Mecatrónica.</p></div></header><article class="panel"><h3>Archivo local</h3><div class="toolbar">${btn("Exportar escenario JSON","export")}<label class="file-label">Importar escenario<input type="file" id="import" accept=".json,application/json"></label>${btn("Restablecer escenario","reset")}</div>${note("El archivo contiene demanda, cambios, actividades docentes, paneles y notas. Los resultados se recalculan sobre la misma versión de la oferta.")}</article><article class="panel"><h3>Biblioteca pública</h3>${configured?`<div class="toolbar">${field("Nombre del escenario",`<input id="public-name" maxlength="160" value="${h(publicDraft)}">`)}${btn(publicSaving?"Guardando…":"Guardar copia pública","save-public","","primary")}${btn("Consultar biblioteca","list-public")}</div><label class="check"><input id="public-consent" type="checkbox" ${publicConsent?"checked":""}>Acepto que la copia sea pública. Se omiten las actividades docentes y las notas.</label>${table(["Nombre","Fecha",""],catalogue.map(x=>[h(x.name),h(x.createdTime),btn("Abrir","open-public",x.id)]))}${cursor?btn("Más archivos","more-public"):""}`:note("Configura la URL para usar la biblioteca pública.")}<details><summary>Configuración de la biblioteca</summary><div class="toolbar">${field("URL de Apps Script",`<input type="url" id="endpoint" value="${h(state.endpoint)}">`)}${btn("Configurar","endpoint")}${btn("Restaurar biblioteca del prototipo","default-endpoint")}</div></details></article>`;
  }
  function datosParaCalculo(){
-  if(!state.usarEstimaciones)return DB;
-  return DB.map(d=>({...d,courses:d.courses.map(c=>({...c,activities:c.activities.map(a=>({...a,groups:a.groups.map(g=>
-   g.capacity===null&&g.availableHistorical!==null?{...g,capacity:Math.max(35,g.availableHistorical)}:g)}))}))}));
+  return state.usarEstimaciones?OfertaPlaneacion.conEstimaciones(DB):DB;
  }
  let worker=null;
  function runWorker(mode,changes=state.changes,demand=state.demand){
@@ -220,7 +220,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta}){
   return new Promise((resolve,reject)=>{
       let url;
    const done=(err,val)=>{if(worker)worker.terminate();worker=null;if(url)URL.revokeObjectURL(url);working=false;pendingCancel=null;render();err?reject(err):resolve(val);};
-   try{worker=new Worker("js/planeacion-worker.js?v=1.2.1");worker.onmessage=e=>e.data.error?done(Error(e.data.error)):done(null,e.data);worker.onerror=e=>done(Error(e.message||"Error en el motor"));pendingCancel=()=>done(Error("Cálculo cancelado"));worker.postMessage({mode,db:datosParaCalculo(),changes,demand,extras:state.extras});}
+   try{worker=new Worker("js/planeacion-worker.js?v=1.2.2");worker.onmessage=e=>e.data.error?done(Error(e.data.error)):done(null,e.data);worker.onerror=e=>done(Error(e.message||"Error en el motor"));pendingCancel=()=>done(Error("Cálculo cancelado"));worker.postMessage({mode,db:datosParaCalculo(),changes,demand,extras:state.extras});}
    catch(e){done(Error("El navegador bloqueó el motor en segundo plano: "+e.message));}
   });
  }
