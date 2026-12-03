@@ -24,3 +24,21 @@
 @media(max-width:760px){.planeacion .dashboard{grid-template-columns:1fr}.planeacion .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 #guardar-dialog{width:min(54rem,calc(100% - 2rem));max-height:85vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:1rem}#guardar-dialog::backdrop{background:#0009}.oferta-selector{margin-bottom:.6rem}
+
+.planeacion .section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.planeacion .field{display:flex;flex-direction:column;gap:4px;max-width:100%;min-width:0}
+.planeacion .field input,.planeacion .field select,.planeacion textarea{max-width:100%;min-width:0}
+.planeacion .metric{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface2);padding:10px}
+.planeacion .metric strong{display:block;font-size:1.3rem}
+.planeacion .course{border:1px solid var(--line);border-radius:var(--radius);margin:8px 0}
+.planeacion .course summary:after{content:'+';color:var(--accent)}
+.planeacion .course[open] summary:after{content:'−'}
+.planeacion .schedule{display:grid;grid-template-columns:54px repeat(7,minmax(90px,1fr));min-width:720px}
+.planeacion .daybody{position:relative;height:520px;border-inline-start:1px solid var(--line);
+ background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(6.25% - 1px),var(--line) calc(6.25% - 1px),var(--line) 6.25%)}
+.planeacion .block{position:absolute;inset-inline:2px;overflow:hidden;background:var(--accent-soft);
+ border:1px solid var(--accent);color:var(--ink);border-radius:4px;padding:2px;font-size:.72rem}
+.planeacion .block small{display:block}
+.planeacion .block.unavailable{background:var(--heat-soft);border-color:var(--heat)}
+.planeacion .block.research,.planeacion .block.meeting,.planeacion .block.other{background:var(--ok-soft);border-color:var(--ok)}
+.planeacion .block.available{background:var(--cb-soft);border-color:var(--cb)}

@@ -469,3 +469,7 @@ Antes de modificar la aplicación o sus datos:
 
 **La prioridad arquitectónica es la simplicidad: una entrada académica, un modelo común, un escenario efectivo y resultados coherentes.** No se requieren capas, validaciones ni objetivos adicionales por costumbre. Para distinguir decisiones normativas de características implementadas consultar DEC-01 y EST-01.
 
+
+### Contexto de planeación de oferta
+
+La navegación académica conserva un contrato normalizado por programa seleccionado. Profesores, Primer semestre, Diagnóstico y propuestas y Espacio personal utilizan los dos contratos de Mecánica y Mecatrónica, cada uno con identidad y ruta propia. El segundo se consulta al abrir la planeación. La proyección operativa desduplica grupos compartidos, preserva los grupos de solo consulta fuera de la asignación y trata los cupos históricos como simulación explícita. Ninguna edición del escenario escribe sobre los contratos. Guardar abre el diálogo de exportación y biblioteca.

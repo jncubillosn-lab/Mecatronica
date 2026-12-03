@@ -75,7 +75,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta}){
  const groupLabel=g=>`${g.course} · ${kindNames[g.kind]||g.kind} ${g.id}`;
  const getAudit=()=>auditCache??=E.audit(model,state.extras);
  function table(headers,rows){return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th>${h(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${headers.length}">Sin registros</td></tr>`}</tbody></table></div>`}
- const btn=(label,action,value="",cls="")=>`<button type="button" class="${cls}" data-act="${action}" data-value="${h(value)}">${h(label)}</button>`;
+ const btn=(label,action,value="",cls="")=>`<button type="button" class="btn ${cls}" data-act="${action}" data-value="${h(value)}">${h(label)}</button>`;
  const stat=(label,value,sub="")=>`<div class="metric"><span>${h(label)}</span><strong>${h(value)}</strong><small>${h(sub)}</small></div>`;
  const select=(id,opts,selected)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${h(v)}" ${String(v)===String(selected)?"selected":""}>${h(t)}</option>`).join("")}</select>`;
  const field=(label,control)=>`<label class="field"><span>${h(label)}</span>${control}</label>`;
