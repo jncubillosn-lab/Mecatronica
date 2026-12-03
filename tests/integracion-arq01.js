@@ -74,6 +74,7 @@ async function main() {
       const btn = d.querySelector('[data-act="nav"][data-p="' + (page==='grupos'?'asig':page) + '"]');
       assert(btn, 'No existe navegación ' + page);
       btn.click();
+      if(page==='grupos')d.querySelector('[data-act="oferta-grupos"]').click();
       assert(d.querySelector('#view h1')?.textContent.includes(heading),
         'No se presentó ' + heading);
       // TONO-01: el indicador curricular acompaña asignaturas reales en las
