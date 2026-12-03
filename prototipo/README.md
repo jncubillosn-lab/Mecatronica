@@ -2,7 +2,7 @@
 
 Este directorio es experimental y no cambia el contrato de `datos/programas/*/academico.json` ni la publicación principal. Las funciones experimentales se pueden abrir desde `index.html`. En la versión web, **Vistas anteriores** reutiliza los ocho módulos del Gestor de la misma revisión. La copia incrustada de datos corresponde a `datos/mecanica.json` y `datos/mecatronica.json`.
 
-[Abrir la versión de evaluación](https://rawcdn.githack.com/jncubillosn-lab/Mecatronica/5aec60fc7ac2f37fa0abee75f9a23da934b1dcf2/prototipo/index.html). Si aparece el aviso del visor, pulsa **Open the page**.
+[Abrir la versión de evaluación](https://rawcdn.githack.com/jncubillosn-lab/Mecatronica/bcf817cf22828323af177d9423f8d5048ff77517/prototipo/index.html). Si aparece el aviso del visor, pulsa **Open the page**.
 
 ## Datos y límites
 - Fuente prioritaria: programación departamental 20/11/2026. La oferta 2027-1 ya importada en main se complementa con cupo total e inscritos verificados frente al Excel. Se cotejaron 127 claves de grupo departamental relevantes a ambos catálogos, incluyendo cupos, inscritos, horarios, salones y profesores; dos salones de Mecanismos se recuperaron directamente del Excel. No se incorpora posgrado ajeno a los dos catálogos.
@@ -15,7 +15,7 @@ Este directorio es experimental y no cambia el contrato de `datos/programas/*/ac
 
 ## Vistas anteriores y propuestas
 
-La consulta reutiliza Inicio, Interferencias, Asignaturas, Grupos, Horarios, Mapa de calor, Demanda y Prerrequisitos. Usa los contratos originales como referencia, complementados en memoria por grupos identificables de la base experimental, sin deducir nuevas agrupaciones de actividades. La copia de la propuesta aplica los horarios y cierres con correspondencia verificable. Los cupos parciales y el departamento por grupo se consultan en Diagnóstico y propuestas.
+La consulta reutiliza Inicio, Interferencias, Asignaturas, Grupos, Horarios, Mapa de calor, Demanda y Prerrequisitos. Usa como referencia los contratos ARQ-01 recuperados en `main` (`3024d4b49d56`), complementados en memoria por grupos identificables de la base experimental, sin deducir nuevas agrupaciones de actividades. La copia de la propuesta aplica los horarios y cierres con correspondencia verificable. Los cupos parciales y el departamento por grupo se consultan en Diagnóstico y propuestas.
 
 En Profesores, el filtro de departamento consulta las unidades responsables de los grupos. Este filtro no atribuye una afiliación laboral al profesor y conserva su carga completa en la ficha.
 

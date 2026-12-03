@@ -200,6 +200,9 @@
           "faltantes": 10
         }
       }
-    ]
+    ],
+    "finalBrowserCommit": "bcf817cf22828323af177d9423f8d5048ff77517",
+    "sourceAcademicCommit": "3024d4b49d5628e257869750a9db9aa649902388",
+    "calculoDiferencialVisibleEnAmbas": true
   }
 }
