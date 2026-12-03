@@ -158,3 +158,35 @@ verificar('El tono de la asignatura sigue al escenario, sin cambiar estadística
 });
 
 console.log('Vistas y selección: comprobaciones finalizadas.');
+
+
+// La tarjeta muestra el avance aunque el requisito ya se cumpla.
+verificar('PAI de Mecánica: avance disciplinar dinámico en la tarjeta',()=>{
+ const fuente=JSON.parse(read('datos/programas/mecanica/academico.json'));
+ const rawM=new EntradaAcademica(fuente).generarEscenarioBase();
+ const mecanica=new Function('RAW','localStorage','window','document',appCode+
+  '\nrender=()=>{};toast=()=>{};return {S,ui,onAct,pageMalla};')(
+  rawM,{getItem:()=>null,setItem(){},removeItem(){}},
+  {innerWidth:1200,ProgramasUniversitarios:programas},{}
+ );
+ const pai=mecanica.S.malla.find(m=>m.idPos==='mecanica:pos:9:2017275');
+ assert(pai);
+ const tarjeta=()=>mecanica.pageMalla().split('data-n="'+pai.n+'"')[1].split('</button>')[0];
+ const mover=(nombre,dx)=>{
+  mecanica.ui.malla.sel=nombre;
+  mecanica.onAct('m-sem',{dx:String(dx)},{},{preventDefault(){}});
+ };
+ assert(tarjeta().includes('73/65 cr · cumple'));
+ mover(pai.n,-1);
+ assert(tarjeta().includes('61/65 cr · faltan 4'));
+ mover(pai.n,-1);
+ assert(tarjeta().includes('52/65 cr · faltan 13'));
+ mover(pai.n,1);
+ mover(pai.n,1);
+ assert(tarjeta().includes('73/65 cr · cumple'));
+ const materia=mecanica.S.malla.find(m=>m.comp==='C'&&m.s===8&&m.cr===3);
+ mover(materia.n,1);
+ assert(tarjeta().includes('70/65 cr · cumple'));
+ mover(materia.n,-1);
+ assert(tarjeta().includes('73/65 cr · cumple'));
+});
