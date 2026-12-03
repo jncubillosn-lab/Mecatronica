@@ -70,12 +70,12 @@ probar('Oferta con grupos sin horarios y metadatos incompletos es válida', () =
 
 probar('Toda actividad única vinculada con grupos queda cubierta', () => {
   const ofertadas=new Map(datos.oferta.map(x=>[x.codigoAsignatura,x]));
-  const groups=new Set(datos.agrupaciones.map(x=>x.posicionId+'\u0001'+x.etiqueta));
+  const groups=new Set(datos.agrupaciones.map(x=>x.id));
   for(const pos of datos.malla){
     const oferta=ofertadas.get(pos.codigoAsignatura);
     if(!oferta||oferta.actividades.length!==1)continue;
     for(const g of oferta.actividades[0].grupos){
-      assert(groups.has(pos.id+'\u0001G'+g.id),'Grupo sin agrupación: '+pos.nombre+' G'+g.id);
+      assert(groups.has(pos.id+'|G'+g.id),'Grupo sin agrupación: '+pos.nombre+' G'+g.id);
     }
   }
   const excluidas=new Set(datos.exclusionesAgrupacion.map(x=>x.posicionId));
@@ -131,8 +131,12 @@ probar('La actualización departamental conserva la oferta previa fuera de su co
   assert.equal(ofertas.get('2015711').periodo,'2027-1');
   const base=new EntradaAcademica(datos).generarEscenarioBase();
   assert.equal(base.gr.filter(g=>g[5]).length,351);
-  assert.equal(base.gr.filter(g=>!g[5]).length,84);
-  assert.equal(base.bl.length,883);
+  assert.equal(base.gr.filter(g=>!g[5]).length,97);
+  assert.equal(base.bl.length,888);
+  const gruposTrabajo = ofertas.get('2017297').actividades.flatMap(a => a.grupos);
+  assert.equal(gruposTrabajo.length, 10);
+  assert(gruposTrabajo.filter(g => g.id !== '1').every(g =>
+    g.horarios.length === 0 && g.detalleHorario.startsWith('Referencia previa')));
   const tpi=datos.malla.find(p=>p.codigoAsignatura==='2024045');
   assert(datos.requisitos.minimosCreditos.some(r=>r.destino===tpi.id && r.minimo===52));
   assert.deepEqual(datos.agrupaciones.filter(g=>g.posicionId===tpi.id).map(g=>g.id),

@@ -14,7 +14,7 @@ const franjas = bloques => bloques.map(({dia, inicio, fin}) => [dia, inicio, fin
 const hora = minutos => Number(minutos.slice(0, 2)) + Number(minutos.slice(3)) / 60;
 const sinPosicion = {
   electronica: ['2016488'],
-  mecanica: ['2017263', '2017270', '2027953', '2017296'],
+  mecanica: ['1000001-B','1000002-B','1000017-B','1000018-B','1000020-B','1000021-B','1000049-B','1000050-B','1000051-B','1000052-B','1000053-B','2017263','2017270','2017296','2027953'],
   quimica: ['2024045', '2017256', '1000038-B', '2024929', '2015729', '2015738', '2015739']
 };
 
@@ -71,7 +71,7 @@ for (const id of Object.keys(sinPosicion)) {
   }
   for (const [key, {curso, g}] of oferta) {
     const soloOferta = sinPosicion[id].includes(curso.codigoAsignatura) ||
-      g.duracion === 'Validación' || /PEAMA/i.test(g.nombre);
+      g.duracion === 'Validación' || /PEAMA|ORINOQUIA/i.test([g.nombre, g.facultad].join(' '));
     assert.equal(vistos.has(key), !soloOferta, id + '/' + key);
   }
   // El lector comparte bloques por actividad aunque varios grupos la utilicen.
