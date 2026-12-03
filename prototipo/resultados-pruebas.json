@@ -111,5 +111,54 @@
       "rendered": true
     }
   ],
-  "realBrowserTested": false
+  "realBrowserTested": true,
+  "browserCommit": "b0c87b629849b536482e91277219040a7ca9249b",
+  "browserChecks": [
+    {
+      "function": "F01",
+      "check": "Filtro por Mecánica y código 2015711",
+      "matches": 1
+    },
+    {
+      "function": "F02",
+      "check": "Indisponibilidad sintética en un horario docente",
+      "diagnostics": 1
+    },
+    {
+      "function": "F03",
+      "check": "Asignación simultánea ejecutada en navegador",
+      "demand": {
+        "mecanica": 20,
+        "mecatronica": 20
+      },
+      "assigned": {
+        "mecanica": 20,
+        "mecatronica": 20
+      }
+    },
+    {
+      "function": "F04",
+      "check": "Cierre simulado de 2015711|B927649T|1 comparado con oferta original",
+      "capacityBefore": 22,
+      "capacityAfter": 0,
+      "completeSchedulesBefore": 40,
+      "completeSchedulesAfter": 40
+    },
+    {
+      "function": "F05",
+      "check": "Panel de cambios activado y diseño de una columna aplicado",
+      "passed": true
+    },
+    {
+      "function": "F06",
+      "check": "Escenario sintético guardado, listado y abierto desde Apps Script",
+      "restoredDemand": {
+        "mecanica": 20,
+        "mecatronica": 20
+      },
+      "restoredChangesPanel": true,
+      "restoredColumns": 1,
+      "teacherActivityExcluded": true
+    }
+  ]
 }
