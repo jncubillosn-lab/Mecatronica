@@ -1,0 +1,84 @@
+{
+  "scenarios": [
+    {
+      "demand": {
+        "mecanica": 0,
+        "mecatronica": 0
+      },
+      "assigned": {
+        "mecanica": 0,
+        "mecatronica": 0
+      },
+      "total": 0,
+      "bound": 0,
+      "certified": true,
+      "errors": [],
+      "configs": 0
+    },
+    {
+      "demand": {
+        "mecanica": 20,
+        "mecatronica": 0
+      },
+      "assigned": {
+        "mecanica": 20,
+        "mecatronica": 0
+      },
+      "total": 20,
+      "bound": 20,
+      "certified": true,
+      "errors": [],
+      "configs": 20
+    },
+    {
+      "demand": {
+        "mecanica": 0,
+        "mecatronica": 20
+      },
+      "assigned": {
+        "mecanica": 0,
+        "mecatronica": 20
+      },
+      "total": 20,
+      "bound": 20,
+      "certified": true,
+      "errors": [],
+      "configs": 20
+    },
+    {
+      "demand": {
+        "mecanica": 50,
+        "mecatronica": 50
+      },
+      "assigned": {
+        "mecanica": 50,
+        "mecatronica": 50
+      },
+      "total": 100,
+      "bound": 100,
+      "certified": true,
+      "errors": [],
+      "configs": 100
+    },
+    {
+      "demand": {
+        "mecanica": 120,
+        "mecatronica": 120
+      },
+      "assigned": {
+        "mecanica": 60,
+        "mecatronica": 60
+      },
+      "total": 120,
+      "bound": 120,
+      "certified": true,
+      "errors": [],
+      "configs": 120
+    }
+  ],
+  "closedGroup": {
+    "key": "2015711|B927649T|1",
+    "used": 0,
+    "errors": []
+  }
+}
