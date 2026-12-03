@@ -160,5 +160,46 @@
       "restoredColumns": 1,
       "teacherActivityExcluded": true
     }
-  ]
+  ],
+  "revisionCohortes": {
+    "browserCommit": "5aec60fc7ac2f37fa0abee75f9a23da934b1dcf2",
+    "vistasPrevias": [
+      "Inicio",
+      "Interferencias",
+      "Asignaturas",
+      "Grupos",
+      "Horarios",
+      "Mapa de calor",
+      "Demanda",
+      "Prerrequisitos"
+    ],
+    "filtroDocente": {
+      "todos": 268,
+      "departamentoMecanicaMecatronica": 50
+    },
+    "propuesta": {
+      "group": "2017265|B927659T|1",
+      "applied": 1,
+      "view": "Interferencias"
+    },
+    "scenarios": [
+      {
+        "demandaPorCarrera": 50,
+        "total": 100,
+        "configuraciones": 10
+      },
+      {
+        "demandaPorCarrera": 65,
+        "total": 120,
+        "configuraciones": 19,
+        "cuello": {
+          "asignatura": "2017265",
+          "actividad": "T",
+          "capacidad": 120,
+          "solicitados": 130,
+          "faltantes": 10
+        }
+      }
+    ]
+  }
 }

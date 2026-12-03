@@ -2,6 +2,8 @@
 
 Este directorio es experimental y no cambia el contrato de `datos/programas/*/academico.json` ni la publicación principal. Las funciones experimentales se pueden abrir desde `index.html`. En la versión web, **Vistas anteriores** reutiliza los ocho módulos del Gestor de la misma revisión. La copia incrustada de datos corresponde a `datos/mecanica.json` y `datos/mecatronica.json`.
 
+[Abrir la versión de evaluación](https://rawcdn.githack.com/jncubillosn-lab/Mecatronica/5aec60fc7ac2f37fa0abee75f9a23da934b1dcf2/prototipo/index.html). Si aparece el aviso del visor, pulsa **Open the page**.
+
 ## Datos y límites
 - Fuente prioritaria: programación departamental 20/11/2026. La oferta 2027-1 ya importada en main se complementa con cupo total e inscritos verificados frente al Excel. Se cotejaron 127 claves de grupo departamental relevantes a ambos catálogos, incluyendo cupos, inscritos, horarios, salones y profesores; dos salones de Mecanismos se recuperaron directamente del Excel. No se incorpora posgrado ajeno a los dos catálogos.
 - La oferta externa de referencia se recupera de las dos bases anteriores y se etiqueta por periodo. Capacidad experimental: se usa el mayor valor entre 35 y el cupo disponible histórico como capacidad experimental. En ella, inscritos desconocidos no se restan (supuesto de simulación). Los nombres de departamento externos inferidos quedan por confirmar; otros permanecen vacíos.
