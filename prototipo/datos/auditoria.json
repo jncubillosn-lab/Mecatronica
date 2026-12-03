@@ -1,0 +1,35 @@
+{
+  "excelRows": 298,
+  "excelCourses": 82,
+  "scope": "solo asignaturas en catálogos Mecánica y Mecatrónica",
+  "excelGroupKeys": 127,
+  "matched": 127,
+  "unmatched": [],
+  "warnings": [],
+  "counts": [
+    {
+      "career": "mecanica",
+      "courses": 59,
+      "groups": 492,
+      "first": [
+        "1000004-B",
+        "2015734",
+        "2015711",
+        "2017278",
+        "2017265"
+      ]
+    },
+    {
+      "career": "mecatronica",
+      "courses": 64,
+      "groups": 555,
+      "first": [
+        "1000004-B",
+        "2015711",
+        "2017265",
+        "2015734",
+        "2016509"
+      ]
+    }
+  ]
+}
