@@ -125,7 +125,8 @@ function proyectarPropuesta(base, contrato, enlace, cambios, lector) {
 (async function iniciarConsulta() {
   const estado = document.getElementById('estado-consulta');
   try {
-    const ruta = motorConsulta.fuentePara(programaConsulta);
+    // Snapshot of the corrected offer on main at 3024d4b49d56.
+    const ruta = 'prototipo/datos/referencia/' + programaConsulta + '.json';
     const [contexto,respuesta] = await Promise.all([recibirContexto(),fetch(ruta+'?v=1.1.23')]);
     if (!respuesta.ok) throw new Error('HTTP '+respuesta.status);
     const contrato = await respuesta.json();
@@ -139,7 +140,8 @@ function proyectarPropuesta(base, contrato, enlace, cambios, lector) {
       const resultado = proyectarPropuesta(base,contrato,enlace,contexto.cambios,lector);
       propuesta = resultado.propuesto;
       estado.textContent = 'Vista de la propuesta · '+resultado.aplicados+
-        ' grupos con horario o cierre aplicados. Los cupos y departamentos se consultan en Diagnóstico y propuestas.'+
+        (resultado.aplicados===1?' grupo con horario o cierre aplicado.':' grupos con horario o cierre aplicados.')+
+        ' Los cupos y departamentos se consultan en Diagnóstico y propuestas.'+
         (resultado.pendientes.length?' Horarios sin correspondencia inequívoca: '+resultado.pendientes.join(', ')+'.':'');
     } else {
       estado.textContent = 'Consulta académica de evaluación · incluye grupos de referencia experimental cuando están identificados.';
