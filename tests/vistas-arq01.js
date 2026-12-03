@@ -190,3 +190,34 @@ verificar('PAI de Mecánica: avance disciplinar dinámico en la tarjeta',()=>{
  mover(materia.n,-1);
  assert(tarjeta().includes('73/65 cr · cumple'));
 });
+
+
+verificar('TPI de Mecánica: 47 créditos disciplinares previos y prerrequisito de Ingeniería y Desarrollo Sostenible',()=>{
+ const fuente=JSON.parse(read('datos/programas/mecanica/academico.json'));
+ const rawM=new EntradaAcademica(fuente).generarEscenarioBase();
+ const mecanica=new Function('RAW','localStorage','window','document',appCode+
+  '\nrender=()=>{};toast=()=>{};return {S,ui,onAct,pageMalla};')(
+  rawM,{getItem:()=>null,setItem(){},removeItem(){}},
+  {innerWidth:1200,ProgramasUniversitarios:programas},{}
+ );
+ const tpi=mecanica.S.malla.find(m=>m.idPos==='mecanica:pos:6:2024045');
+ assert(tpi);
+ assert(mecanica.S.pre.some(r=>r.rId==='mecanica:pos:1:2017265'&&r.tId===tpi.idPos));
+ const tarjeta=()=>mecanica.pageMalla().split('data-n="'+tpi.n+'"')[1].split('</button>')[0];
+ const mover=(nombre,dx)=>{
+  mecanica.ui.malla.sel=nombre;
+  mecanica.onAct('m-sem',{dx:String(dx)},{},{preventDefault(){}});
+ };
+ assert(tarjeta().includes('37/47 cr · faltan 10'));
+ mover(tpi.n,1);
+ assert(tarjeta().includes('49/47 cr · cumple'));
+ const materia=mecanica.S.malla.find(m=>m.comp==='C'&&m.s===6&&m.cr===3);
+ mover(materia.n,1);
+ assert(tarjeta().includes('46/47 cr · faltan 1'));
+ mover(materia.n,-1);
+ assert(tarjeta().includes('49/47 cr · cumple'));
+ mover(tpi.n,-1);
+ assert(tarjeta().includes('37/47 cr · faltan 10'));
+ mover(tpi.n,-1);
+ assert(tarjeta().includes('22/47 cr · faltan 25'));
+});

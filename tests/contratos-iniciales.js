@@ -123,7 +123,9 @@ const arista=(desde,hasta)=>mecanica.requisitos.prerrequisitos.some(r=>
 assert(!arista('1000004-B','1000003-B'));
 assert(arista('1000003-B','1000007-B'));
 assert(arista('1000005-B','1000007-B'));
+assert(arista('2017265','2024045'));
 assert.deepEqual(mecanica.requisitos.minimosCreditos,[
+  {destino:indiceMecanica.get('2024045'),minimo:47,componentes:['C']},
   {destino:indiceMecanica.get('2017275'),minimo:65,componentes:['C']},
   {destino:indiceMecanica.get('2017295'),minimo:69,componentes:['C']}
 ]);

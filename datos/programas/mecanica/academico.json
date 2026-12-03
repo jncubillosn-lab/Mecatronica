@@ -810,7 +810,7 @@
       "creditos": 3,
       "componente": "C",
       "caracter": "obl",
-      "nota": "El Acuerdo 10 de 2023 exige 47 créditos disciplinares para TPI con código 2017276. La referencia de oferta usa 2024045; correspondencia de códigos pendiente."
+      "nota": "Requiere 47 créditos aprobados del componente disciplinar (C), según Acuerdo 10 de 2023, art. 1. Regla aplicada a la posición curricular TPI; la norma usa 2017276 y la oferta de referencia 2024045. Equivalencia administrativa pendiente de confirmar."
     },
     {
       "id": "mecanica:pos:7:2015942",
@@ -1452,6 +1452,13 @@
       }
     ],
     "minimosCreditos": [
+      {
+        "destino": "mecanica:pos:6:2024045",
+        "minimo": 47,
+        "componentes": [
+          "C"
+        ]
+      },
       {
         "destino": "mecanica:pos:9:2017275",
         "minimo": 65,
