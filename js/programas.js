@@ -24,8 +24,7 @@
     sistemas: 'datos/programas/sistemas/academico.json'
   });
   const paginas = Object.freeze([
-    ['inicio','Inicio'],['inter','Interferencias'],['asig','Asignaturas'],
-    ['grupos','Grupos'],['hor','Horarios'],['heat','Mapa de calor'],
+    ['inicio','Inicio'],['inter','Interferencias'],['asig','Asignaturas y grupos'],['hor','Horarios'],['heat','Mapa de calor'],
     ['demanda','Demanda'],['malla','Prerrequisitos']
   ].map(p => Object.freeze(p)));
   const ids = Object.freeze(Object.keys(identidad.catalogo));
@@ -77,6 +76,7 @@
   }
   function paginaActual(hash) {
     const pagina = String(hash || '').replace(/^#/, '');
+    if (pagina === 'grupos') return 'asig';
     return paginas.some(([id]) => id === pagina) ? pagina : 'inicio';
   }
 

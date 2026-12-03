@@ -296,7 +296,12 @@ function groupDetail(a, g) {
   const by = {}; cl.forEach(x => { (by[x.a] = by[x.a] || []).push(gl(x.a, x.g)); });
   const parts = [g.c1, g.c2].filter(Boolean).map(c => {
     const sh = S.grupos.filter(o => o.a === a && o.g !== g.g && (o.c1 === c || o.c2 === c));
-    return `<div>${esc(compText(a, c))}${sh.length ? ` <span class="hint">(clase compartida con ${sh.map(o => esc(glabel(o))).join(', ')})</span>` : ''}</div>`;
+    const contrato=typeof CONTEXTO!=='undefined'?CONTEXTO.contrato:null;
+    const posicion=contrato?.malla.find(p=>p.nombre===a);
+    const oferta=contrato?.oferta.find(o=>o.codigoAsignatura===posicion?.codigoAsignatura);
+    const datos=oferta?.actividades.flatMap(ac=>ac.grupos.filter(x=>ac.id+':G'+String(x.id).replace(/^G/i,'')===c))[0]?.planeacion;
+    const cupos=datos?` <span class="tag">Cupos totales ${esc(datos.cuposTotales??'Sin dato')} · inscritos ${esc(datos.inscritos??'Sin dato')} · ${esc(datos.periodo)}</span>`:'';
+    return `<div>${esc(compText(a, c))}${cupos}${sh.length ? ` <span class="hint">(clase compartida con ${sh.map(o => esc(glabel(o))).join(', ')})</span>` : ''}</div>`;
   }).join('');
   return `<div class="gdet"><div><b>${esc(glabel(g))}</b> <span class="faint">${g.analizable === false ? '(solo consulta)' : (g.on ? '' : '(no se oferta en esta simulación)')}</span></div>
     ${parts}
@@ -798,3 +803,10 @@ function drawEdges() {
   svg.innerHTML = out;
 }
 
+
+/** Una sola ruta reúne el análisis por asignatura y la edición de sus grupos. */
+function pageOferta(){
+ const grupos=Boolean(ui.ofertaGrupos);
+ const contenido=(grupos?pageGrupos():pageAsig()).replace(/<h1>[^<]*<\/h1>/,'<h1>Asignaturas y grupos</h1>');
+ return '<div class="row oferta-selector"><button class="btn" data-act="oferta-datos" aria-pressed="'+!grupos+'">Análisis por asignatura</button><button class="btn" data-act="oferta-grupos" aria-pressed="'+grupos+'">Consultar y editar grupos</button></div>'+contenido;
+}

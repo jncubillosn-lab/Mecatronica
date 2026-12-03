@@ -1502,7 +1502,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015215|B949720T|1"
+              }
             },
             {
               "id": "2",
@@ -1526,7 +1534,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015215|B949720T|2"
+              }
             }
           ]
         }
@@ -1570,7 +1586,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 32,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017256|B934415T|1"
+              }
             },
             {
               "id": "2",
@@ -1599,7 +1623,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 32,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017256|B934415T|2"
+              }
             },
             {
               "id": "3",
@@ -1628,7 +1660,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 32,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017256|B934415T|3"
+              }
             },
             {
               "id": "4",
@@ -1657,7 +1697,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 32,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017256|B934415T|4"
+              }
             }
           ]
         }
@@ -1696,7 +1744,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017257|B930723T|1"
+              }
             },
             {
               "id": "2",
@@ -1720,7 +1776,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017257|B930723T|2"
+              }
             },
             {
               "id": "3",
@@ -1744,7 +1808,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017257|B930723T|3"
+              }
             }
           ]
         }
@@ -1783,7 +1855,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017258|B933256T|1"
+              }
             },
             {
               "id": "2",
@@ -1807,7 +1887,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017258|B933256T|2"
+              }
             }
           ]
         }
@@ -1846,7 +1934,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017259|B933260T|1"
+              }
             },
             {
               "id": "2",
@@ -1870,7 +1966,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017259|B933260T|2"
+              }
             }
           ]
         }
@@ -1909,7 +2013,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 80,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017260|B331665M|1M"
+              }
             }
           ]
         },
@@ -1934,7 +2046,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 20,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017260|B933262T|1"
+              }
             },
             {
               "id": "2",
@@ -1953,7 +2073,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 20,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017260|B933262T|2"
+              }
             },
             {
               "id": "3",
@@ -1972,7 +2100,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 20,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017260|B933262T|3"
+              }
             },
             {
               "id": "4",
@@ -2001,7 +2137,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 20,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017260|B933262T|4"
+              }
             }
           ]
         }
@@ -2040,7 +2184,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017261|B933330T|1"
+              }
             },
             {
               "id": "2",
@@ -2064,7 +2216,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017261|B933330T|2"
+              }
             }
           ]
         }
@@ -2098,7 +2258,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 100,
+                "inscritos": 91,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B331186M|1M"
+              }
             }
           ]
         },
@@ -2123,7 +2291,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B933331T|1T"
+              }
             },
             {
               "id": "2T",
@@ -2142,7 +2318,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B933331T|2T"
+              }
             },
             {
               "id": "3T",
@@ -2161,7 +2345,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B933331T|3T"
+              }
             }
           ]
         },
@@ -2186,7 +2378,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 12,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B331143L|1"
+              }
             },
             {
               "id": "2",
@@ -2205,7 +2405,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 12,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B331143L|2"
+              }
             },
             {
               "id": "3",
@@ -2224,7 +2432,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 12,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B331143L|3"
+              }
             },
             {
               "id": "4",
@@ -2243,7 +2459,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 12,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B331143L|4"
+              }
             },
             {
               "id": "5",
@@ -2262,7 +2486,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 12,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B331143L|5"
+              }
             },
             {
               "id": "6",
@@ -2281,7 +2513,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 12,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017262|B331143L|6"
+              }
             }
           ]
         }
@@ -2320,7 +2560,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017264|B933332T|1"
+              }
             },
             {
               "id": "2",
@@ -2344,7 +2592,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017264|B933332T|2"
+              }
             }
           ]
         },
@@ -2403,7 +2659,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 170,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017265|B331149T|1M"
+              }
             },
             {
               "id": "SUMA-01",
@@ -2441,7 +2705,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017265|B927659T|1"
+              }
             },
             {
               "id": "2",
@@ -2460,7 +2732,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017265|B927659T|2"
+              }
             },
             {
               "id": "3",
@@ -2479,7 +2759,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017265|B927659T|3"
+              }
             },
             {
               "id": "4",
@@ -2498,7 +2786,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017265|B927659T|4"
+              }
             },
             {
               "id": "SUMA-01",
@@ -2700,7 +2996,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 20,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017267|B933592T|1"
+              }
             },
             {
               "id": "2",
@@ -2729,7 +3033,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 20,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017267|B933592T|2"
+              }
             }
           ]
         }
@@ -2768,7 +3080,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017268|B933594T|1"
+              }
             },
             {
               "id": "2",
@@ -2792,7 +3112,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 26,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017268|B933594T|2"
+              }
             }
           ]
         }
@@ -2831,7 +3159,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 40,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017271|B933689T|1"
+              }
             },
             {
               "id": "2",
@@ -2855,7 +3191,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 40,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017271|B933689T|2"
+              }
             },
             {
               "id": "3",
@@ -2879,7 +3223,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 40,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017271|B933689T|3"
+              }
             },
             {
               "id": "4",
@@ -2903,7 +3255,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 40,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017271|B933689T|4"
+              }
             }
           ]
         }
@@ -2942,7 +3302,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2016640|B933690T|1"
+              }
             },
             {
               "id": "2",
@@ -2966,7 +3334,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2016640|B933690T|2"
+              }
             },
             {
               "id": "3",
@@ -2979,7 +3355,15 @@
               "fechaInicio": null,
               "fechaFin": null,
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2016640|B933690T|3"
+              }
             },
             {
               "id": "4",
@@ -3003,7 +3387,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2016640|B933690T|4"
+              }
             },
             {
               "id": "5",
@@ -3027,7 +3419,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2016640|B933690T|5"
+              }
             },
             {
               "id": "6",
@@ -3051,7 +3451,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2016640|B933690T|6"
+              }
             },
             {
               "id": "7",
@@ -3103,7 +3511,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017272|B933694T|1"
+              }
             },
             {
               "id": "2",
@@ -3127,7 +3543,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017272|B933694T|2"
+              }
             },
             {
               "id": "3",
@@ -3195,7 +3619,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017273|B933698T|1"
+              }
             },
             {
               "id": "2",
@@ -3224,7 +3656,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017273|B933698T|2"
+              }
             }
           ]
         }
@@ -3258,7 +3698,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 80,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017274|B331429M|1M"
+              }
             }
           ]
         },
@@ -3283,7 +3731,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 15,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017274|B331552L|1"
+              }
             },
             {
               "id": "2",
@@ -3302,7 +3758,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 15,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017274|B331552L|2"
+              }
             },
             {
               "id": "3",
@@ -3321,7 +3785,15 @@
               "fechaInicio": "05/04/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 15,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017274|B331552L|3"
+              }
             },
             {
               "id": "4",
@@ -3340,7 +3812,15 @@
               "fechaInicio": "05/04/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 15,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017274|B331552L|4"
+              }
             }
           ]
         }
@@ -3374,7 +3854,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 120,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017275|B331560T|1M"
+              }
             }
           ]
         },
@@ -3399,7 +3887,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017275|B961794T|1"
+              }
             },
             {
               "id": "2",
@@ -3418,7 +3914,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017275|B961794T|2"
+              }
             },
             {
               "id": "3",
@@ -3437,7 +3941,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 25,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017275|B961794T|3"
+              }
             }
           ]
         }
@@ -3476,7 +3988,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017277|B934321T|1"
+              }
             },
             {
               "id": "2",
@@ -3500,7 +4020,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017277|B934321T|2"
+              }
             },
             {
               "id": "3",
@@ -3524,7 +4052,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017277|B934321T|3"
+              }
             }
           ]
         }
@@ -3756,7 +4292,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 14,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017278|B927671T|1"
+              }
             },
             {
               "id": "2",
@@ -3775,7 +4319,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 14,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017278|B927671T|2"
+              }
             },
             {
               "id": "3",
@@ -3794,7 +4346,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 14,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017278|B927671T|3"
+              }
             },
             {
               "id": "4",
@@ -3813,7 +4373,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 14,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017278|B927671T|4"
+              }
             },
             {
               "id": "5",
@@ -3832,7 +4400,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 14,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017278|B927671T|5"
+              }
             },
             {
               "id": "6",
@@ -3851,7 +4427,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 14,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017278|B927671T|6"
+              }
             },
             {
               "id": "7",
@@ -3870,7 +4454,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 14,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017278|B927671T|7"
+              }
             },
             {
               "id": "8",
@@ -3928,7 +4520,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017279|B934338T|1"
+              }
             },
             {
               "id": "2",
@@ -3952,7 +4552,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017279|B934338T|2"
+              }
             },
             {
               "id": "3",
@@ -3976,7 +4584,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017279|B934338T|3"
+              }
             },
             {
               "id": "4",
@@ -4000,7 +4616,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017279|B934338T|4"
+              }
             }
           ]
         }
@@ -4039,7 +4663,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|1"
+              }
             },
             {
               "id": "2",
@@ -4063,7 +4695,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|2"
+              }
             },
             {
               "id": "3",
@@ -4087,7 +4727,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|3"
+              }
             },
             {
               "id": "4",
@@ -4111,7 +4759,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|4"
+              }
             },
             {
               "id": "5",
@@ -4135,7 +4791,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|5"
+              }
             },
             {
               "id": "6",
@@ -4159,7 +4823,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|6"
+              }
             },
             {
               "id": "7",
@@ -4183,7 +4855,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|7"
+              }
             },
             {
               "id": "8",
@@ -4207,7 +4887,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|8"
+              }
             },
             {
               "id": "9",
@@ -4231,7 +4919,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|9"
+              }
             },
             {
               "id": "10",
@@ -4255,7 +4951,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|10"
+              }
             },
             {
               "id": "11",
@@ -4279,7 +4983,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|11"
+              }
             },
             {
               "id": "12",
@@ -4303,7 +5015,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|12"
+              }
             },
             {
               "id": "13",
@@ -4327,7 +5047,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|13"
+              }
             },
             {
               "id": "14",
@@ -4351,7 +5079,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|14"
+              }
             },
             {
               "id": "15",
@@ -4375,7 +5111,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|15"
+              }
             },
             {
               "id": "16",
@@ -4399,7 +5143,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 22,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015711|B927649T|16"
+              }
             }
           ]
         }
@@ -4438,7 +5190,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/03/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 85,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017293|B331563M|1M"
+              }
             }
           ]
         },
@@ -4468,7 +5228,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/03/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017293|B934382T|1"
+              }
             },
             {
               "id": "2",
@@ -4492,7 +5260,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/03/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 35,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017293|B934382T|2"
+              }
             }
           ]
         }
@@ -4531,7 +5307,15 @@
               "fechaInicio": "29/03/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 80,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015942|B331600M|1M"
+              }
             }
           ]
         },
@@ -4561,7 +5345,15 @@
               "fechaInicio": "29/03/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 28,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015942|B934964T|1"
+              }
             },
             {
               "id": "2",
@@ -4585,7 +5377,15 @@
               "fechaInicio": "29/03/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 28,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2015942|B934964T|2"
+              }
             }
           ]
         }
@@ -4613,7 +5413,15 @@
               "fechaInicio": null,
               "fechaFin": null,
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 0,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017295|B934349T|1"
+              }
             }
           ]
         }
@@ -4652,7 +5460,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 30,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017263|B934405T|1"
+              }
             }
           ]
         }
@@ -4691,7 +5507,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "29/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 40,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017270|B933683T|1T"
+              }
             }
           ]
         },
@@ -4716,7 +5540,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 10,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017270|B331431L|1"
+              }
             },
             {
               "id": "2",
@@ -4735,7 +5567,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 10,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017270|B331431L|2"
+              }
             },
             {
               "id": "3",
@@ -4754,7 +5594,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "22/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 10,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017270|B331431L|3"
+              }
             }
           ]
         }
@@ -4793,7 +5641,15 @@
               "fechaInicio": "01/02/2027",
               "fechaFin": "27/05/2027",
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 0,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2027953|B394935T|1"
+              }
             }
           ]
         }
@@ -4821,7 +5677,15 @@
               "fechaInicio": null,
               "fechaFin": null,
               "duracion": null,
-              "jornada": null
+              "jornada": null,
+              "planeacion": {
+                "cuposTotales": 60,
+                "inscritos": 0,
+                "departamento": "Ingeniería Mecánica y Mecatrónica",
+                "periodo": "2027-1",
+                "fuente": "Programación departamental 20/11/2026",
+                "clave": "2017296|B934351T|1"
+              }
             }
           ]
         }

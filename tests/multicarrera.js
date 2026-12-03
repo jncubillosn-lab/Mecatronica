@@ -64,7 +64,8 @@ function revisarHorario(document, id) {
   const caso = casos[id];
   if (!caso) return;
   const [asignatura, grupo, numGrupos, numBloques] = caso;
-  document.querySelector('[data-act="nav"][data-p="grupos"]').click();
+  document.querySelector('[data-act="nav"][data-p="asig"]').click();
+  document.querySelector('[data-act="oferta-grupos"]').click();
   const tarjeta = [...document.querySelectorAll('.gcard')].find(c => c.dataset.aname === asignatura);
   assert(tarjeta, id + '/' + asignatura);
   assert(tarjeta.querySelector('.hd .hint').textContent.startsWith(numGrupos + ' en el análisis'));
@@ -93,7 +94,7 @@ async function main(){
      assert.equal(contexto.estadoBase.grupos.length,contratos[id].agrupaciones.length);
      assert.equal(document.querySelector('#selector-programa')?.value,id);
      assert.equal(document.querySelectorAll('#selector-programa option').length,9);
-     assert.equal(document.querySelectorAll('#top [data-act="nav"]').length,8);
+     assert.equal(document.querySelectorAll('#top [data-act="nav"]').length,(id==="mecanica"||id==="mecatronica")?11:7);
      assert.equal(document.documentElement.dataset.programa,id);
      assert(!document.querySelector('.sin-datos-banner'),
        'La malla cargada no debe presentarse como un programa sin contrato');
@@ -115,7 +116,7 @@ async function main(){
        assert(!/Acuerdo 6 de 2022|G1 a G8/.test(textosInicio),
          'Se filtraron supuestos de Mecatrónica a '+id);
      }
-     for(const pagina of ['inicio','inter','asig','grupos','hor','heat','demanda','malla']){
+     for(const pagina of ['inicio','inter','asig','hor','heat','demanda','malla']){
        const nav=document.querySelector('[data-act="nav"][data-p="'+pagina+'"]');
        assert(nav,'Falta navegación '+id+'/'+pagina);
        nav.click();

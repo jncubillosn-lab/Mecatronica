@@ -35,7 +35,69 @@ const UNIDADES_SUGERIDAS=[
 ];
 const SIN_UNIDAD='__sin_unidad__';
 
-const PAGES_ORDER = window.ProgramasUniversitarios.paginas;
+const puedePlanear=typeof OfertaPlaneacion!=='undefined'&&OfertaPlaneacion.programas.includes(PROGRAMA.id);
+const PAGES_ORDER = [...window.ProgramasUniversitarios.paginas,...(puedePlanear?
+  [['docentes','Profesores'],['primer','Primer semestre'],['propuestas','Diagnóstico y propuestas'],['espacio','Espacio personal']]:[])];
+let planeacion=null, cargaPlaneacion=null, errorPlaneacion='';
+function solicitarPlaneacion(){
+  if(!puedePlanear||planeacion||cargaPlaneacion||errorPlaneacion)return;
+  const otro=OfertaPlaneacion.programas.find(id=>id!==PROGRAMA.id);
+  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.0').then(r=>{
+    if(!r.ok)throw Error('HTTP '+r.status);
+    return r.json();
+  }).then(contrato=>{
+    if(contrato.programa.id!==otro)throw Error('Contrato de otro programa');
+    const db=OfertaPlaneacion.programas.map(id=>OfertaPlaneacion.proyectar(id===otro?contrato:CONTEXTO.contrato));
+    planeacion=crearPlaneacion(db,{refrescar(){render();if($('#guardar-dialog')?.open)contenidoGuardar();},
+      abrir:go,mostrarPropuesta:aplicarPropuestaDePlaneacion});
+  }).catch(error=>{errorPlaneacion=error.message;}).finally(()=>{cargaPlaneacion=null;render();if($('#guardar-dialog')?.open)contenidoGuardar();});
+}
+function paginaPlaneacion(id){
+  solicitarPlaneacion();
+  if(planeacion)return planeacion.vista(id);
+  return '<p role="status">'+(errorPlaneacion?'No se pudo cargar la planeación: '+esc(errorPlaneacion):'Cargando oferta para la planeación…')+'</p>';
+}
+function contenidoGuardar(){
+  const dialog=$('#guardar-dialog');
+  if(!dialog)return;
+  dialog.innerHTML='<h2 id="guardar-titulo">Guardar escenario</h2><div class="row">'+
+    '<button class="btn" data-act="export">Descargar escenario académico</button>'+
+    '<button class="btn" data-act="guardar-cerrar">Cerrar</button></div>'+
+    (puedePlanear?paginaPlaneacion('biblioteca'):'');
+}
+/** Aplica horarios y cierres identificados al escenario personal, preservando S0. */
+function aplicarPropuestaDePlaneacion(cambios,grupos){
+  if(!confirm('¿Aplicar los horarios y cierres identificados al escenario personal de '+PROGRAMA.nombre+'?'))return;
+  const contrato=CONTEXTO.contrato, lector=new EntradaAcademica(contrato);
+  let aplicados=0;
+  for(const [key, cambio] of Object.entries(cambios)){
+    const grupo=grupos[key];if(!grupo)continue;
+    const indicio=grupo.activityId+':G'+grupo.id.replace(/^G/i,'');
+    const posiciones=new Set(contrato.malla.filter(p=>p.codigoAsignatura===grupo.code).map(p=>p.id));
+    let aplicado=false;
+    for(const agrupacion of contrato.agrupaciones.filter(a=>posiciones.has(a.posicionId))){
+      for(const parte of agrupacion.componentes.filter(p=>p.id===indicio)){
+        if(cambio.capacity!==undefined&&cambio.capacity<=(grupo.enrolled??0)){
+          const g=S.grupos.find(g=>g.ref===agrupacion.id);
+          if(g){g.on=false;aplicado=true;}
+        }
+        if(!cambio.slots)continue;
+        parte.bloques.forEach((b,i)=>{
+          const original=grupo.slots.findIndex(s=>s.day===b.dia&&s.start===b.inicio&&s.end===b.fin);
+          const horario=cambio.slots[original];
+          if(!horario||!DAYS.includes(horario.day))return;
+          const ref=[agrupacion.posicionId,...(agrupacion.componentes.length>2?[agrupacion.etiqueta]:[]),parte.id,i].join('\u0001');
+          const bloque=S.bloques.find(x=>x.ref===ref);
+          if(bloque){Object.assign(bloque,{d:horario.day,s:lector.hora(horario.start),e:lector.hora(horario.end)});aplicado=true;}
+        });
+      }
+    }
+    if(aplicado)aplicados++;
+  }
+  commit();
+  go('inter');
+  toast('Grupos aplicados: '+aplicados+' de '+Object.keys(cambios).length+'.');
+}
 
 // S0 = referencia reconstruida desde el contrato; S = copia editable personal.
 // Mantener separadas estas identidades al importar, guardar y restablecer.
@@ -275,7 +337,7 @@ function renderTop() {
         <span>${dirty ? `<b>${nChg}</b> cambio${nChg > 1 ? 's' : ''} · parejas con choque <b class="num">${anteriorVisible.totalPairs} → ${resultadoVisible.totalPairs}</b> ${dlt(resultadoVisible.totalPairs, anteriorVisible.totalPairs)}` : SIN_DATOS ? 'Datos académicos no disponibles' : 'Datos de referencia del programa'}</span>
         ${dirty ? `<button class="btn sm" data-act="drawer-cambios">Ver cambios</button><button class="btn sm danger" data-act="reset">${resetLabel()}</button>` : ''}
       </div>
-      <button class="btn sm" data-act="export" ${SIN_DATOS?'disabled':''} title="Descargar tu escenario como archivo">Guardar</button>
+      <button class="btn sm" data-act="guardar-abrir" ${SIN_DATOS?'disabled':''} title="Descargar tu escenario como archivo">Guardar</button>
       <button class="btn sm" data-act="import" ${SIN_DATOS?'disabled':''} title="Cargar un escenario guardado">Cargar</button>
       <input type="file" id="file-in" accept=".json,application/json" class="sr" tabindex="-1">
        <div class="componentes-bar" role="group" aria-label="Filtros globales de tipología y unidad académica">
@@ -298,7 +360,7 @@ function renderTop() {
 /* Las ocho vistas se componen desde js/vistas.js y js/demanda.js. */
 
 /* ===== RENDER ===== */
-const PAGES = { inicio: pageInicio, inter: pageInter, asig: pageAsig, grupos: pageGrupos, hor: pageHor, heat: pageHeat, demanda: pageDemanda, malla: pageMalla };
+const PAGES = { inicio: pageInicio, inter: pageInter, asig: pageOferta, hor: pageHor, heat: pageHeat, demanda: pageDemanda, malla: pageMalla, docentes:()=>paginaPlaneacion("docentes"),primer:()=>paginaPlaneacion("primer"),propuestas:()=>paginaPlaneacion("propuestas"),espacio:()=>paginaPlaneacion("espacio") };
 /**
  * Redibuja la vista activa a partir de resultados existentes y preserva,
  * cuando es posible, desplazamiento y foco de interacción. La selección
@@ -344,7 +406,7 @@ function render() {
 }
 
 /* ===== ACCIONES ===== */
-function go(p) { ui.page = p; ui.drawer = null; ui.malla.ampliado = false; window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + p); } catch (e) { } render(); }
+function go(p) { if(p==="grupos"){p="asig";ui.ofertaGrupos=true;} ui.page = p; ui.drawer = null; ui.malla.ampliado = false; window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + p); } catch (e) { } render(); }
 /**
  * Zoom local de presentación de la malla (60–160 %).
  * Mantiene el centro visible sin alterar posiciones ni créditos académicos.
@@ -484,6 +546,10 @@ function onAct(act, d, el, ev) {
     case 'drawer-close': ui.drawer = null; return render();
     case 'drawer-cambios': ui.drawer = { type: 'cambios' }; return render();
     case 'hor-go': ui.hor.a = d.n; ui.hor.comp = d.c || null; return go('hor');
+    case 'oferta-datos': ui.ofertaGrupos=false; return render();
+    case 'oferta-grupos': ui.ofertaGrupos=true; return render();
+    case 'guardar-abrir': contenidoGuardar(); return $('#guardar-dialog').showModal();
+    case 'guardar-cerrar': return $('#guardar-dialog').close();
     case 'grp-go': ui.grp.sel = null; go('grupos'); { const c = $$('.gcard').find(x => x.querySelector('h3').textContent.startsWith(d.n)); if (c) c.scrollIntoView({ block: 'center' }); } return;
     case 'inter-go': f.asig = d.n; f.soloChoque = false; f.view = 'lista'; return go('inter');
     case 'a-sort': ui.asig.sort = d.s; return render();
@@ -726,7 +792,8 @@ document.addEventListener('drop', e => {
 /* ---- inicio ---- */
 (function init() {
   const h = (location.hash || '').replace('#', '');
-  if (PAGES[h]) ui.page = h;
+  if(h==='grupos'){ui.page='asig';ui.ofertaGrupos=true;}
+  else if (PAGES_ORDER.some(([id])=>id===h)) ui.page=h;
   render();
   if (PROGRAMA?.nombre) document.title = 'Interferencias de horario · ' + PROGRAMA.nombre;
   const meta = METADATOS || {};

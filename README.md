@@ -1,6 +1,6 @@
 # Gestor de horarios · Facultad de Ingeniería
 
-**Versión pública:** 1.1.24 · **Estado:** nueve carreras con contratos; cinco con oferta de grupos (una previa y cuatro nuevas), cuatro aún sin oferta de horarios · **Rama publicada:** `main`
+**Versión pública:** 1.2.0 · **Estado:** nueve carreras con contratos; cinco con oferta de grupos (una previa y cuatro nuevas), cuatro aún sin oferta de horarios · **Rama publicada:** `main`
 
 [**Abrir la aplicación**](https://jncubillosn-lab.github.io/Mecatronica/) · [**Consultar el código vigente**](https://github.com/jncubillosn-lab/Mecatronica/tree/main)
 
@@ -49,6 +49,12 @@ La entrada admite datos faltantes: desconocer un horario, profesor o crédito no
 Los escenarios personales se guardan como diferencias sobre la referencia vigente; se pueden importar, exportar y restablecer. El formato actual es `escenario-personal/version:1`, sin lectores de archivos de desarrollo anteriores.
 
 **Multicarrera:** la selección de nueve carreras funciona desde la 1.1.0. Hay nueve contratos normalizados: Mecánica y Mecatrónica combinan su oferta de referencia con la programación departamental de 2027-1 y tres carreras tienen oferta parcial de agosto–diciembre de 2026; las cuatro restantes solo disponen de malla y catálogo. No se asumen horarios, combinaciones ni cifras de capacidad.
+
+## Planeación en Mecánica y Mecatrónica
+
+**Asignaturas y grupos** reúne análisis y edición. **Guardar** abre el diálogo del escenario local y la biblioteca de planeación. Los módulos de docentes, primer semestre y propuestas consultan los contratos vigentes de las dos carreras en el contexto de planeación. En el resto de las vistas se conserva la consulta académica por programa.
+
+Los cupos de 2027-1 cotejados se añaden a la oferta. Los grupos históricos se conservan, con simulación de capacidad opcional en primer semestre. La salida se ordena por carrera y cantidad de estudiantes y permite descargar un CSV agrupado.
 
 ## Contratos académicos vigentes
 

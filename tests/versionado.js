@@ -45,7 +45,10 @@ for (const url of assets) {
     'Recurso versionado inexistente: ' + url);
 }
 // Un módulo JS olvidado en el HTML o en el arranque es una publicación incompleta.
-const jsReferenciados = new Set([...assets.map(u => u.split('?')[0]), 'js/app.js']
+const plan = fs.readFileSync(path.join(raiz,'js/planeacion-ui.js'),'utf8');
+const worker = plan.match(/new Worker\("(js\/[^"?]+)\?v=([^"]+)"\)/);
+assert.equal(worker?.[2], version, 'El trabajador de planeación requiere la versión pública');
+const jsReferenciados = new Set([...assets.map(u => u.split('?')[0]), 'js/app.js', worker[1]]
   .filter(u => u.startsWith('js/')));
 const jsProductivos = fs.readdirSync(path.join(raiz, 'js'))
   .filter(n => n.endsWith('.js')).map(n => 'js/' + n);

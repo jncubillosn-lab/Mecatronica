@@ -1,6 +1,6 @@
 # ARQ-01 — Arquitectura de referencia del sistema
 
-> **Estado:** documento rector de arquitectura, principios y requisitos **vigentes** para el corte multicarrera 1.1.24. **La migración ARQ-01 está terminada y cerrada.**
+> **Estado:** documento rector de arquitectura, principios y requisitos **vigentes** para el corte multicarrera 1.2.0. **La migración ARQ-01 está terminada y cerrada.**
 > **Revisión operativa:** 13 de noviembre de 2026. **Antecedente:** ARQ-01 adoptada el 7 de noviembre de 2026 e integrada desde v0.5.0.
 > **Alcance:** Gestor de horarios, aplicación web estática estudiantil **no oficial** para Ingeniería Mecatrónica. El motor se diseña sin reglas fijas de una carrera, la selección de nueve carreras ya existe desde 1.1.0, con ocho contratos académicos preliminares adicionales sin oferta de grupos y Mecatrónica con oferta operativa.  
 > **Propósito:** regresar a **una referencia común** antes de modificar, diagnosticar, limpiar o mantener el sistema. Este documento reúne frontera, flujo efectivo, requisitos, principios, responsabilidades, restricciones y criterios de verificación; no constituye una nueva arquitectura.  
@@ -469,3 +469,7 @@ Antes de modificar la aplicación o sus datos:
 
 **La prioridad arquitectónica es la simplicidad: una entrada académica, un modelo común, un escenario efectivo y resultados coherentes.** No se requieren capas, validaciones ni objetivos adicionales por costumbre. Para distinguir decisiones normativas de características implementadas consultar DEC-01 y EST-01.
 
+
+### Contexto de planeación de oferta
+
+La navegación académica conserva un contrato normalizado por programa seleccionado. Profesores, Primer semestre, Diagnóstico y propuestas y Espacio personal utilizan los dos contratos de Mecánica y Mecatrónica, cada uno con identidad y ruta propia. El segundo se consulta al abrir la planeación. La proyección operativa desduplica grupos compartidos, preserva los grupos de solo consulta fuera de la asignación y trata los cupos históricos como simulación explícita. Ninguna edición del escenario escribe sobre los contratos. Guardar abre el diálogo de exportación y biblioteca.
