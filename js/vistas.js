@@ -222,15 +222,24 @@ function drawerPair(dw) {
   </div>`;
 }
 /** Resumen visual de diferencias personales entre S0 y S. */
-function drawerCambios() {
-  const ch = changes(), pd = pairDeltas();
-  const reporte=[RV,RV0];
-  const [resultado, anterior] = reporte;
-  return `<div class="dr-h"><div><span class="eyebrow">Escenario vs. datos de referencia</span><h2>${ch.length} cambio${ch.length === 1 ? '' : 's'}</h2></div><button class="xbtn" data-act="drawer-close" aria-label="Cerrar">×</button></div>
-  <div class="dr-b">
+function datosInformeCambios(){
+  return {
+    cambios:changes(),pares:pairDeltas(),resultado:RV,anterior:RV0
+  };
+}
+/** Contenido común de la pestaña y el panel lateral de cambios. */
+function contenidoInformeCambios(){
+  const {cambios:ch,pares:pd,resultado,anterior}=datosInformeCambios();
+  return `<div class="informe-cambios">
     <div class="kv"><div><div class="k">Pares con choque</div><div class="v num">${anterior.totalPairs} → ${resultado.totalPairs}</div></div><div><div class="k">Parejas en choque</div><div class="v num">${anterior.totalClash} → ${resultado.totalClash}</div></div><div><div class="k">Índice global</div><div class="v num">${pct(anterior.totalCombos ? anterior.totalClash / anterior.totalCombos : 0, 1)} → ${pct(resultado.totalCombos ? resultado.totalClash / resultado.totalCombos : 0, 1)}</div></div></div>
-    <section><div class="lab" style="margin-bottom:6px">Qué cambiaste</div>${ch.length ? ch.map(([k, t]) => `<div class="chg-item"><span class="tag">${k}</span><span>${esc(t)}</span></div>`).join('') : '<div class="hint">Nada: estás viendo los datos originales.</div>'}</section>
-    <section><div class="lab" style="margin-bottom:6px">Pares afectados</div>${pd.length ? pd.slice(0, 40).map(x => { const up = x.ni > x.bi + 1e-9, dn = x.ni < x.bi - 1e-9; return `<button class="prt" style="grid-template-columns:minmax(0,1fr) auto" data-act="pair-open" data-k="${esc(x.p.key)}"><span>${esc(x.p.A)} <span class="faint">⇄</span> ${esc(x.p.B)}</span><span class="num"><span class="faint">${pct(x.bi)}</span> → <b class="delta ${up ? 'up' : dn ? 'down' : 'zero'}">${pct(x.ni)}</b></span></button>`; }).join('') : '<div class="hint">Ningún par cambió todavía.</div>'}</section>
+    <section class="informe-seccion"><h3>Qué cambiaste</h3>${ch.length ? ch.map(([k, t]) => `<div class="chg-item"><span class="tag">${k}</span><span>${esc(t)}</span></div>`).join('') : '<div class="hint">Nada: estás viendo los datos originales.</div>'}</section>
+    <section class="informe-seccion"><h3>Pares afectados${pd.length?` (${pd.length})`:""}</h3>${pd.length ? pd.map(x => { const up = x.ni > x.bi + 1e-9, dn = x.ni < x.bi - 1e-9; return `<button class="prt" style="grid-template-columns:minmax(0,1fr) auto" data-act="pair-open" data-k="${esc(x.p.key)}"><span>${esc(x.p.A)} <span class="faint">⇄</span> ${esc(x.p.B)}</span><span class="num"><span class="faint">${pct(x.bi)}</span> → <b class="delta ${up ? 'up' : dn ? 'down' : 'zero'}">${pct(x.ni)}</b></span></button>`; }).join('') : '<div class="hint">Ningún par cambió todavía.</div>'}</section>
+  </div>`;
+}
+function drawerCambios() {
+  const ch=changes();
+  return `<div class="dr-h"><div><span class="eyebrow">Escenario vs. datos de referencia</span><h2>${ch.length} cambio${ch.length===1?'':'s'}</h2></div><button class="xbtn" data-act="drawer-close" aria-label="Cerrar">×</button></div>
+  <div class="dr-b">${contenidoInformeCambios()}
     <div class="row"><button class="btn danger" data-act="reset">${resetLabel(true)}</button></div>
   </div>`;
 }

@@ -83,3 +83,11 @@
  #planeacion-primer article:has(.shortage-note) table{min-width:44rem}
 }
 @media(max-width:360px){.planeacion .metrics{grid-template-columns:minmax(0,1fr)}}
+
+.informe-cambios .informe-seccion{margin-block:1rem}
+.informe-cambios .informe-seccion h3{margin:0 0 .5rem}
+.informe-cambios .chg-item{align-items:start;overflow-wrap:anywhere}
+@media print{
+ #planeacion-propuestas .editor-propuesta,#planeacion-propuestas .toolbar,body:has(#planeacion-propuestas) #top,body:has(#planeacion-propuestas) #drawer{display:none!important}
+ #planeacion-propuestas .panel{break-inside:auto}
+}
