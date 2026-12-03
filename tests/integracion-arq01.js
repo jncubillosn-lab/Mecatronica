@@ -48,11 +48,11 @@ async function main() {
     // TEMA-01: oscuro predeterminado y selector disponible en todo el portal.
     assert.equal(d.documentElement.dataset.theme,'dark');
     assert.equal(d.querySelector('[data-act="tema-cambiar"]')?.getAttribute('aria-pressed'),'false');
-    const escenaAntesTema=d.querySelector('.pill-stat')?.textContent;
+    const escenaAntesTema=d.querySelector('#cab-escenario-boton')?.textContent;
     d.querySelector('[data-act="tema-cambiar"]').click();
     assert.equal(d.documentElement.dataset.theme,'light');
     assert.equal(d.querySelector('[data-act="tema-cambiar"]')?.getAttribute('aria-pressed'),'true');
-    assert.equal(d.querySelector('.pill-stat')?.textContent,escenaAntesTema,
+    assert.equal(d.querySelector('#cab-escenario-boton')?.textContent,escenaAntesTema,
       'El tema visual no modifica el escenario académico');
     d.querySelector('[data-act="nav"][data-p="inter"]').click();
     assert.equal(d.documentElement.dataset.theme,'light',
@@ -90,11 +90,11 @@ async function main() {
         malla:'#mcols .mcard[data-tipologia]'
       }[page];
       assert(d.querySelector(objetivo),'Falta señal de tipología en '+page);
-      assert(d.querySelector('#top .component-toggle[data-tipologia]'),
+      assert(d.querySelector('#filtros-globales .component-toggle[data-tipologia]'),
         'Los filtros muestran la leyenda tipológica en '+page);
     }
     // LIB-01: mostrar Libre elección exclusivamente en el grafo curricular.
-    const beforeLibre=d.querySelector('.pill-stat')?.textContent;
+    const beforeLibre=d.querySelector('#cab-escenario-boton')?.textContent;
     assert(d.querySelector('[data-act="m-libres"]')?.textContent.includes('36 cr'));
     assert.equal(d.querySelectorAll('#mcols .mcard-libre').length,12,
       'Las doce posiciones L de Mecatrónica vuelven a aparecer en Prerrequisitos');
@@ -104,7 +104,7 @@ async function main() {
     assert(d.querySelector('#mcols .mcard[data-tipologia="C"]'));
 
     assert(d.querySelector('.malla-proyeccion-aviso'));
-    assert.equal(d.querySelectorAll('#top [data-comp="L"]').length,0,
+    assert.equal(d.querySelectorAll('#filtros-globales [data-comp="L"]').length,0,
       'Libre elección no se incorpora al filtro global de ocho secciones');
     // El plan vigente de Mecatrónica ya estaba igual de equilibrado;
     // evitar cambiar arbitrariamente sus semestres en la proyección inicial.
@@ -121,7 +121,7 @@ async function main() {
       'El control local oculta solo las posiciones flexibles');
     d.querySelector('[data-act="m-libres"]').click();
     assert.equal(d.querySelectorAll('#mcols .mcard-libre').length,12);
-    assert.equal(d.querySelector('.pill-stat')?.textContent,beforeLibre,
+    assert.equal(d.querySelector('#cab-escenario-boton')?.textContent,beforeLibre,
       'Los cambios visuales no generan modificaciones académicas');
 
     // RESP-01: el mapa permite explorar una malla extensa sin tocar el escenario.
@@ -130,7 +130,7 @@ async function main() {
       'La malla contiene un visor independiente con desplazamiento');
     assert(!mapa.querySelector('.sidecard'),
       'El panel de edición no forma parte de la vista ampliada del mapa');
-    const estadoAntes=d.querySelector('.pill-stat')?.textContent;
+    const estadoAntes=d.querySelector('#cab-escenario-boton')?.textContent;
     d.querySelector('[data-act="m-zoom"][data-dx="0.1"]').click();
     assert.equal(d.querySelector('.malla-zoom-etiqueta')?.textContent.trim(),'110 %');
     assert.equal(d.querySelector('#malla-stage')?.style.zoom,'1.1',
@@ -144,7 +144,7 @@ async function main() {
       'Salir de pantalla completa');
     d.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
     assert(!d.body.classList.contains('mapa-ampliado'),'Escape cierra la vista ampliada');
-    assert.equal(d.querySelector('.pill-stat')?.textContent,estadoAntes,
+    assert.equal(d.querySelector('#cab-escenario-boton')?.textContent,estadoAntes,
       'Zoom y ampliación no introducen cambios en el escenario');
 
     // DEM-01: sin encuesta, los resultados simulados se ven desde el primer
@@ -203,7 +203,7 @@ async function main() {
 
     assert(panel.querySelector('.dem-edicion > summary'),
       'La edición de cantidades permanece disponible en el detalle');
-    assert(d.querySelector('#top').textContent.includes('Datos de referencia del programa'), 'La vista previa no produce modificaciones');
+    assert(d.querySelector('#top').textContent.includes('Datos de referencia'), 'La vista previa no produce modificaciones');
     d.querySelector('[data-act="dem-ejemplo"]').click();
     assert(d.querySelector('#view').textContent.includes('DATOS SIMULADOS GUARDADOS'));
     assert(d.querySelector('#top [data-act="drawer-cambios"]'), 'Adoptar el ejemplo sí modifica el escenario personal');

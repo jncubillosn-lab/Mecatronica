@@ -712,11 +712,7 @@ function pageMalla() {
     }).join('')}</div>`;
   }).join('');
   return `<div class="page-title"><div><h1>Prerrequisitos</h1><p>La malla como grafo. Selecciona una asignatura para ver su cadena de requisitos (azul) y lo que abre (verde). <b>Arrastra</b> las tarjetas para ordenarlas o cambiar de semestre. Usa el desplegable de una optativa para ver sus créditos y requisitos en la malla.</p></div>
-    <div class="row"><div class="seg"><button data-act="m-edges" data-v="all" aria-pressed="${M.edges==='all'}">Todas las flechas</button><button data-act="m-edges" data-v="sel" aria-pressed="${M.edges==='sel'}">Solo la selección</button></div>
-    <button class="btn sm malla-libre-toggle" data-act="m-libres" aria-pressed="${!!M.libres}" ${!libres.posiciones.length?'disabled':''}>Libre elección · ${!libres.posiciones.length?'sin posiciones':libres.incompleto?'≥'+libres.creditos+' cr informados':libres.creditos+' cr'}</button>
-    <button class="btn sm" data-act="m-equilibrar" aria-pressed="${!!M.equilibrar}" ${!M.libres||SIN_DATOS?'disabled':''}>${M.equilibrar?'Carga equilibrada':'Semestres registrados'}</button>
-    <label class="switch"><input type="checkbox" data-chg="m-solo" ${M.soloHor?'checked':''} ${SIN_DATOS?'disabled':''}><i></i>Solo con horario</label></div></div>
-  ${!SIN_DATOS && M.libres && M.equilibrar?'<p class="hint malla-proyeccion-aviso">Distribución visual sugerida para equilibrar créditos del plan, excluyendo Nivelación. No cambia el semestre registrado ni certifica requisitos de avance. Para guardarlo como cambio personal, mueve una posición.</p>':''}
+  </div>
   <div class="mallawrap"><section class="malla-panel ${M.ampliado?'malla-panel--ampliado':''}" id="malla-panel" aria-label="Mapa de prerrequisitos">
      <div class="malla-toolbar">
        <div class="malla-toolbar-titulo"><strong>Mapa curricular</strong><span>Desplaza para explorar los semestres</span></div>
@@ -727,6 +723,13 @@ function pageMalla() {
          <button class="btn sm" type="button" data-act="m-zoom-reset" aria-label="Restablecer escala al 100 por ciento">100 %</button>
          <button class="btn sm malla-ampliar" type="button" data-act="m-ampliar" aria-pressed="${!!M.ampliado}">${M.ampliado?'Salir de pantalla completa':'Pantalla completa'}</button>
        </div>
+     </div>
+     <div class="malla-filtros-locales" role="group" aria-label="Opciones del mapa curricular">
+    <div class="row"><div class="seg"><button data-act="m-edges" data-v="all" aria-pressed="${M.edges==='all'}">Todas las flechas</button><button data-act="m-edges" data-v="sel" aria-pressed="${M.edges==='sel'}">Solo la selección</button></div>
+    <button class="btn sm malla-libre-toggle" data-act="m-libres" aria-pressed="${!!M.libres}" ${!libres.posiciones.length?'disabled':''}>Libre elección · ${!libres.posiciones.length?'sin posiciones':libres.incompleto?'≥'+libres.creditos+' cr informados':libres.creditos+' cr'}</button>
+    <button class="btn sm" data-act="m-equilibrar" aria-pressed="${!!M.equilibrar}" ${!M.libres||SIN_DATOS?'disabled':''}>${M.equilibrar?'Carga equilibrada':'Semestres registrados'}</button>
+    <label class="switch"><input type="checkbox" data-chg="m-solo" ${M.soloHor?'checked':''} ${SIN_DATOS?'disabled':''}><i></i>Solo con horario</label></div>
+       ${!SIN_DATOS && M.libres && M.equilibrar?'<p class="hint malla-proyeccion-aviso">Distribución visual sugerida para equilibrar créditos del plan, excluyendo Nivelación. No cambia el semestre registrado ni certifica requisitos de avance. Para guardarlo como cambio personal, mueve una posición.</p>':''}
      </div>
      <div class="card canvas" id="canvas" role="region" tabindex="0" aria-label="Mapa de prerrequisitos con desplazamiento horizontal y vertical">
        <div class="malla-stage" id="malla-stage" style="zoom:${M.zoom}">

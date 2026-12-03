@@ -22,7 +22,7 @@ Aplicamos primero reglas generales de tamaños a toda la página y después adap
 
 | Superficie | Escritorio/ancho suficiente | Pantalla estrecha |
 |---|---|---|
-| Cabecera y filtros | Distribución en filas y controles visibles | Navegación horizontal desplazable; filtros en múltiples filas |
+| Cabecera y filtros | Carrera y escenario en la primera fila, todas las secciones en una fila propia y filtros globales junto al título | Botones de sección visibles en varias filas según el ancho, sin desplazamiento horizontal. Filtros globales expandibles junto al título |
 | Página y tarjetas | Contenido fluido con ancho máximo de lectura | Márgenes compactos y tarjetas de una o dos columnas |
 | Matrices/tablas | Ajustan al contenedor si pueden | Scroll horizontal local, sin recortar celdas |
 | Horarios y mapa de calor | Semana visible con días legibles | `.weekgrid-scroll`, cuadrícula de ancho mínimo y desplazamiento local |

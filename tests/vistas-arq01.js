@@ -13,7 +13,7 @@ const appCode=read('js/modelo.js')+'\n'+read('js/entrada.js')+'\n'+read('js/esce
  'window.CONTEXTO_ACADEMICO = { estadoBase: fromRaw(RAW), opciones: RAW.opciones, programa: RAW.programa, calendario: RAW.calendario, almacenamiento: RAW.almacenamiento, metadatos: RAW.metadatos };\n'+
  read('js/app.js').split("document.addEventListener('click'")[0];
 const api=new Function('RAW','localStorage','window','document',appCode+
-  '\nrender=()=>{};toast=()=>{};return {S,S0,R,ui,changes,onAct,onChange,pageInicio,pageInter,pageAsig,pageGrupos,pageHor,pageHeat,pageDemanda,pageMalla,renderTop,drawerPair,getVista:()=>RV};')(
+  '\nrender=()=>{};toast=()=>{};return {S,S0,R,ui,changes,onAct,onChange,pageInicio,pageInter,pageAsig,pageGrupos,pageHor,pageHeat,pageDemanda,pageMalla,renderFiltrosGlobales,drawerPair,getVista:()=>RV};')(
   raw,{getItem:()=>null,setItem(){},removeItem(){}},
   {innerWidth:1200,ProgramasUniversitarios:programas},{}
 );
@@ -113,8 +113,8 @@ verificar('Tipología y unidad están visibles y actúan en las ocho secciones',
  const paginas=['inicio','inter','asig','grupos','hor','heat','demanda','malla'];
  for(const page of paginas){
    api.ui.page=page;
-   assert(api.renderTop().includes('data-act="comp-toggle"'));
-   assert(api.renderTop().includes('data-chg="unidad-filtro"'));
+   assert(api.renderFiltrosGlobales().includes('data-act="comp-toggle"'));
+   assert(api.renderFiltrosGlobales().includes('data-chg="unidad-filtro"'));
  }
  const nombre=api.S.asg[0],unidad='Departamento de Ingeniería Mecánica y Mecatrónica · Facultad de Ingeniería';
  const cambioAnterior=api.changes().length;
