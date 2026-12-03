@@ -37,3 +37,21 @@ assert.match(css,/\.malla-panel:not\(\.malla-panel--ampliado\) \.malla-stage\{[^
 assert.match(css,/\.malla-panel--ampliado \.canvas\{[^}]*overflow:auto/,
   'Pantalla completa preserva el desplazamiento del contenido');
 console.log('OK: base responsive y altura de malla sin recortes ni límite fijo.');
+
+
+ // NAV-FILA-01: navegación completa, sin reestructurar la cabecera.
+const navFila=css.match(/\.top-in > \.nav\{([^}]+)\}/);
+assert(navFila,'La navegación debe tener una fila independiente');
+assert.match(navFila[1],/flex:0 0 100%/);
+assert.match(navFila[1],/flex-wrap:wrap/);
+assert.match(navFila[1],/overflow:visible/);
+assert.match(css,/\.top-in > \.chg\{order:3\}/);
+assert.match(css,/\.top-in > \.tema-toggle\{order:1\}/);
+assert.match(css,/\.top-in > \.nav > button\{[^}]*white-space:normal/);
+assert.match(css,/\.top-in > \.nav > button \+ button::before\{[^}]*width:1px;height:16px/);
+assert.match(css,/@media\(min-width:1024px\)\{\s*\.top-in > \.nav\{flex-wrap:nowrap\}/);
+for(const accion of ['tema-cambiar','guardar-abrir','import','comp-toggle','filtro-reset','drawer-cambios','reset']){
+  assert(app.includes('data-act="'+accion+'"'),'Se conserva el control '+accion);
+}
+assert(app.includes('data-chg="unidad-filtro"'));
+console.log('OK: navegación en fila propia, separadores y controles originales.');

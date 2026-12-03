@@ -42,7 +42,7 @@ let planeacion=null, cargaPlaneacion=null, errorPlaneacion='';
 function solicitarPlaneacion(){
   if(!puedePlanear||planeacion||cargaPlaneacion||errorPlaneacion)return;
   const otro=OfertaPlaneacion.programas.find(id=>id!==PROGRAMA.id);
-  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.8').then(r=>{
+  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.9').then(r=>{
     if(!r.ok)throw Error('HTTP '+r.status);
     return r.json();
   }).then(contrato=>{
@@ -400,7 +400,7 @@ function render() {
   });
   document.body.classList.toggle('mapa-ampliado', ui.page === 'malla' && ui.malla.ampliado);
   if ($('.sidelist')) $('.sidelist').scrollTop = sideTop;
-  const cur = $('.nav [aria-current]'); if (cur) cur.parentElement.scrollLeft = cur.offsetLeft - 24;
+  // NAV-FILA-01: todos los botones están visibles; no se desplaza la navegación.
   if (ui.page === 'malla') drawEdges();
   if (fid) { const n = document.getElementById(fid); if (n) { n.focus(); try { if (ss != null && n.setSelectionRange) n.setSelectionRange(ss, se); } catch (e) { } } }
 }

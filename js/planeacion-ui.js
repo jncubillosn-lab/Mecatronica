@@ -266,7 +266,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
   return new Promise((resolve,reject)=>{
       let url;
    const done=(err,val)=>{if(worker)worker.terminate();worker=null;if(url)URL.revokeObjectURL(url);working=false;pendingCancel=null;render();err?reject(err):resolve(val);};
-   try{worker=new Worker("js/planeacion-worker.js?v=1.2.8");worker.onmessage=e=>e.data.error?done(Error(e.data.error)):done(null,e.data);worker.onerror=e=>done(Error(e.message||"Error en el motor"));pendingCancel=()=>done(Error("Cálculo cancelado"));worker.postMessage({mode,db:datosParaCalculo(),changes,demand,extras:state.extras});}
+   try{worker=new Worker("js/planeacion-worker.js?v=1.2.9");worker.onmessage=e=>e.data.error?done(Error(e.data.error)):done(null,e.data);worker.onerror=e=>done(Error(e.message||"Error en el motor"));pendingCancel=()=>done(Error("Cálculo cancelado"));worker.postMessage({mode,db:datosParaCalculo(),changes,demand,extras:state.extras});}
    catch(e){done(Error("El navegador bloqueó el motor en segundo plano: "+e.message));}
   });
  }
