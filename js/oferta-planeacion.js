@@ -51,13 +51,20 @@ const OfertaPlaneacion = (() => {
   });
   return {career:contrato.programa.id,name:contrato.programa.nombre,courses};
  }
- function conEstimaciones(db) {
+ function conEstimaciones(db, estimarOtros = true) {
   return db.map(d=>({...d,courses:d.courses.map(c=>({...c,activities:c.activities.map(a=>({...a,groups:a.groups.map(g=>{
-   if(g.fueraDeBogota||g.capacity!==null)return g;
-   const cupos=g.cuposEstimados??(g.availableHistorical===null?null:Math.max(35,g.availableHistorical));
+   if(g.fueraDeBogota)return g;
+   if(g.cuposEstimados!==null&&g.cuposEstimados!==undefined){
+    const capacidad=Math.max(g.capacity??0,(g.enrolled??0)+g.cuposEstimados);
+    const estimado=g.capacity!==capacidad;
+    return {...g,capacity:capacidad,consultOnly:g.consultOnly&&!g.referenciaParaSimular,
+     ...(estimado?{estimated:true,capacitySource:'Supuesto de planeación: mínimo de 20 cupos disponibles por grupo'}:{})};
+   }
+   if(!estimarOtros||g.capacity!==null)return g;
+   const cupos=g.availableHistorical===null?null:Math.max(35,g.availableHistorical);
    if(cupos===null)return g;
    return {...g,capacity:cupos,estimated:true,consultOnly:g.consultOnly&&!g.referenciaParaSimular,
-    capacitySource:g.cuposEstimados===null?'Estimación histórica':'Supuesto de planeación: 20 cupos por grupo'};
+    capacitySource:'Estimación histórica'};
   })}))}))}));
  }
  return {programas,proyectar,conEstimaciones};
