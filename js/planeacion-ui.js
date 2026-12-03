@@ -43,7 +43,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
  const esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const h=(s)=>esc(s), days=["L","M","X","J","V","S","D"], dayNames={L:"Lunes",M:"Martes",X:"Miércoles",J:"Jueves",V:"Viernes",S:"Sábado",D:"Domingo"}, kindNames={T:"Teórica",M:"Magistral",L:"Laboratorio",W:"Taller",P:"Práctica"};
  const defaultEndpoint="https://script.google.com/macros/s/AKfycbyyHRzc8cvhqTUO8OBhO1_31BK8xjxBe7oRauzZ07r8Cd0z-jGLJYBQk7-SC9sMW4Rt/exec";
- const initial=()=>({format:"gestor-prototipo-1",baseCommit,demand:{mecanica:0,mecatronica:0},changes:{},extras:{},panels:["coverage","capacity","professor","diagnosis"],panelWidth:2,usarEstimaciones:false,notes:"",endpoint:defaultEndpoint});
+ const initial=()=>({format:"gestor-prototipo-1",baseCommit,demand:{mecanica:0,mecatronica:0},changes:{},extras:{},panels:["coverage","capacity","professor","diagnosis"],panelWidth:2,usarEstimaciones:true,modoOfertaElegido:false,notes:"",endpoint:defaultEndpoint});
  let state=initial(), storageWarning="";
  try{const raw=localStorage.getItem(key);if(raw)state=decode(raw);}catch(e){storageWarning="No se pudo recuperar el escenario local: "+e.message;}
  let page="courses", result=null, compare=null, suggested=null, working=false, chosenGroup="", selectedTeacher="", selectedCareer="all", search="", dept="", courseOpen="", teacherSearch="", teacherDept="", reportFilter="", catalogue=[], cursor=null, error="", msg=storageWarning;
@@ -63,7 +63,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
   }
   const known=new Set(E.professorList(original,{},null).map(p=>p.id));for(const [id,items] of Object.entries(s.extras||{})){if(!known.has(id)||!Array.isArray(items)||items.length>1000)throw Error("Profesor o actividades inválidas");clean.extras[id]=items.map(x=>{if(!["unavailable","research","meeting","other","available"].includes(x.type)||typeof x.name!=="string"||!Array.isArray(x.slots)||!x.slots.length||!x.slots.every(E.validSlot))throw Error("Actividad docente inválida");return {name:x.name.slice(0,150),type:x.type,slots:x.slots.map(z=>({day:z.day,start:z.start,end:z.end}))};});}
   clean.panels=Array.isArray(s.panels)?[...new Set(s.panels.filter(x=>["coverage","capacity","professor","diagnosis","courses","changes"].includes(x)))]:clean.panels;
-  clean.usarEstimaciones=s.usarEstimaciones===true;clean.panelWidth=Number(s.panelWidth)===1?1:2;clean.notes=String(s.notes||"").slice(0,10000);clean.endpoint=validLibraryUrl(s.endpoint)?s.endpoint:defaultEndpoint;return clean;
+  clean.modoOfertaElegido=s.modoOfertaElegido===true;clean.usarEstimaciones=clean.modoOfertaElegido?s.usarEstimaciones===true:true;clean.panelWidth=Number(s.panelWidth)===1?1:2;clean.notes=String(s.notes||"").slice(0,10000);clean.endpoint=validLibraryUrl(s.endpoint)?s.endpoint:defaultEndpoint;return clean;
  }
  function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){msg="No se pudo guardar localmente: "+e.message;}}
  function invalidate(){model=E.model(DB,state.changes);result=null;compare=null;suggested=null;auditCache=null;persist();}
@@ -185,8 +185,8 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
  }
  function renderStudents(){
   const demand=state.demand;
-  return `<header class="page-title"><div><h1>Horarios para estudiantes de primer semestre</h1><p>Asignación conjunta, sin nivelación ni cruces, sobre un inventario único de cupos.</p></div></header><div class="toolbar">${field("Mecánica",`<input id="demand-m" type="number" min="0" step="1" value="${demand.mecanica}">`)}${field("Mecatrónica",`<input id="demand-t" type="number" min="0" step="1" value="${demand.mecatronica}">`)}${btn(working?"Calculando…":"Generar plan","solve","","primary")}${btn("Cancelar cálculo","cancel")}</div><div class="notice">Los grupos sin cupos confirmados se conservan. En simulación, Cálculo Diferencial y Programación de Computadores tienen 20 cupos por grupo. En las demás asignaturas se conserva el criterio histórico de estimación. Para asignar un grupo, debe tener horario.
-   <label class="check"><input type="checkbox" id="plan-estimaciones" ${state.usarEstimaciones?"checked":""}> Simular con horarios de referencia de Bogotá y cupos estimados</label></div><article class="panel">${coverage()}${result&&result.total>0?note(result.certified?"El resultado alcanza la cota superior del modelo.":`Solución factible; máximo no demostrado. Cota superior: ${result.upperBound}. ${result.searchLimited?"Se alcanzó un límite de búsqueda.":""}`):""}</article><article class="panel"><h3>Asignaturas requeridas</h3>${table(["Carrera","Asignaturas del primer semestre"],Object.entries(model.careers).map(([c,x])=>[h(titleCase(c)),`<ul class="plan-subjects">${x.first.map(k=>`<li>${materia(k,model.courses[k].name)}</li>`).join("")}</ul>`]))}</article>${result?`${shortageDetail()}${renderPlan()}<article class="panel"><h3>Ocupación conjunta de grupos</h3>${occupancy()}</article>`:""}`;
+  return `<header class="page-title"><div><h1>Horarios para estudiantes de primer semestre</h1><p>Asignación conjunta, sin nivelación ni cruces, sobre un inventario único de cupos.</p></div></header><div class="toolbar">${field("Mecánica",`<input id="demand-m" type="number" min="0" step="1" value="${demand.mecanica}">`)}${field("Mecatrónica",`<input id="demand-t" type="number" min="0" step="1" value="${demand.mecatronica}">`)}${btn(working?"Calculando…":"Generar plan","solve","","primary")}${btn("Cancelar cálculo","cancel")}</div><div class="notice">Cada grupo de Bogotá de una asignatura obligatoria de primer semestre tiene un mínimo de 20 cupos disponibles en la simulación. Se usan los horarios registrados, incluidos los de referencia. Solo los grupos con horario utilizable entran en el plan.
+   <label class="check"><input type="checkbox" id="plan-estimaciones" ${state.usarEstimaciones?"checked":""}> Usar también cupos estimados en las demás asignaturas</label></div><article class="panel">${coverage()}${result&&result.total>0?note(result.certified?"El resultado alcanza la cota superior del modelo.":`Solución factible; máximo no demostrado. Cota superior: ${result.upperBound}. ${result.searchLimited?"Se alcanzó un límite de búsqueda.":""}`):""}</article><article class="panel"><h3>Asignaturas requeridas</h3>${table(["Carrera","Asignaturas del primer semestre"],Object.entries(model.careers).map(([c,x])=>[h(titleCase(c)),`<ul class="plan-subjects">${x.first.map(k=>`<li>${materia(k,model.courses[k].name)}</li>`).join("")}</ul>`]))}</article>${result?`${shortageDetail()}${renderPlan()}<article class="panel"><h3>Ocupación conjunta de grupos</h3>${occupancy()}</article>`:""}`;
  }
  function auditSummary(a=getAudit()){
   return `<div class="metrics">${stat("Pares con cruce curricular",a.counts.curricular,"Alternativas de grupos, no estudiantes")}${stat("Pares con docente coincidente",a.counts.teacher)}${stat("Pares con salón coincidente",a.counts.room)}${stat("Choques con otras actividades",a.counts.unavailable)}</div>`;
@@ -207,29 +207,43 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
    changes.forEach(([campo,antes,despues],i)=>rows.push([h(groupLabel(b)),h(campo),antes,despues,
     i===0?btn("Revertir grupo","revert",k):""]));
   }
-  return rows.length?table(["Grupo","Cambio","Antes","Después","Acción"],rows):note("No hay cambios de cupo, departamento u horario en la simulación de grupos.");
+  return rows.length?table(["Grupo","Cambio","Antes","Después","Acción"],rows):"";
  }
  function renderReport(){
+  const informe=contenidoInformeCambios();
+  const ajustes=changesTable();
+  const hayCambios=Boolean(informe||ajustes);
   const g=model.groups[chosenGroup];
   const opts=reportFilter.trim()?Object.values(model.groups).filter(x=>E.norm(groupLabel(x)+" "+x.code+" "+(x.department||"")).includes(E.norm(reportFilter))).sort(orderGroup):[];
   if(g&&!opts.some(x=>x.key===g.key))opts.unshift(g);
   const editorAbierto=g||reportFilter;
-  const audit=g?getAudit():null;
-  const pairs=audit?.pairs.filter(p=>p.a===g.key||p.b===g.key)||[];
-  return `<header class="page-title"><div><h1>Diagnóstico y propuestas</h1><p>Cambios del escenario respecto a los datos de referencia.</p></div></header>
-  <article class="panel"><h3>Informe de cambios</h3>${contenidoInformeCambios()}</article>
-  <article class="panel"><h3>Cambios de planeación</h3>${changesTable()}</article>
+  return `<header class="page-title"><div><h1>Diagnóstico y propuestas</h1></div></header>
+  ${informe?`<article class="panel">${informe}</article>`:""}
+  ${ajustes?`<article class="panel"><h3>Cambios de planeación</h3>${ajustes}</article>`:""}
   <details class="course editor-propuesta" ${editorAbierto?"open":""}><summary><strong>Simular un cambio de grupo</strong></summary><div class="details-body">
   <div class="toolbar">${field("Filtrar grupo",`<input id="report-filter" value="${h(reportFilter)}" placeholder="Asignatura, código, departamento">`)}${btn("Filtrar","report-filter")}${field("Grupo",select("report-group",[["","Selecciona un grupo"],...opts.map(x=>[x.key,groupLabel(x)])],chosenGroup))}</div>${g?`<div class="toolbar">${field("Cupo total simulado",`<input id="edit-capacity" type="number" min="${g.enrolled??0}" max="100000" value="${g.capacity}">`)}${field("Departamento responsable",`<input id="edit-department" value="${h(g.department||"")}" maxlength="160">`)}</div>${table(["Día","Inicio","Fin","Salón"],g.slots.map((s,i)=>[select("edit-day-"+i,days.map(d=>[d,dayNames[d]]),s.day),`<input id="edit-start-${i}" type="time" value="${h(s.start)}">`,`<input id="edit-end-${i}" type="time" value="${h(s.end)}">`,`<input id="edit-room-${i}" value="${h(s.room||"")}" placeholder="Sin confirmar">`]))}<div class="toolbar">${btn("Aplicar al escenario","apply-change","","primary")}${btn("Revertir grupo","revert",g.key)}${btn("Buscar alternativa","suggest",g.key)}</div>${suggested?`<div class="notice">${h(suggested.message)}<br>${suggested.slots.map(s=>h(slotText(s))).join(" · ")}<br>${btn("Adoptar alternativa","adopt")}</div>`:""}${note("Disponibilidad docente y de salón se revisan contra lo conocido. Los cambios de cupos no confirman capacidad física.")}`:note("Seleccione un grupo para editar y analizar su incidencia.")}
-  ${g?`<h3>Cruces del grupo seleccionado</h3>${table(["Grupo A","Grupo B","Docente","Salón","Curricular"],pairs.map(p=>[h(groupLabel(model.groups[p.a])),h(groupLabel(model.groups[p.b])),p.teacher?"Sí":"—",p.room?"Sí":"—",h(p.careers.map(titleCase).join(", ")||"—")]))}
-  ${table(["Grupo","Profesor","Actividad adicional"],audit.unavailable.filter(x=>x.group===g.key).map(x=>[h(groupLabel(model.groups[x.group])),h(x.professor),h(x.activity)]))}`:""}
   </div></details>
-  <article class="panel"><h3>Comparación de planeación</h3>
-  <div class="toolbar">${btn("Comparar oferta y escenario","compare","","primary")}${btn("Ver propuesta en Interferencias","ver-propuesta")}</div>
-  ${compare?`${table(["Indicador","Oferta original","Escenario","Diferencia"],[...Object.keys(compare.beforeAudit.counts).map(k=>[h(({teacher:"Cruces docentes",room:"Cruces salones",curricular:"Cruces curriculares",unavailable:"Cruces actividades adicionales"})[k]),num(compare.beforeAudit.counts[k]),num(compare.afterAudit.counts[k]),num(compare.afterAudit.counts[k]-compare.beforeAudit.counts[k])]),...Object.keys(state.demand).map(c=>[h("Horario completo · "+titleCase(c)),num(compare.before.assigned[c]),num(compare.after.assigned[c]),num(compare.after.assigned[c]-compare.before.assigned[c])]),["Total horario completo",num(compare.before.total),num(compare.after.total),num(compare.after.total-compare.before.total)]])}${note(`Demanda comparada: ${JSON.stringify(state.demand)}. Certificación por cota: original ${compare.before.certified?"sí":"no"}, escenario ${compare.after.certified?"sí":"no"}.`)} `:note("Ejecuta la comparación para cuantificar el impacto.")}
-  </article>
-  <article class="panel"><h3>Notas y exportación</h3>${field("Notas para el acuerdo departamental",`<textarea id="report-notes" rows="4" placeholder="Justificación, condiciones pendientes y oferta">${h(state.notes)}</textarea>`)}${btn("Guardar notas","notes")}
-  <div class="toolbar">${btn("Imprimir informe","print")}${btn("Exportar informe JSON","export-report")}</div></article>`;
+  ${hayCambios?`<div class="toolbar">
+    ${ajustes?btn("Comparar planeación","compare")+btn("Ver propuesta en Interferencias","ver-propuesta"):""}
+    ${btn("Imprimir informe","print")}${btn("Exportar informe JSON","export-report")}
+  </div>
+  ${ajustes&&compare?resultadoComparacion():""}
+  <details class="course"><summary><strong>Notas del informe</strong></summary><div class="details-body">
+    ${field("Notas para el acuerdo departamental",`<textarea id="report-notes" rows="4">${h(state.notes)}</textarea>`)}
+    ${btn("Guardar notas","notes")}
+  </div></details>`:""}`;
+ }
+ function resultadoComparacion(){
+  const etiquetas={teacher:"Cruces docentes",room:"Cruces de salón",curricular:"Cruces curriculares",unavailable:"Cruces con actividades adicionales"};
+  const filas=[
+   ...Object.keys(compare.beforeAudit.counts).map(k=>[etiquetas[k],compare.beforeAudit.counts[k],compare.afterAudit.counts[k]]),
+   ...Object.keys(state.demand).map(c=>["Horarios completos · "+titleCase(c),compare.before.assigned[c],compare.after.assigned[c]]),
+   ["Total de horarios completos",compare.before.total,compare.after.total]
+  ].filter(([,antes,despues])=>antes!==despues);
+  return filas.length?`<article class="panel"><h3>Resultado de la comparación</h3>
+   ${table(["Indicador","Antes","Después","Diferencia"],filas.map(([label,a,b])=>[h(label),num(a),num(b),num(b-a)]),[1,2,3])}
+  </article>`:"";
+
  }
  function panelContent(p){
   if(p==="coverage")return coverage();if(p==="capacity")return occupancy();if(p==="diagnosis")return auditSummary();if(p==="changes")return contenidoInformeCambios()+changesTable();if(p==="professor"){const ps=E.professorList(model,state.extras,result).sort((a,b)=>b.hours-a.hours);return table(["Profesor","Horas","Grupos","Asignaciones simuladas"],ps.slice(0,15).map(x=>[h(x.name),x.hours.toFixed(1),num(x.groups.length),num(x.assigned)]));}
@@ -243,7 +257,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
   return `<header class="section-head"><div><h2>Biblioteca</h2><p>Guarda y recupera escenarios de Mecánica y Mecatrónica.</p></div></header><article class="panel"><h3>Archivo local</h3><div class="toolbar">${btn("Exportar escenario JSON","export")}<label class="file-label">Importar escenario<input type="file" id="import" accept=".json,application/json"></label>${btn("Restablecer escenario","reset")}</div>${note("El archivo contiene demanda, cambios, actividades docentes, paneles y notas. Los resultados se recalculan sobre la misma versión de la oferta.")}</article><article class="panel"><h3>Biblioteca pública</h3>${configured?`<div class="toolbar">${field("Nombre del escenario",`<input id="public-name" maxlength="160" value="${h(publicDraft)}">`)}${btn(publicSaving?"Guardando…":"Guardar copia pública","save-public","","primary")}${btn("Consultar biblioteca","list-public")}</div><label class="check"><input id="public-consent" type="checkbox" ${publicConsent?"checked":""}>Acepto que la copia sea pública. Se omiten las actividades docentes y las notas.</label>${table(["Nombre","Fecha",""],catalogue.map(x=>[h(x.name),h(x.createdTime),btn("Abrir","open-public",x.id)]))}${cursor?btn("Más archivos","more-public"):""}`:note("Configura la URL para usar la biblioteca pública.")}<details><summary>Configuración de la biblioteca</summary><div class="toolbar">${field("URL de Apps Script",`<input type="url" id="endpoint" value="${h(state.endpoint)}">`)}${btn("Configurar","endpoint")}${btn("Restaurar biblioteca del prototipo","default-endpoint")}</div></details></article>`;
  }
  function datosParaCalculo(){
-  return state.usarEstimaciones?OfertaPlaneacion.conEstimaciones(DB):DB;
+  return OfertaPlaneacion.conEstimaciones(DB,state.usarEstimaciones);
  }
  let worker=null;
  function runWorker(mode,changes=state.changes,demand=state.demand){
@@ -252,7 +266,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
   return new Promise((resolve,reject)=>{
       let url;
    const done=(err,val)=>{if(worker)worker.terminate();worker=null;if(url)URL.revokeObjectURL(url);working=false;pendingCancel=null;render();err?reject(err):resolve(val);};
-   try{worker=new Worker("js/planeacion-worker.js?v=1.2.4");worker.onmessage=e=>e.data.error?done(Error(e.data.error)):done(null,e.data);worker.onerror=e=>done(Error(e.message||"Error en el motor"));pendingCancel=()=>done(Error("Cálculo cancelado"));worker.postMessage({mode,db:datosParaCalculo(),changes,demand,extras:state.extras});}
+   try{worker=new Worker("js/planeacion-worker.js?v=1.2.7");worker.onmessage=e=>e.data.error?done(Error(e.data.error)):done(null,e.data);worker.onerror=e=>done(Error(e.message||"Error en el motor"));pendingCancel=()=>done(Error("Cálculo cancelado"));worker.postMessage({mode,db:datosParaCalculo(),changes,demand,extras:state.extras});}
    catch(e){done(Error("El navegador bloqueó el motor en segundo plano: "+e.message));}
   });
  }
@@ -291,7 +305,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
  document.addEventListener("input",e=>{if(e.target.id==="public-name")publicDraft=e.target.value;});
  document.addEventListener("change",async e=>{
   if(!e.target.closest(".planeacion"))return;
-  if(e.target.id==="plan-estimaciones"){state.usarEstimaciones=e.target.checked;invalidate();render();}
+  if(e.target.id==="plan-estimaciones"){state.usarEstimaciones=e.target.checked;state.modoOfertaElegido=true;invalidate();render();}
   if(e.target.id==="public-consent")publicConsent=e.target.checked;
   try{
    if(e.target.id==="teacher-department"){teacherDept=e.target.value;teacherSearch=val("teacher-search");render();}
@@ -318,7 +332,7 @@ function crearPlaneacion(DB,{refrescar,abrir,mostrarPropuesta,contenidoInformeCa
    else if(act==="extra-add"){const x={type:val("extra-type"),name:val("extra-name").trim()||val("extra-type"),slots:[{day:val("extra-day"),start:val("extra-start"),end:val("extra-end")}]};if(!E.validSlot(x.slots[0]))throw Error("Intervalo inválido");(state.extras[selectedTeacher]??=[]).push(x);invalidate();notify("Actividad añadida al escenario.");}
    else if(act==="extra-remove"){state.extras[selectedTeacher].splice(Number(v),1);invalidate();render();}
    else if(act==="export-extras"){download("actividades-docentes.json",JSON.stringify(state.extras,null,2));}
-   else if(act==="solve"){readDemand();result=null;compare=null;result=await runWorker("solve");notify("Asignación verificada: "+result.total+" horarios completos.");}
+   else if(act==="solve"){readDemand();result=null;compare=null;result=await runWorker("solve");notify("Simulación"+": "+result.total+" horarios completos.");}
    else if(act==="cancel"){pendingCancel?.();}
    else if(act==="csv"||act==="csv-grouped"){
     if(!result)return;

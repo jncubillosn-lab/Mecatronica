@@ -936,14 +936,18 @@ body[data-sin-datos="true"] .dem-grafico{min-width:600px}
 .top-in{max-width:1600px;padding:10px clamp(12px,1.7vw,24px);gap:9px 16px}
 .cab-acciones{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto;min-width:0}
 .top-in .nav{flex:0 0 100%;gap:4px;padding-top:7px;border-top:1px solid var(--line)}
-.cab-nav-toggle{display:none}
+@media(min-width:1024px){
+  .top-in .nav{flex-wrap:nowrap}
+  .top-in .nav button{min-width:0;white-space:normal;text-align:center;justify-content:center}
+}
+@media(max-width:1100px){
+  .top-in .nav{gap:2px}
+  .top-in .nav button{padding-inline:6px}
+}
 .cab-desplegable{position:relative;min-width:0}
 .cab-desplegable>summary{display:flex;gap:8px;align-items:center;cursor:pointer;list-style:none}
 .cab-desplegable>summary::-webkit-details-marker{display:none}
-.cab-desplegable>summary::after,.cab-nav-toggle::after{content:"▾";flex:none;color:var(--ink2)}
-.nav .cab-desplegable>summary{border-color:transparent;background:transparent;padding:8px 10px;font-weight:600}
-.nav .cab-desplegable>summary:hover,.nav .cab-desplegable[open]>summary{background:var(--surface2)}
-.nav .cab-desplegable>.nav-grupo-activo{box-shadow:inset 0 -3px 0 var(--programa-borde);background:var(--surface2)}
+.cab-desplegable>summary::after{content:"▾";flex:none;color:var(--ink2)}
 .cab-panel,.componentes-bar{
   position:absolute;z-index:4;top:calc(100% + 5px);left:0;
   background:var(--surface);border:1px solid var(--line2);border-radius:9px;
@@ -967,11 +971,7 @@ body[data-sin-datos="true"] .dem-grafico{min-width:600px}
   .brand span{display:block}
   .cab-acciones{margin-left:0}
   #cab-escenario .cab-panel{left:0;right:auto}
-  .cab-nav-toggle{display:inline-flex;align-items:center;gap:8px;text-align:left}
-  .top-in .nav{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
-  .cab-nav-toggle[aria-expanded="false"]+.nav{display:none}
-  .nav button{justify-content:flex-start;text-align:left}
-  .nav .cab-panel,.componentes-bar{position:static;width:auto;min-width:0;margin-top:4px;box-shadow:none}
+  .componentes-bar{position:static;width:auto;min-width:0;margin-top:4px;box-shadow:none}
   .filtros-globales{margin-left:0}
   .filtros-globales[open]{flex-basis:100%}
 }

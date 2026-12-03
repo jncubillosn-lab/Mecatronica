@@ -3,7 +3,6 @@
 /** Proyección transitoria. La oferta completa sigue en el contrato del programa. */
 const OfertaPlaneacion = (() => {
  const programas = ['mecanica','mecatronica'];
- const cuposEstandar = new Set(['1000004-B','2015734']);
  const otrasSedes = /^(?:AMAZ|CARI|MED|ORIN|SUMA|TUMA)-/i;
  const firma=horarios=>horarios.map(h=>[h.dia,h.inicio,h.fin].join('|')).sort().join(';');
  const tipo = a => {
@@ -24,9 +23,10 @@ const OfertaPlaneacion = (() => {
   }
   const courses=[...new Set([...posiciones.keys(),...oferta.keys()])].map(code=>{
    const o=oferta.get(code), ps=posiciones.get(code)||[], p=ps[0];
+   const first=ps.some(x=>x.semestre===1&&['B','C'].includes(x.componente)&&x.caracter==='obl');
    return {
     code,name:o?.nombre||p.nombre,component:p?.componente||"",semesters:[...new Set(ps.map(x=>x.semestre))],
-    first:ps.some(x=>x.semestre===1&&['B','C'].includes(x.componente)&&x.caracter==='obl'),
+    first,
     activities:(o?.actividades||[]).map(a=>({kind:tipo(a),name:a.nombre,groups:a.grupos.map(g=>{
      const meta=g.planeacion;
      const period=o.periodo||(/\/2026$/.test(g.fechaInicio||'')?'2026-2':null);
@@ -35,12 +35,11 @@ const OfertaPlaneacion = (() => {
      const linked=contrato.agrupaciones.filter(x=>ps.some(p=>p.id===x.posicionId)&&x.componentes.some(c=>
       c.id===component||(c.id==='G'+idGrupo&&g.horarios.length>0&&firma(c.bloques)===firma(g.horarios))));
      const fueraDeBogota=otrasSedes.test(idGrupo);
-     const referenciaParaSimular=cuposEstandar.has(code)&&period==='2026-2'&&linked.length>0&&
+     const referenciaParaSimular=period==='2026-2'&&linked.length>0&&
       linked.every(x=>x.procedencia==='oferta-referencia-2026-2');
      return {key:meta?.clave||[code,a.id,g.id].join('|'),id:String(g.id),activityId:a.id,
       consultOnly:fueraDeBogota||(linked.length>0&&linked.every(x=>x.analizable===false)),
       fueraDeBogota,referenciaParaSimular,
-      cuposEstimados:cuposEstandar.has(code)&&!fueraDeBogota?20:null,
       professors:g.profesor&&!/^no informado$/i.test(g.profesor.trim())?[g.profesor.trim().replace(/\.$/,'')]:[],department:meta?.departamento||null,
       capacity:meta?.cuposTotales??null,enrolled:meta?.inscritos??null,
       capacitySource:meta?.fuente||'Sin dato confirmado',period,
@@ -51,13 +50,21 @@ const OfertaPlaneacion = (() => {
   });
   return {career:contrato.programa.id,name:contrato.programa.nombre,courses};
  }
- function conEstimaciones(db) {
+ function conEstimaciones(db, estimarOtros = true) {
+  const obligatorias=new Set(db.flatMap(d=>d.courses.filter(c=>c.first).map(c=>c.code)));
   return db.map(d=>({...d,courses:d.courses.map(c=>({...c,activities:c.activities.map(a=>({...a,groups:a.groups.map(g=>{
-   if(g.fueraDeBogota||g.capacity!==null)return g;
-   const cupos=g.cuposEstimados??(g.availableHistorical===null?null:Math.max(35,g.availableHistorical));
+   if(g.fueraDeBogota)return g;
+   if(obligatorias.has(c.code)){
+    const capacidad=Math.max(g.capacity??0,(g.enrolled??0)+20);
+    const estimado=g.capacity!==capacidad;
+    return {...g,capacity:capacidad,consultOnly:g.consultOnly&&!g.referenciaParaSimular,
+     ...(estimado?{estimated:true,capacitySource:'Supuesto de planeación: mínimo de 20 cupos disponibles por grupo'}:{})};
+   }
+   if(!estimarOtros||g.capacity!==null)return g;
+   const cupos=g.availableHistorical===null?null:Math.max(35,g.availableHistorical);
    if(cupos===null)return g;
    return {...g,capacity:cupos,estimated:true,consultOnly:g.consultOnly&&!g.referenciaParaSimular,
-    capacitySource:g.cuposEstimados===null?'Estimación histórica':'Supuesto de planeación: 20 cupos por grupo'};
+    capacitySource:'Estimación histórica'};
   })}))}))}));
  }
  return {programas,proyectar,conEstimaciones};

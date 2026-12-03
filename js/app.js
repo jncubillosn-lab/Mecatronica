@@ -42,7 +42,7 @@ let planeacion=null, cargaPlaneacion=null, errorPlaneacion='';
 function solicitarPlaneacion(){
   if(!puedePlanear||planeacion||cargaPlaneacion||errorPlaneacion)return;
   const otro=OfertaPlaneacion.programas.find(id=>id!==PROGRAMA.id);
-  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.4').then(r=>{
+  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.7').then(r=>{
     if(!r.ok)throw Error('HTTP '+r.status);
     return r.json();
   }).then(contrato=>{
@@ -315,17 +315,9 @@ function renderTop() {
   const nChg = changes().length;
   const estado = nChg ? `Escenario personal · ${nChg} cambio${nChg === 1 ? '' : 's'}`
     : SIN_DATOS ? 'Sin datos académicos' : 'Datos de referencia';
-  const nav = PAGES_ORDER.map(([id, nombre]) => [
-    id, `<button type="button" data-act="nav" data-p="${id}" ${ui.page === id ? 'aria-current="page"' : ''}>${nombre}</button>`
-  ]);
-  const enlaces = new Map(nav);
-  const grupo = (id, nombre, paginas) => {
-    const actual = paginas.includes(ui.page);
-    return `<details class="cab-desplegable" id="${id}">
-      <summary id="${id}-boton" class="btn sm ${actual ? 'nav-grupo-activo' : ''}">${nombre}</summary>
-      <div class="cab-panel">${paginas.map(p => enlaces.get(p) || '').join('')}</div>
-    </details>`;
-  };
+  const nav = PAGES_ORDER.map(([id, nombre]) =>
+    `<button type="button" data-act="nav" data-p="${id}" ${ui.page === id ? 'aria-current="page"' : ''}>${nombre}</button>`
+  ).join('');
   return `<div class="top-in">
     ${window.ProgramasUniversitarios.cabecera(PROGRAMA.id)}
     <div class="cab-acciones">
@@ -345,17 +337,7 @@ function renderTop() {
         aria-pressed="${modoClaro}">${!modoClaro?'☀ Modo claro':'☾ Modo oscuro'}</button>
       <input type="file" id="file-in" accept=".json,application/json" class="sr" tabindex="-1">
     </div>
-    <button type="button" class="btn sm cab-nav-toggle" id="cab-nav-boton" aria-controls="cab-nav" aria-expanded="false">
-      Secciones · ${PAGES_ORDER.find(([id]) => id === ui.page)?.[1] || 'Inicio'}
-    </button>
-    <nav class="nav" id="cab-nav" aria-label="Secciones">
-      ${enlaces.get('inicio')}
-      ${grupo('cab-oferta','Oferta',['asig','hor','docentes'])}
-      ${grupo('cab-analisis','Análisis',['inter','heat','demanda','propuestas'])}
-      ${enlaces.get('malla')}
-      ${enlaces.get('primer') || ''}
-      ${enlaces.get('espacio') || ''}
-    </nav>
+    <nav class="nav" aria-label="Secciones">${nav}</nav>
   </div>`;
 }
 
@@ -412,10 +394,8 @@ function render() {
     return el ? { selector, x:el.scrollLeft, y:el.scrollTop } : null;
   }).filter(Boolean);
   const sideEl = $('.sidelist'), sideTop = sideEl ? sideEl.scrollTop : 0;
-  const navMovilAbierto = $('#cab-nav-boton')?.getAttribute('aria-expanded') === 'true';
   const desplegables = $$('.cab-desplegable[open]').map(el => el.id);
   $('#top').innerHTML = renderTop();
-  if (navMovilAbierto) $('#cab-nav-boton').setAttribute('aria-expanded', 'true');
   $('#view').innerHTML = (SIN_DATOS
     ? '<p class="sin-datos-banner" role="status"><b>Sin datos académicos de '+
       esc(PROGRAMA.nombre)+'.</b> Se muestra la estructura de consulta, sin resultados académicos.</p>'
@@ -450,7 +430,6 @@ function render() {
 function go(p) {
   if (p === 'grupos') { p = 'asig'; ui.ofertaGrupos = true; }
   $$('.cab-desplegable[open]').forEach(el => { el.open = false; });
-  $('#cab-nav-boton')?.setAttribute('aria-expanded', 'false');
   ui.page = p;
   ui.drawer = null;
   ui.malla.ampliado = false;
@@ -766,19 +745,7 @@ function onChange(k, el) {
 }
 
 document.addEventListener('click', e => {
-  const navToggle = $('#cab-nav-boton');
-  if (e.target.closest('#cab-nav-boton')) {
-    const abrir = navToggle.getAttribute('aria-expanded') === 'false';
-    navToggle.setAttribute('aria-expanded', String(abrir));
-    $$('.nav .cab-desplegable').forEach(el => { el.open = abrir; });
-    $$('.cab-desplegable[open]:not(.nav .cab-desplegable)').forEach(el => { el.open = false; });
-    return;
-  }
-  if (!e.target.closest('.nav')) navToggle?.setAttribute('aria-expanded', 'false');
-  const navMovilAbierto = navToggle?.getAttribute('aria-expanded') === 'true';
-  $$('.cab-desplegable[open]').forEach(el => {
-    if (!el.contains(e.target) && !(navMovilAbierto && el.closest('.nav'))) el.open = false;
-  });
+  $$('.cab-desplegable[open]').forEach(el => { if (!el.contains(e.target)) el.open = false; });
 });
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; onAct(el.dataset.act, el.dataset, el, e); });
 document.addEventListener('change', e => { const el = e.target.closest('[data-chg]'); if (el) onChange(el.dataset.chg, el); else if (e.target.id === 'file-in') onChange('import-file', e.target); else if(e.target.id === 'demanda-file') onChange('dem-import-file',e.target); });
@@ -790,12 +757,6 @@ document.addEventListener('keydown', e => {
     if (desplegable) {
       desplegable.open = false;
       return desplegable.querySelector('summary').focus();
-    }
-    const navToggle = $('#cab-nav-boton[aria-expanded="true"]');
-    if (navToggle) {
-      navToggle.setAttribute('aria-expanded', 'false');
-      $$('.nav .cab-desplegable').forEach(el => { el.open = false; });
-      return navToggle.focus();
     }
   }
   if (e.key === 'Escape' && ui.drawer) { ui.drawer = null; return render(); }
