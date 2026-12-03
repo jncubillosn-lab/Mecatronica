@@ -2,7 +2,8 @@ const GestorEngine = (function engine(){
  const minutes=t=>{const [h,m]=String(t).split(":").map(Number);return h*60+m};
  const overlaps=(a,b)=>a.day===b.day&&minutes(a.start)<minutes(b.end)&&minutes(b.start)<minutes(a.end);
  const intersect=(a,b)=>a.some(x=>b.some(y=>overlaps(x,y)));
- const validSlot=s=>["L","M","X","J","V","S","D"].includes(s.day)&&/^\d{2}:\d{2}$/.test(s.start)&&/^\d{2}:\d{2}$/.test(s.end)&&minutes(s.start)>=0&&minutes(s.end)<=1440&&minutes(s.start)<minutes(s.end);
+ const validTime=t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t);
+ const validSlot=s=>s&&["L","M","X","J","V","S","D"].includes(s.day)&&validTime(s.start)&&(validTime(s.end)||s.end==="24:00")&&minutes(s.start)<minutes(s.end);
  const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/\s+/g," ");
  function model(db,changes={}){
   const groups={},courses={},careers={};
@@ -15,7 +16,9 @@ const GestorEngine = (function engine(){
  const residual=g=>Math.max(0,g.capacity-(g.enrolled??0));
  const usable=g=>g&&g.slots.length>0&&g.slots.every(validSlot)&&!g.slots.some((a,i)=>g.slots.slice(i+1).some(b=>overlaps(a,b)))&&residual(g)>0;
  function solve(db,changes,demand,options={}){
-  const m=model(db,changes),ids=Object.keys(m.careers),N=Object.fromEntries(ids.map(c=>[c,Math.max(0,Math.floor(Number(demand[c])||0))]));
+  const m=model(db,changes),ids=Object.keys(m.careers);
+  const N=Object.fromEntries(ids.map(c=>[c,demand[c]??0]));
+  if(Object.values(N).some(n=>!Number.isSafeInteger(n)||n<0))throw Error("Demanda inválida");
   const groups=m.groups,capacity=Object.fromEntries(Object.values(groups).map(g=>[g.key,residual(g)])),requirements={},diagnostics=[],upper={};
   for(const c of ids){requirements[c]=[];for(const code of m.careers[c].first){const course=m.courses[code],acts=Object.values(course?.activities||{});if(!acts.length){requirements[c].push({code,kind:"?",keys:[]});diagnostics.push({career:c,code,reason:"Sin oferta"});}
    for(const a of acts){const keys=a.keys.filter(k=>usable(groups[k]));requirements[c].push({code,kind:a.kind,keys});const count=keys.reduce((s,k)=>s+capacity[k],0);if(count<N[c])diagnostics.push({career:c,code,kind:a.kind,reason:"Capacidad nominal utilizable insuficiente",capacity:count,demand:N[c]});}}

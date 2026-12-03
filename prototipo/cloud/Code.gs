@@ -1,4 +1,4 @@
-function parseScenario(text){if(typeof text!=='string'||text.length>2000000)throw Error('Tamaño no válido');const s=JSON.parse(text);if(!s||s.format!=='gestor-prototipo-1'||s.baseCommit!=='d93947a86c2bbbebc25d6ee7dc58d115c00118a1'||!s.demand||!s.changes||!Array.isArray(s.panels)||Object.keys(s.extras||{}).length||s.notes)throw Error('Escenario incompatible o contiene información docente adicional');for(const c of ['mecanica','mecatronica'])if(!Number.isInteger(s.demand[c])||s.demand[c]<0||s.demand[c]>100000)throw Error('Demanda inválida');return s;}
+function parseScenario(text){if(typeof text!=='string'||text.length>2000000)throw Error('Tamaño no válido');const s=JSON.parse(text);if(!s||s.format!=='gestor-prototipo-1'||s.baseCommit!=='d93947a86c2bbbebc25d6ee7dc58d115c00118a1'||!s.demand||!s.changes||!Array.isArray(s.panels)||Object.keys(s.extras||{}).length||s.notes||s.endpoint)throw Error('Escenario incompatible o contiene información docente adicional');for(const c of ['mecanica','mecatronica'])if(!Number.isSafeInteger(s.demand[c])||s.demand[c]<0)throw Error('Demanda inválida');return s;}
 /**
  * Reglas del servicio, independientes del adaptador de Google.
  * La lista de operaciones permite crear una copia, listar y leer; no hay
@@ -27,7 +27,7 @@ function createLibraryService({folderId,store,digest,withLock}){
  }
  function save(request){
   check(request,['action','name','content','requestId']);
-  if(typeof request.name!=='string'||!request.name.trim()||/[\u0000-\u001f]/.test(request.name))reject('Escribe un nombre para el archivo.');
+  if(typeof request.name!=='string'||!request.name.trim()||request.name.length>160||/[\u0000-\u001f]/.test(request.name))reject('Escribe un nombre para el archivo.');
   if(typeof request.requestId!=='string'||!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(request.requestId))reject('Identificador de guardado no válido.');
   validate(request.content);
   const name=request.name.trim().replace(/\.json$/i,'')+'.json';
