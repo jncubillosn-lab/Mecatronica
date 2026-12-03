@@ -42,7 +42,7 @@ let planeacion=null, cargaPlaneacion=null, errorPlaneacion='';
 function solicitarPlaneacion(){
   if(!puedePlanear||planeacion||cargaPlaneacion||errorPlaneacion)return;
   const otro=OfertaPlaneacion.programas.find(id=>id!==PROGRAMA.id);
-  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.4').then(r=>{
+  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.5').then(r=>{
     if(!r.ok)throw Error('HTTP '+r.status);
     return r.json();
   }).then(contrato=>{
