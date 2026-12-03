@@ -42,14 +42,14 @@ let planeacion=null, cargaPlaneacion=null, errorPlaneacion='';
 function solicitarPlaneacion(){
   if(!puedePlanear||planeacion||cargaPlaneacion||errorPlaneacion)return;
   const otro=OfertaPlaneacion.programas.find(id=>id!==PROGRAMA.id);
-  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.2').then(r=>{
+  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.3').then(r=>{
     if(!r.ok)throw Error('HTTP '+r.status);
     return r.json();
   }).then(contrato=>{
     if(contrato.programa.id!==otro)throw Error('Contrato de otro programa');
     const db=OfertaPlaneacion.programas.map(id=>OfertaPlaneacion.proyectar(id===otro?contrato:CONTEXTO.contrato));
     planeacion=crearPlaneacion(db,{refrescar(){render();if($('#guardar-dialog')?.open)contenidoGuardar();},
-      abrir:go,mostrarPropuesta:aplicarPropuestaDePlaneacion});
+      abrir:go,mostrarPropuesta:aplicarPropuestaDePlaneacion,contenidoInformeCambios,datosInformeCambios});
   }).catch(error=>{errorPlaneacion=error.message;}).finally(()=>{cargaPlaneacion=null;render();if($('#guardar-dialog')?.open)contenidoGuardar();});
 }
 function paginaPlaneacion(id){
