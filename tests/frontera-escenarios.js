@@ -14,7 +14,7 @@ function abrir(id,guardado=null){
   const escrituras=[],avisos=[];
   class Lector {readAsText(f){this.result=f.texto;this.onload();}}
   const api=new Function('RAW','window','localStorage','document','FileReader','avisos',codigo+
-    '\nrender=()=>{};toast=m=>avisos.push(m);return {S,S0,ui,onAct,onChange,esc,pageMalla,pageDemanda,renderTop,mallaVisible,pasaFiltros,CALENDARIO,compute,PlanCurricular,getS:()=>S,getVista:()=>RV};')(
+    '\nrender=()=>{};toast=m=>avisos.push(m);return {S,S0,ui,onAct,onChange,esc,pageMalla,pageDemanda,renderFiltrosGlobales,mallaVisible,pasaFiltros,CALENDARIO,compute,PlanCurricular,getS:()=>S,getVista:()=>RV};')(
     new EntradaAcademica(fuente(id)).generarEscenarioBase(),{innerWidth:1200,ProgramasUniversitarios:programas},
     {getItem:()=>guardado&&JSON.stringify(guardado),setItem:(k,v)=>escrituras.push([k,v]),removeItem(){}},{},Lector,avisos);
   return Object.assign(api,{escrituras,avisos});
@@ -36,7 +36,7 @@ probar('Las posiciones sin clasificación siguen consultables en las nueve carre
       comprobadas++;
     }
     if(sinTipo.length){
-      assert(api.renderTop().includes('data-comp=""'));
+      assert(api.renderFiltrosGlobales().includes('data-comp=""'));
       api.ui.malla.sel=sinTipo[0].n;
       assert(api.pageMalla().includes('<option value="" selected disabled>Sin clasificar</option>'),
         'El editor no aparenta asignar el primer componente a una posición desconocida');

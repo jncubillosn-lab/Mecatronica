@@ -42,7 +42,7 @@ let planeacion=null, cargaPlaneacion=null, errorPlaneacion='';
 function solicitarPlaneacion(){
   if(!puedePlanear||planeacion||cargaPlaneacion||errorPlaneacion)return;
   const otro=OfertaPlaneacion.programas.find(id=>id!==PROGRAMA.id);
-  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.2').then(r=>{
+  cargaPlaneacion=fetch(window.ProgramasUniversitarios.fuentePara(otro)+'?v=1.2.3').then(r=>{
     if(!r.ok)throw Error('HTTP '+r.status);
     return r.json();
   }).then(contrato=>{
@@ -311,50 +311,86 @@ function pairDeltas() {
 /* ---------- cabecera ---------- */
 function resetLabel(long) { return ui.confirmReset ? '¿Seguro? Clic otra vez' : (long ? 'Restablecer a datos de referencia' : 'Restablecer'); }
 function renderTop() {
-  // En los tests de dominio no se carga la presentación opcional tema.js.
   const modoClaro = typeof TemaVisual !== 'undefined' && TemaVisual.actual() === 'light';
   const nChg = changes().length;
-  const dirty = nChg > 0;
-  const resultadoVisible = RV, anteriorVisible = RV0;
+  const estado = nChg ? `Escenario personal · ${nChg} cambio${nChg === 1 ? '' : 's'}`
+    : SIN_DATOS ? 'Sin datos académicos' : 'Datos de referencia';
+  const nav = PAGES_ORDER.map(([id, nombre]) => [
+    id, `<button type="button" data-act="nav" data-p="${id}" ${ui.page === id ? 'aria-current="page"' : ''}>${nombre}</button>`
+  ]);
+  const enlaces = new Map(nav);
+  const grupo = (id, nombre, paginas) => {
+    const actual = paginas.includes(ui.page);
+    return `<details class="cab-desplegable" id="${id}">
+      <summary id="${id}-boton" class="btn sm ${actual ? 'nav-grupo-activo' : ''}">${nombre}</summary>
+      <div class="cab-panel">${paginas.map(p => enlaces.get(p) || '').join('')}</div>
+    </details>`;
+  };
+  return `<div class="top-in">
+    ${window.ProgramasUniversitarios.cabecera(PROGRAMA.id)}
+    <div class="cab-acciones">
+      <details class="cab-desplegable" id="cab-escenario">
+        <summary id="cab-escenario-boton" class="btn sm" aria-label="Escenario: ${estado}">${estado}</summary>
+        <div class="cab-panel">
+          ${nChg ? `<p>Parejas con choque <b class="num">${RV0.totalPairs} → ${RV.totalPairs}</b> ${dlt(RV.totalPairs, RV0.totalPairs)}</p>
+            <button id="cab-ver-cambios" class="btn sm" data-act="drawer-cambios">Ver cambios</button>
+            <button id="cab-reset" class="btn sm danger" data-act="reset">${resetLabel(true)}</button>` : ''}
+          <button class="btn sm" data-act="guardar-abrir" ${SIN_DATOS?'disabled':''}>Descargar escenario</button>
+          <button class="btn sm" data-act="import" ${SIN_DATOS?'disabled':''}>Cargar escenario</button>
+        </div>
+      </details>
+      ${nChg ? '<button class="btn sm" data-act="guardar-abrir">Descargar escenario</button>' : ''}
+      <button type="button" class="btn sm tema-toggle" data-act="tema-cambiar"
+        aria-label="${!modoClaro?'Activar modo claro':'Activar modo oscuro'}"
+        aria-pressed="${modoClaro}">${!modoClaro?'☀ Modo claro':'☾ Modo oscuro'}</button>
+      <input type="file" id="file-in" accept=".json,application/json" class="sr" tabindex="-1">
+    </div>
+    <button type="button" class="btn sm cab-nav-toggle" id="cab-nav-boton" aria-controls="cab-nav" aria-expanded="false">
+      Secciones · ${PAGES_ORDER.find(([id]) => id === ui.page)?.[1] || 'Inicio'}
+    </button>
+    <nav class="nav" id="cab-nav" aria-label="Secciones">
+      ${enlaces.get('inicio')}
+      ${grupo('cab-oferta','Oferta',['asig','hor','docentes'])}
+      ${grupo('cab-analisis','Análisis',['inter','heat','demanda','propuestas'])}
+      ${enlaces.get('malla')}
+      ${enlaces.get('primer') || ''}
+      ${enlaces.get('espacio') || ''}
+    </nav>
+  </div>`;
+}
+
+/** Controles de consulta compartidos. Su estado vive en ui y no forma parte del escenario. */
+function renderFiltrosGlobales() {
   const plan = new PlanCurricular(S);
-  const componentes = PlanCurricular.componentesConsulta(OPCIONES.componentesComparables || [])
-    .filter(id => id !== '' || S.malla.some(m => !m.comp)).map(id => {
+  const ids = PlanCurricular.componentesConsulta(OPCIONES.componentesComparables || [])
+    .filter(id => id !== '' || S.malla.some(m => !m.comp));
+  const componentes = ids.map((id, i) => {
     const tipo = plan.componente(id);
     const nombre = tipo?.nombre || (id === '' ? 'Sin clasificar' : id);
     const total = plan.seleccionarPorComponentes(S.asg, [id]).length;
-    return `<button type="button" class="component-toggle" data-tipologia="${esc(id)}" data-act="comp-toggle" data-comp="${esc(id)}" aria-pressed="${ui.componentes.has(id)}" ${SIN_DATOS?'disabled':''} title="${SIN_DATOS?'Filtro pendiente de datos académicos':total+' asignaturas de '+nombre+' incorporadas al análisis'}">${esc(nombre)}</button>`;
+    return `<button type="button" id="filtro-tipologia-${i}" class="component-toggle" data-tipologia="${esc(id)}" data-act="comp-toggle" data-comp="${esc(id)}" aria-pressed="${ui.componentes.has(id)}" ${SIN_DATOS?'disabled':''} title="${SIN_DATOS?'Filtro pendiente de datos académicos':total+' asignaturas de '+nombre+' incorporadas al análisis'}">${esc(nombre)}</button>`;
   }).join('');
-  return `<a class="cta-bar" href="https://www.instagram.com/repremecatronicaun/" target="_blank" rel="noopener noreferrer"><span class="cta-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="cta-t"><b>Queremos tu opinión.</b> ¿Encontraste un error o tienes una idea para optimizar esta herramienta?</span><span class="cta-b">Escríbenos en Instagram · @repremecatronicaun →</span></span></a>
-  <div class="top-in">
-    ${window.ProgramasUniversitarios.cabecera(PROGRAMA.id)}
-    <nav class="nav" aria-label="Secciones">${PAGES_ORDER.map(([k, l]) => `<button data-act="nav" data-p="${k}" ${ui.page === k ? 'aria-current="page"' : ''}>${l}</button>`).join('')}</nav>
-    <button type="button" class="btn sm tema-toggle" data-act="tema-cambiar"
-      aria-label="${!modoClaro?'Activar modo claro':'Activar modo oscuro'}"
-      aria-pressed="${modoClaro}"
-      title="Tema visual; no modifica datos ni escenarios">${!modoClaro?'☀ Modo claro':'☾ Modo oscuro'}</button>
-    <div class="chg">
-      <div class="pill-stat ${dirty ? 'dirty' : ''}">
-        <span>${dirty ? `<b>${nChg}</b> cambio${nChg > 1 ? 's' : ''} · parejas con choque <b class="num">${anteriorVisible.totalPairs} → ${resultadoVisible.totalPairs}</b> ${dlt(resultadoVisible.totalPairs, anteriorVisible.totalPairs)}` : SIN_DATOS ? 'Datos académicos no disponibles' : 'Datos de referencia del programa'}</span>
-        ${dirty ? `<button class="btn sm" data-act="drawer-cambios">Ver cambios</button><button class="btn sm danger" data-act="reset">${resetLabel()}</button>` : ''}
-      </div>
-      <button class="btn sm" data-act="guardar-abrir" ${SIN_DATOS?'disabled':''} title="Descargar tu escenario como archivo">Guardar</button>
-      <button class="btn sm" data-act="import" ${SIN_DATOS?'disabled':''} title="Cargar un escenario guardado">Cargar</button>
-      <input type="file" id="file-in" accept=".json,application/json" class="sr" tabindex="-1">
-       <div class="componentes-bar" role="group" aria-label="Filtros globales de tipología y unidad académica">
-         <span class="componentes-label">Tipología:</span>${componentes}
-         <label class="unidad-filtro" for="filtro-unidad">Departamento / facultad
-           <select id="filtro-unidad" data-chg="unidad-filtro" ${SIN_DATOS?'disabled':''} aria-label="Filtrar por departamento o facultad">
-             <option value="">Todas las unidades</option>
-             <option value="${SIN_UNIDAD}" ${ui.unidad===SIN_UNIDAD?'selected':''}>Sin información</option>
-             ${[...new Set(S.malla.map(m=>m.unidad).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(u=>`<option value="${esc(u)}" ${ui.unidad===u?'selected':''}>${esc(u)}</option>`).join('')}
-           </select>
-         </label>
-         <button class="btn sm ghost" data-act="filtro-reset" ${SIN_DATOS?'disabled':''} title="Mostrar todos los componentes y unidades">Todos</button>
-         <datalist id="unidades-academicas">${UNIDADES_SUGERIDAS.map(u=>`<option value="${esc(u)}"></option>`).join('')}</datalist>
-       </div>
+  const seleccionados = ids.filter(id => ui.componentes.has(id));
+  const tipologias = seleccionados.length === ids.length ? ''
+    : seleccionados.length === 1 ? plan.componente(seleccionados[0])?.nombre || seleccionados[0] || 'Sin clasificar'
+    : `${seleccionados.length} tipologías`;
+  const unidad = ui.unidad === SIN_UNIDAD ? 'Sin información' : ui.unidad;
+  const resumen = [tipologias, unidad].filter(Boolean).join(' · ') || 'Todos';
+  return `<details class="cab-desplegable filtros-globales" id="filtros-globales">
+    <summary id="filtros-globales-boton" class="btn sm">Filtros globales · ${esc(resumen)}</summary>
+    <div class="componentes-bar" role="group" aria-label="Filtros globales de tipología y unidad académica">
+      <span class="componentes-label">Tipología:</span>${componentes}
+      <label class="unidad-filtro" for="filtro-unidad">Departamento / facultad
+        <select id="filtro-unidad" data-chg="unidad-filtro" ${SIN_DATOS?'disabled':''} aria-label="Filtrar por departamento o facultad">
+          <option value="">Todas las unidades</option>
+          <option value="${SIN_UNIDAD}" ${ui.unidad===SIN_UNIDAD?'selected':''}>Sin información</option>
+          ${[...new Set(S.malla.map(m=>m.unidad).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(u=>`<option value="${esc(u)}" ${ui.unidad===u?'selected':''}>${esc(u)}</option>`).join('')}
+        </select>
+      </label>
+      <button class="btn sm ghost" id="filtro-restablecer" data-act="filtro-reset" ${SIN_DATOS?'disabled':''} title="Mostrar todos los componentes y unidades">Restablecer filtros</button>
+      <datalist id="unidades-academicas">${UNIDADES_SUGERIDAS.map(u=>`<option value="${esc(u)}"></option>`).join('')}</datalist>
     </div>
-  </div>
-`;
+  </details>`;
 }
 
 /* Las ocho vistas se componen desde js/vistas.js y js/demanda.js. */
@@ -376,7 +412,10 @@ function render() {
     return el ? { selector, x:el.scrollLeft, y:el.scrollTop } : null;
   }).filter(Boolean);
   const sideEl = $('.sidelist'), sideTop = sideEl ? sideEl.scrollTop : 0;
+  const navMovilAbierto = $('#cab-nav-boton')?.getAttribute('aria-expanded') === 'true';
+  const desplegables = $$('.cab-desplegable[open]').map(el => el.id);
   $('#top').innerHTML = renderTop();
+  if (navMovilAbierto) $('#cab-nav-boton').setAttribute('aria-expanded', 'true');
   $('#view').innerHTML = (SIN_DATOS
     ? '<p class="sin-datos-banner" role="status"><b>Sin datos académicos de '+
       esc(PROGRAMA.nombre)+'.</b> Se muestra la estructura de consulta, sin resultados académicos.</p>'
@@ -384,6 +423,9 @@ function render() {
       ? '<p class="hint oferta-no-informada" role="status"><b>Sin oferta de grupos cargada para '+
         esc(PROGRAMA.nombre)+'.</b> El plan curricular está disponible, pero no hay horarios de grupos verificados para determinar interferencias. Los indicadores de choques son desconocidos, no cero.</p>'
       : '') + PAGES[ui.page]();
+  const titulo = $('#view h1')?.parentElement;
+  titulo?.insertAdjacentHTML('afterend', renderFiltrosGlobales());
+  desplegables.forEach(id => { const panel = document.getElementById(id); if (panel) panel.open = true; });
   renderDrawer();
   if(SIN_DATOS){
     document.body.dataset.sinDatos='true';
@@ -400,13 +442,22 @@ function render() {
   });
   document.body.classList.toggle('mapa-ampliado', ui.page === 'malla' && ui.malla.ampliado);
   if ($('.sidelist')) $('.sidelist').scrollTop = sideTop;
-  const cur = $('.nav [aria-current]'); if (cur) cur.parentElement.scrollLeft = cur.offsetLeft - 24;
   if (ui.page === 'malla') drawEdges();
   if (fid) { const n = document.getElementById(fid); if (n) { n.focus(); try { if (ss != null && n.setSelectionRange) n.setSelectionRange(ss, se); } catch (e) { } } }
 }
 
 /* ===== ACCIONES ===== */
-function go(p) { if(p==="grupos"){p="asig";ui.ofertaGrupos=true;} ui.page = p; ui.drawer = null; ui.malla.ampliado = false; window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + p); } catch (e) { } render(); }
+function go(p) {
+  if (p === 'grupos') { p = 'asig'; ui.ofertaGrupos = true; }
+  $$('.cab-desplegable[open]').forEach(el => { el.open = false; });
+  $('#cab-nav-boton')?.setAttribute('aria-expanded', 'false');
+  ui.page = p;
+  ui.drawer = null;
+  ui.malla.ampliado = false;
+  window.scrollTo(0, 0);
+  try { history.replaceState(null, '', '#' + p); } catch (e) { }
+  render();
+}
 /**
  * Zoom local de presentación de la malla (60–160 %).
  * Mantiene el centro visible sin alterar posiciones ni créditos académicos.
@@ -457,7 +508,13 @@ function onAct(act, d, el, ev) {
   const f = ui.inter;
   switch (act) {
     case 'tema-cambiar': if (typeof TemaVisual !== 'undefined') TemaVisual.alternar(); return render();
-    case 'nav': ev.preventDefault(); return go(d.p);
+    case 'nav': {
+      ev.preventDefault();
+      go(d.p);
+      const titulo = $('#view h1');
+      if (titulo) { titulo.tabIndex = -1; titulo.focus({ preventScroll: true }); }
+      return;
+    }
     case 'dem-sel': {
       // Sincronizar el detalle con la identificación junto a la gráfica.
       ui.demanda.seleccion=d.pos;
@@ -708,11 +765,39 @@ function onChange(k, el) {
   }
 }
 
+document.addEventListener('click', e => {
+  const navToggle = $('#cab-nav-boton');
+  if (e.target.closest('#cab-nav-boton')) {
+    const abrir = navToggle.getAttribute('aria-expanded') === 'false';
+    navToggle.setAttribute('aria-expanded', String(abrir));
+    $$('.nav .cab-desplegable').forEach(el => { el.open = abrir; });
+    $$('.cab-desplegable[open]:not(.nav .cab-desplegable)').forEach(el => { el.open = false; });
+    return;
+  }
+  if (!e.target.closest('.nav')) navToggle?.setAttribute('aria-expanded', 'false');
+  const navMovilAbierto = navToggle?.getAttribute('aria-expanded') === 'true';
+  $$('.cab-desplegable[open]').forEach(el => {
+    if (!el.contains(e.target) && !(navMovilAbierto && el.closest('.nav'))) el.open = false;
+  });
+});
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; onAct(el.dataset.act, el.dataset, el, e); });
 document.addEventListener('change', e => { const el = e.target.closest('[data-chg]'); if (el) onChange(el.dataset.chg, el); else if (e.target.id === 'file-in') onChange('import-file', e.target); else if(e.target.id === 'demanda-file') onChange('dem-import-file',e.target); });
 document.addEventListener('input', e => { const el = e.target.closest('[data-inp]'); if (el && el.dataset.inp === 'i-q') { ui.inter.q = el.value; render(); } });
 document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('filters')) ui.fopen = e.target.open; }, true);
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !ui.drawer) {
+    const desplegable = e.target.closest?.('.cab-desplegable[open]');
+    if (desplegable) {
+      desplegable.open = false;
+      return desplegable.querySelector('summary').focus();
+    }
+    const navToggle = $('#cab-nav-boton[aria-expanded="true"]');
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', 'false');
+      $$('.nav .cab-desplegable').forEach(el => { el.open = false; });
+      return navToggle.focus();
+    }
+  }
   if (e.key === 'Escape' && ui.drawer) { ui.drawer = null; return render(); }
   if (e.key === 'Escape' && ui.page === 'malla' && ui.malla.ampliado) {
     ui.malla.ampliado = false;
