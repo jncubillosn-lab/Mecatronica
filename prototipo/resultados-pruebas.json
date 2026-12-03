@@ -204,5 +204,34 @@
     "finalBrowserCommit": "bcf817cf22828323af177d9423f8d5048ff77517",
     "sourceAcademicCommit": "3024d4b49d5628e257869750a9db9aa649902388",
     "calculoDiferencialVisibleEnAmbas": true
+  },
+  "compactacion": {
+    "revision": "c343f034522f093b9ebe007ff5eb0f7c777ad0b6",
+    "orden": "Carrera, cantidad descendente y orden natural por asignatura, actividad y grupo",
+    "casos": [
+      {
+        "solicitados": 100,
+        "asignados": 100,
+        "gruposAntes": 45,
+        "grupos": 22,
+        "cotaInferiorGrupos": 22,
+        "horariosAntes": 10,
+        "horarios": 9
+      },
+      {
+        "solicitados": 130,
+        "asignados": 120,
+        "gruposAntes": 63,
+        "grupos": 26,
+        "cotaInferiorGrupos": 26,
+        "horariosAntes": 19,
+        "horarios": 14
+      }
+    ],
+    "vistaMovilVerificada": true,
+    "exportacionVerificadaEnPruebaDeInterfaz": {
+      "agrupada": 84,
+      "individual": 720
+    }
   }
 }
