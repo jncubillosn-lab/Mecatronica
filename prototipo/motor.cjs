@@ -74,33 +74,40 @@ const GestorEngine = (function engine(){
    return {keys:traverse(0,[],[]),limited};
   }
   const groupUse=Object.fromEntries(active.map(c=>[c,new Set(requirements[c].flatMap(a=>a.keys))]));
-  function trial(run,cohort){
+  function trial(run,cohort,packing=0,pool=null,quotas=upper){
    let seed=(run+1)*17389;
    const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
    const stock={...capacity},assigned=Object.fromEntries(ids.map(c=>[c,0]));
+   const initialStock=pool?Object.fromEntries(Object.entries(capacity).filter(([key])=>pool.has(key))):capacity;
+   const limit=Math.min(bound,Object.values(quotas).reduce((n,x)=>n+x,0));
    const allocations=new Map(),blocked=new Set();
    let limited=false,total=0;
-   while(total<bound){
-    const waiting=active.filter(c=>assigned[c]<upper[c]&&!blocked.has(c))
+   while(total<limit){
+    const waiting=active.filter(c=>assigned[c]<quotas[c]&&!blocked.has(c))
       .sort((a,b)=>assigned[a]/N[a]-assigned[b]/N[b]||(run%2?b.localeCompare(a):a.localeCompare(b)));
     if(!waiting.length)break;
     const career=waiting[0];
     const competitors=waiting.slice(1);
     const competes=k=>competitors.some(c=>groupUse[c].has(k));
-    const rank=k=>cohort?stock[k]+(competes(k)?0:10)+rnd()*(run?16:.01):stock[k]/capacity[k]+rnd()*(run?1.2:.01);
-    const next=timetable(requirements[career],stock,rank);
+    const rank=k=>{
+     if(!cohort)return stock[k]/capacity[k]+rnd()*(run?1.2:.01);
+     const reused=stock[k]<capacity[k];
+     return stock[k]+(competes(k)?0:10)+rnd()*(run?16:.01)+(reused?packing:0);
+    };
+    const allowed=pool?requirements[career].map(a=>({...a,keys:a.keys.filter(k=>Object.hasOwn(initialStock,k))})):requirements[career];
+    const next=timetable(allowed,stock,rank);
     limited||=next.limited;
     if(!next.keys?.length){blocked.add(career);continue;}
     const keys=next.keys.sort();
-    const free=Math.min(upper[career]-assigned[career],bound-total,...keys.map(k=>stock[k]));
+    const free=Math.min(quotas[career]-assigned[career],limit-total,...keys.map(k=>stock[k]));
     // Reserve a proportional share in any group also needed by another
     // waiting career. Always make progress, even for a one-seat group.
     const share=keys.filter(competes).reduce((batch,k)=>{
-     const need=upper[career]-assigned[career];
-     const competing=competitors.filter(c=>groupUse[c].has(k)).reduce((sum,c)=>sum+upper[c]-assigned[c],0);
+     const need=quotas[career]-assigned[career];
+     const competing=competitors.filter(c=>groupUse[c].has(k)).reduce((sum,c)=>sum+quotas[c]-assigned[c],0);
      return Math.min(batch,Math.max(1,Math.ceil(stock[k]*need/(need+competing))));
     },free);
-    const count=cohort?share:1;
+    const count=cohort?(packing && run%3===2?free:share):1;
     const id=JSON.stringify([career,keys]);
     if(!allocations.has(id))allocations.set(id,{career,keys,count:0});
     allocations.get(id).count+=count;
@@ -113,14 +120,127 @@ const GestorEngine = (function engine(){
    return {assigned,total,allocations:[...allocations.values()],used,minRatio,stock,limited};
   }
   const restarts=options.restarts||8;
-  let best=trial(0,true);
-  const retain=out=>{
+  const moreCompact=(a,b)=>a.physicalCount<b.physicalCount||
+   (a.physicalCount===b.physicalCount&&a.allocations.length<b.allocations.length);
+  function summarizePlan(plan){
+   return {...plan,physicalCount:Object.keys(plan.used).length};
+  }
+  let best=summarizePlan(trial(0,true));
+  const contenders=[];
+  const retain=plan=>{
+   const out=summarizePlan(plan);
+   contenders.push(out);
    if(out.total>best.total||
       (out.total===best.total&&(out.minRatio>best.minRatio||
-       (out.minRatio===best.minRatio&&out.allocations.length<best.allocations.length))))best=out;
+       (out.minRatio===best.minRatio&&moreCompact(out,best)))))best=out;
   };
   for(let run=1;run<restarts;run++)retain(trial(run,true));
   for(let run=0;run<restarts&&best.total<bound;run++)retain(trial(run,false));
+  for(let run=0;run<restarts;run++){
+   // Favor groups already in the plan, including groups shared across careers.
+   retain(trial(run,true,[20,50,100][run%3]));
+  }
+
+  /**
+   * Eliminate one physical group or one timetable by reassigning its
+   * students in batches. Failed attempts are discarded in their entirety.
+   * Each successful attempt keeps exactly the same coverage per career.
+   */
+  function removeAndRefill(plan,discard,closedGroup,reversed){
+   const stock={...plan.stock};
+   const allowed=new Set(Object.keys(plan.used).filter(k=>k!==closedGroup));
+   const allocations=plan.allocations.filter(a=>!discard.includes(a)).map(a=>({...a}));
+   const debt=Object.fromEntries(active.map(c=>[c,0]));
+   for(const a of discard){
+    debt[a.career]+=a.count;
+    for(const k of a.keys)stock[k]+=a.count;
+   }
+   const availableStock=Object.fromEntries([...allowed].map(k=>[k,stock[k]]));
+   const refillOrder=reversed?[...active].reverse():active;
+   const capacityFor=a=>Math.min(...a.keys.map(k=>availableStock[k]));
+   for(const career of refillOrder){
+    while(debt[career]>0){
+     const current=allocations.filter(a=>a.career===career&&capacityFor(a)>0)
+      .sort((a,b)=>capacityFor(b)-capacityFor(a))[0];
+     let target=current;
+     if(!target&&closedGroup){
+      const trial=timetable(requirements[career],availableStock,k=>availableStock[k]+(capacity[k]>availableStock[k]?50:0));
+      if(trial.keys?.length){
+       target={career,keys:trial.keys.sort(),count:0};
+       allocations.push(target);
+      }
+     }
+     if(!target)return null;
+     const count=Math.min(debt[career],capacityFor(target));
+     target.count+=count;
+     debt[career]-=count;
+     for(const k of target.keys){availableStock[k]-=count;stock[k]-=count;}
+    }
+   }
+   const used=Object.fromEntries([...allowed].filter(k=>capacity[k]>stock[k]).map(k=>[k,capacity[k]-stock[k]]));
+   return summarizePlan({...plan,stock,used,allocations});
+  }
+  // The sum of per-activity capacity bounds is valid because a physical
+  // group belongs to a single activity and subject. Time conflicts can
+  // force the plan to use more groups than this necessary minimum.
+  function minimumGroups(assigned){
+   let lower=0;
+   for(const entries of shared.values()){
+    let need=entries.reduce((n,x)=>n+assigned[x.c],0);
+    const options=[...new Set(entries.flatMap(x=>x.a.keys))].map(k=>capacity[k]).sort((a,b)=>b-a);
+    for(const seats of options){
+     if(need<=0)break;
+     lower++;
+     need-=seats;
+    }
+   }
+   return lower;
+  }
+  function compact(candidate){
+   const physicalLowerBound=minimumGroups(candidate.assigned);
+   for(let pass=0;pass<3;pass++){
+    const before=candidate;
+    if(candidate.physicalCount>physicalLowerBound){
+     const candidates=Object.keys(candidate.used).sort((a,b)=>candidate.used[a]-candidate.used[b]||a.localeCompare(b));
+     for(const key of candidates){
+      if(!candidate.used[key]||candidate.physicalCount===physicalLowerBound)continue;
+      const discard=candidate.allocations.filter(a=>a.keys.includes(key));
+      const alt=removeAndRefill(candidate,discard,key,false)||removeAndRefill(candidate,discard,key,true);
+      if(alt&&moreCompact(alt,candidate))candidate=alt;
+     }
+    }
+    for(const a of [...candidate.allocations].sort((a,b)=>a.count-b.count)){
+     // Accepted refills create fresh allocation objects. Match by identity
+     // of career + timetable so we can continue through the saved order.
+     const target=candidate.allocations.find(b=>a.career===b.career&&JSON.stringify(a.keys)===JSON.stringify(b.keys));
+     if(!target)continue;
+     const alt=removeAndRefill(candidate,[target],null,false);
+     if(alt&&moreCompact(alt,candidate))candidate=alt;
+    }
+    if(before===candidate)break;
+   }
+   return candidate;
+  }
+  const alternatives=contenders.filter(p=>p.total===best.total&&p.minRatio===best.minRatio)
+   .sort((a,b)=>a.physicalCount-b.physicalCount||a.allocations.length-b.allocations.length);
+  const examined=new Set();
+  for(const plan of alternatives){
+   if(examined.size>=6)break;
+   const identity=JSON.stringify(Object.keys(plan.used).sort());
+   if(examined.has(identity))continue;
+   examined.add(identity);
+   const candidate=compact(plan);
+   retain(candidate);
+   // Repack the retained groups from scratch. This can combine timetables
+   // that cannot be merged by moving one cohort at a time.
+   if(candidate.total){
+    const pool=new Set(Object.keys(candidate.used));
+    for(let run=0;run<3*restarts;run++)retain(trial(run,true,[0,35,80][run%3],pool,candidate.assigned));
+   }
+  }
+  const physicalLowerBound=minimumGroups(best.assigned);
+  best.allocations.sort((a,b)=>ids.indexOf(a.career)-ids.indexOf(b.career)||
+   b.count-a.count||JSON.stringify(a.keys).localeCompare(JSON.stringify(b.keys),"es",{numeric:true}));
   const pending=active.filter(c=>best.assigned[c]<N[c]).map(career=>{
    const req=requirements[career];
    const exhausted=req.filter(a=>available(a.keys,best.stock)===0).map(a=>({code:a.code,kind:a.kind}));
@@ -129,7 +249,7 @@ const GestorEngine = (function engine(){
    return {career,reason:remaining.limited?"limite":remaining.keys?"redistribucion":"cruces",requirements:[]};
   });
   const {stock,limited,...solution}=best;
-  const result={...solution,demand:N,upperBound:bound,diagnostics,pending,searchLimited:limited||pending.some(p=>p.reason==="limite"),certified:best.total===bound,method:"Asignación por cohortes con cupos compartidos, reinicios deterministas y respaldo individual"};
+  const result={...solution,demand:N,upperBound:bound,physicalLowerBound,diagnostics,pending,searchLimited:limited||pending.some(p=>p.reason==="limite"),certified:best.total===bound,method:"Asignación por cohortes con cupos compartidos y compactación de grupos y horarios"};
   const errors=validate(db,changes,result);if(errors.length)throw Error("Validación de asignación: "+errors.join("; "));return result;
  }
  function validate(db,changes,result){

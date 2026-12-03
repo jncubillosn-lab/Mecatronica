@@ -13,6 +13,12 @@ Este directorio es experimental y no cambia el contrato de `datos/programas/*/ac
 - El informe identifica pares de grupos, no el número real de estudiantes afectados por cruces curriculares fuera de primer semestre. Alternativas automáticas: desplazamientos de 1–3 horas, no optimización exhaustiva ni creación de grupos. Comparación con demanda constante.
 - El sitio principal permanece sin modificaciones. La vista de evaluación sirve el HTML de esta rama fijado a un commit mediante un visor externo de archivos públicos de GitHub. Desde el HTML descargado funcionan las seis funciones experimentales; las vistas anteriores requieren servir el repositorio por HTTP para cargar sus recursos y sus contratos.
 
+## Orden y compactación del plan
+
+El motor prioriza la cobertura y el equilibrio entre carreras. Entre planes equivalentes busca usar menos grupos físicos y, a igualdad de grupos, menos horarios distintos. Busca reutilizar grupos ya abiertos y prueba redistribuciones que conservan la cobertura por carrera. La suma de los mínimos de grupos por asignatura y actividad es una cota inferior por capacidad para esa cobertura. Alcanzarla certifica el mínimo de grupos físicos. La cantidad de horarios distintos se reporta como el mejor resultado encontrado por la búsqueda.
+
+El plan se ordena por carrera y de mayor a menor número de estudiantes, con numeración independiente por carrera. Los grupos se ordenan por asignatura, actividad y número. El CSV agrupado contiene una fila por grupo de cada horario y un rango consecutivo de estudiantes. El CSV detallado conserva una fila por estudiante y grupo.
+
 ## Vistas anteriores y propuestas
 
 La consulta reutiliza Inicio, Interferencias, Asignaturas, Grupos, Horarios, Mapa de calor, Demanda y Prerrequisitos. Usa como referencia los contratos ARQ-01 recuperados en `main` (`3024d4b49d56`), complementados en memoria por grupos identificables de la base experimental, sin deducir nuevas agrupaciones de actividades. La copia de la propuesta aplica los horarios y cierres con correspondencia verificable. Los cupos parciales y el departamento por grupo se consultan en Diagnóstico y propuestas.

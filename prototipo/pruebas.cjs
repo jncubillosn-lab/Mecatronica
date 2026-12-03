@@ -24,3 +24,19 @@ const conflictDB=[{career:"mecanica",name:"Mecánica",courses:[1,2].map(n=>({
 const conflict=E.solve(conflictDB,{}, {mecanica:1});
 assert.equal(conflict.total,0);
 assert.equal(conflict.pending[0].reason,"cruces");
+
+assert.equal(sharedShortage.physicalCount,26);
+assert.equal(sharedShortage.physicalLowerBound,26);
+assert.ok(sharedShortage.allocations.length<=14);
+assert.equal(cohort.physicalCount,22);
+assert.equal(cohort.physicalLowerBound,22);
+assert.ok(cohort.allocations.length<=10);
+for (const r of [cohort,sharedShortage]) {
+ const order=r.allocations.map(a=>a.career);
+ assert.deepEqual(order,[...order].sort());
+ for(const career of ["mecanica","mecatronica"]){
+  const counts=r.allocations.filter(a=>a.career===career).map(a=>a.count);
+  assert.deepEqual(counts,[...counts].sort((a,b)=>b-a));
+ }
+ assert.deepEqual(E.validate(db,{},r),[]);
+}
