@@ -11,11 +11,9 @@
 .planeacion .schedule strong{font-size:12px;display:block;text-align:center;padding:4px}
 .planeacion .timecol span{position:absolute;left:5px;font-size:10px;color:var(--muted);transform:translateY(-50%)}
 .planeacion .block small{font-size:9px;color:inherit}
-.planeacion .block.research,.planeacion .block.meeting,.planeacion .block.other{background:#315d51;border-color:#75c0a5}
 .planeacion .legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:7px 0}
 .planeacion .file-label input{max-width:270px}
 .planeacion .dashboard .panel{margin:0}
-.planeacion .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 .planeacion .shortage-note{margin:10px 0}
 .planeacion .career-plan h4{margin:0}
 .planeacion .career-plan .course summary{display:grid;grid-template-columns:1fr auto auto;gap:10px}
@@ -42,3 +40,46 @@
 .planeacion .block.unavailable{background:var(--heat-soft);border-color:var(--heat)}
 .planeacion .block.research,.planeacion .block.meeting,.planeacion .block.other{background:var(--ok-soft);border-color:var(--ok)}
 .planeacion .block.available{background:var(--cb-soft);border-color:var(--cb)}
+
+/* UNI-UI-01 / TONO-01: la tipología colorea la asignatura; los resultados
+   usan los mismos estados semánticos que las vistas académicas. */
+.planeacion{min-width:0}
+.planeacion .section-head h1{font-family:var(--serif);margin:0 0 .35rem}
+.planeacion .panel{padding:clamp(.85rem,2vw,1.25rem);margin:1rem 0;min-width:0}
+.planeacion .panel h3{margin:0 0 .75rem}
+.planeacion .metric{padding:.75rem 1rem;min-width:0}
+.planeacion .metric .num{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.25}
+.planeacion .metric small{display:block;margin-top:.3rem;color:var(--ink2)}
+.planeacion .metric.ok{border-inline-start:3px solid var(--ok)}
+.planeacion .metric.heat{border-inline-start:3px solid var(--heat)}
+.planeacion .metric.ok strong{color:var(--ok)}
+.planeacion .metric.heat strong{color:var(--heat)}
+.planeacion .table-wrap{max-width:100%;margin:.75rem 0;border:1px solid var(--line);border-radius:var(--radius);overflow:auto}
+.planeacion table{width:100%;border-collapse:collapse;font-size:.9rem}
+.planeacion :is(td,th){padding:.65rem .8rem;text-align:start;vertical-align:top;line-height:1.45}
+.planeacion th{background:var(--surface2);color:var(--ink);font-weight:700}
+.planeacion td{border-top:1px solid var(--line)}
+.planeacion tbody tr:hover{background:var(--surface2)}
+.planeacion :is(td,th).num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.planeacion td .tag{white-space:normal;display:inline-block}
+.planeacion td .btn{white-space:nowrap}
+.planeacion .plan-activity{display:block;color:var(--ink2);margin-top:.2rem}
+.planeacion .plan-subjects{display:flex;flex-wrap:wrap;gap:.4rem .6rem;list-style:none;padding:0;margin:0}
+.planeacion .plan-subjects .asig-etiqueta{display:inline-block}
+.planeacion .dashboard{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:1rem}
+.planeacion .notice,.planeacion [role="status"],.planeacion [role="alert"]{background:var(--surface2);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:8px;padding:.75rem 1rem}
+.planeacion [role="alert"]{border-inline-start-color:var(--heat)}
+.planeacion .notice .check{display:flex;align-items:center;gap:.5rem;margin-top:.55rem}
+.planeacion .legend span::before{content:"";display:inline-block;width:.65rem;height:.65rem;margin-inline-end:.35rem;border-radius:2px;background:var(--accent)}
+.planeacion .legend-unavailable::before{background:var(--heat)}
+.planeacion .legend-other::before{background:var(--ok)}
+.planeacion .legend-available::before{background:var(--cb)}
+.planeacion .plan-empty{padding:.55rem 0}
+#guardar-dialog .table-wrap{max-height:45vh}
+@media(max-width:760px){
+ .planeacion .dashboard{grid-template-columns:minmax(0,1fr)}
+ .planeacion .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .planeacion :is(td,th){padding:.55rem .65rem}
+ #planeacion-primer article:has(.shortage-note) table{min-width:44rem}
+}
+@media(max-width:360px){.planeacion .metrics{grid-template-columns:minmax(0,1fr)}}

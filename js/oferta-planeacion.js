@@ -22,7 +22,7 @@ const OfertaPlaneacion = (() => {
   const courses=[...new Set([...posiciones.keys(),...oferta.keys()])].map(code=>{
    const o=oferta.get(code), ps=posiciones.get(code)||[], p=ps[0];
    return {
-    code,name:o?.nombre||p.nombre,semesters:[...new Set(ps.map(x=>x.semestre))],
+    code,name:o?.nombre||p.nombre,component:p?.componente||"",semesters:[...new Set(ps.map(x=>x.semestre))],
     first:ps.some(x=>x.semestre===1&&['B','C'].includes(x.componente)&&x.caracter==='obl'),
     activities:(o?.actividades||[]).map(a=>({kind:tipo(a),name:a.nombre,groups:a.grupos.map(g=>{
      const meta=g.planeacion;
