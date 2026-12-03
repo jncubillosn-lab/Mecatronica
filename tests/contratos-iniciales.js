@@ -19,7 +19,7 @@ assert.deepEqual(Object.keys(programas.fuentes).sort(), ids.sort());
 const esperado = {
  agricola:[66,61,0,0], civil:[66,60,0,0], electrica:[65,54,0,0],
  electronica:[63,56,23,93], industrial:[67,49,34,20],
- mecanica:[59,58,32,111], quimica:[72,63,29,54], sistemas:[96,55,0,0]
+ mecanica:[59,58,59,417], quimica:[72,63,29,54], sistemas:[96,55,0,0]
 };
 const ofertaDocumentada = new Set(['electronica','industrial','mecanica','quimica']);
 for(const id of ids){
@@ -148,16 +148,28 @@ for(const r of mecanica.requisitos.prerrequisitos){
 }
 const gruposMecanica=mecanica.oferta.flatMap(a=>a.actividades.flatMap(t=>t.grupos));
 assert.equal(mecanica.procedencia.oferta.periodo,null);
-assert.equal(new Set(mecanica.oferta.map(o=>o.codigoAsignatura)).size,32);
+assert.equal(new Set(mecanica.oferta.map(o=>o.codigoAsignatura)).size,59);
 assert.equal(mecanica.oferta.filter(o=>o.periodo==='2027-1').length,29);
 assert.deepEqual(mecanica.oferta.filter(o=>o.periodo==='2026-2').map(o=>o.codigoAsignatura).sort(),
-  ['2016506','2017266','2024045']);
-assert.equal(gruposMecanica.length,121);
-assert.equal(gruposMecanica.filter(g=>g.horarios.length===0).length,3);
+  ['1000001-B','1000002-B','1000003-B','1000004-B','1000005-B','1000006-B','1000007-B','1000013-B','1000017-B','1000018-B','1000019-B','1000020-B','1000021-B','1000024-B','1000044-B','1000045-B','1000046-B','1000047-B','1000052-B','1000053-B','2015702','2015703','2015734','2015970','2016506','2017266','2024045']);
+assert.equal(gruposMecanica.length,634);
+assert.equal(gruposMecanica.filter(g=>g.horarios.length===0).length,34);
 assert.equal(mecanica.agrupaciones.filter(g=>g.analizable!==false).length,80);
-assert.equal(mecanica.agrupaciones.filter(g=>g.analizable===false).length,31);
+assert.equal(mecanica.agrupaciones.filter(g=>g.analizable===false).length,337);
 assert.deepEqual(mecanica.exclusionesAgrupacion.map(x=>x.codigoAsignatura).sort(),
   ['2015942','2017262','2017266','2017274','2017293']);
+const ofertaComun = leer('datos/programas/mecatronica/academico.json').oferta;
+for (const codigo of ['1000003-B','1000004-B','1000006-B','1000005-B','1000007-B','1000017-B','1000018-B','1000019-B','1000021-B','1000020-B','2015702','2015703','1000044-B','1000045-B','1000049-B','1000046-B','1000050-B','1000052-B','1000053-B','1000047-B','1000051-B','1000002-B','1000001-B','2015970','1000024-B','1000013-B','2015734']) {
+  const destino = mecanica.oferta.find(o => o.codigoAsignatura === codigo);
+  const fuente = ofertaComun.find(o => o.codigoAsignatura === codigo);
+  assert.deepEqual(destino.actividades, fuente.actividades, codigo + ' conserva todos sus grupos y franjas');
+  assert.notEqual(destino.periodo, '2027-1');
+}
+for (const [i, posicion] of mecanica.malla.filter(p => p.componente === 'N').entries()) {
+  assert.equal(posicion.codigoAsignatura, `${1000044 + i}-B`);
+  const consultas = mecanica.agrupaciones.filter(g => g.posicionId === posicion.id);
+  assert(consultas.length > 0 && consultas.every(g => g.analizable === false));
+}
 const transferencia=mecanica.oferta.find(o=>o.codigoAsignatura==='2017262');
 assert.equal(transferencia.actividades.flatMap(a=>a.grupos).find(g=>g.id==='1M').cuposDisponibles,9);
 const electronica=mecanica.oferta.find(o=>o.codigoAsignatura==='2017260');
