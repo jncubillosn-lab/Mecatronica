@@ -9,12 +9,12 @@ const GestorEngine = (function engine(){
   const groups={},courses={},careers={};
   for(const d of db){careers[d.career]={name:d.name,first:d.courses.filter(c=>c.first).map(c=>c.code),courses:d.courses};
    for(const c of d.courses){const course=courses[c.code]??={code:c.code,name:c.name,activities:{},careers:[],semesters:{}};course.careers.push(d.career);course.semesters[d.career]=c.semesters;
-    for(const a of c.activities){const ac=course.activities[a.kind]??={kind:a.kind,name:a.name,keys:[]};for(const g of a.groups){if(!ac.keys.includes(g.key))ac.keys.push(g.key);if(!groups[g.key]){const p=changes[g.key]||{};groups[g.key]={...g,...p,code:c.code,course:c.name,kind:a.kind,professors:g.professors,slots:p.slots||g.slots,capacity:p.capacity??g.capacity??null,department:p.department??g.department};}}}
+    for(const a of c.activities){const ac=course.activities[a.kind]??={kind:a.kind,name:a.name,keys:[],keysByCareer:{}};const eligible=ac.keysByCareer[d.career]??=[];for(const g of a.groups){if(!g.consultOnly&&!eligible.includes(g.key))eligible.push(g.key);if(!ac.keys.includes(g.key))ac.keys.push(g.key);if(!groups[g.key]){const p=changes[g.key]||{};groups[g.key]={...g,...p,code:c.code,course:c.name,kind:a.kind,professors:g.professors,slots:p.slots||g.slots,capacity:p.capacity??g.capacity??null,department:p.department??g.department};}}}
    }
   }return {groups,courses,careers};
  }
  const residual=g=>g.capacity===null?0:Math.max(0,g.capacity-(g.enrolled??0));
- const usable=g=>g&&!g.consultOnly&&g.slots.length>0&&g.slots.every(validSlot)&&!g.slots.some((a,i)=>g.slots.slice(i+1).some(b=>overlaps(a,b)))&&residual(g)>0;
+ const usable=g=>g&&g.slots.length>0&&g.slots.every(validSlot)&&!g.slots.some((a,i)=>g.slots.slice(i+1).some(b=>overlaps(a,b)))&&residual(g)>0;
  // Demand is allocated in cohorts. Single-seat search is a fallback when cohort
  // allocation leaves coverage below the known capacity bound.
  function solve(db,changes,demand,options={}){
@@ -24,8 +24,8 @@ const GestorEngine = (function engine(){
   const groups=m.groups;
   const capacity=Object.fromEntries(Object.values(groups).map(g=>[g.key,residual(g)]));
   const requirements=Object.fromEntries(ids.map(c=>[c,m.careers[c].first.flatMap(code=>{
-   const acts=Object.values(m.courses[code]?.activities||{});
-   return acts.length?acts.map(a=>({code,kind:a.kind,offered:a.keys.length,keys:a.keys.filter(k=>usable(groups[k]))})):[{code,kind:"?",offered:0,keys:[]}];
+   const acts=Object.values(m.courses[code]?.activities||{}).filter(a=>Object.hasOwn(a.keysByCareer,c));
+   return acts.length?acts.map(a=>({code,kind:a.kind,offered:a.keys.length,keys:a.keysByCareer[c].filter(k=>usable(groups[k]))})):[{code,kind:"?",offered:0,keys:[]}];
   })]));
   const requirementId=a=>a.code+"|"+a.kind;
   const available=(keys,stock)=>keys.reduce((sum,k)=>sum+stock[k],0);
@@ -249,12 +249,13 @@ const GestorEngine = (function engine(){
    return {career,reason:remaining.limited?"limite":remaining.keys?"redistribucion":"cruces",requirements:[]};
   });
   const {stock,limited,...solution}=best;
-  const result={...solution,demand:N,upperBound:bound,physicalLowerBound,diagnostics,pending,searchLimited:limited||pending.some(p=>p.reason==="limite"),certified:best.total===bound,method:"Asignación por cohortes con cupos compartidos y compactación de grupos y horarios"};
+  const capacityUsed=Object.fromEntries(Object.keys(best.used).map(k=>[k,{initial:capacity[k],estimated:groups[k].estimated===true}]));
+  const result={...solution,capacityUsed,demand:N,upperBound:bound,physicalLowerBound,diagnostics,pending,searchLimited:limited||pending.some(p=>p.reason==="limite"),certified:best.total===bound,method:"Asignación por cohortes con cupos compartidos y compactación de grupos y horarios"};
   const errors=validate(db,changes,result);if(errors.length)throw Error("Validación de asignación: "+errors.join("; "));return result;
  }
  function validate(db,changes,result){
-  const m=model(db,changes),use={},counts={},errors=[];for(const a of result.allocations||[]){const career=m.careers[a.career];if(!career||!Number.isInteger(a.count)||a.count<=0){errors.push("Asignación inválida");continue;}const gs=a.keys.map(k=>m.groups[k]);if(gs.some(g=>!usable(g))){errors.push("Grupo no utilizable");continue;}
-   const expected=career.first.flatMap(code=>Object.values(m.courses[code]?.activities||{}).map(x=>code+"|"+x.kind)).sort(),actual=gs.map(g=>g.code+"|"+g.kind).sort();if(JSON.stringify(expected)!==JSON.stringify(actual))errors.push("Actividades incompletas");if(gs.some((g,i)=>gs.slice(i+1).some(h=>intersect(g.slots,h.slots))))errors.push("Cruce");counts[a.career]=(counts[a.career]||0)+a.count;for(const k of a.keys)use[k]=(use[k]||0)+a.count;}
+  const m=model(db,changes),use={},counts={},errors=[];for(const a of result.allocations||[]){const career=m.careers[a.career];if(!career||!Number.isInteger(a.count)||a.count<=0){errors.push("Asignación inválida");continue;}const gs=a.keys.map(k=>m.groups[k]);if(gs.some(g=>!usable(g)||!m.courses[g.code].activities[g.kind].keysByCareer[a.career]?.includes(g.key))){errors.push("Grupo no utilizable");continue;}
+   const expected=career.first.flatMap(code=>Object.values(m.courses[code]?.activities||{}).filter(x=>Object.hasOwn(x.keysByCareer,a.career)).map(x=>code+"|"+x.kind)).sort(),actual=gs.map(g=>g.code+"|"+g.kind).sort();if(JSON.stringify(expected)!==JSON.stringify(actual))errors.push("Actividades incompletas");if(gs.some((g,i)=>gs.slice(i+1).some(h=>intersect(g.slots,h.slots))))errors.push("Cruce");counts[a.career]=(counts[a.career]||0)+a.count;for(const k of a.keys)use[k]=(use[k]||0)+a.count;}
   for(const [k,n] of Object.entries(use))if(n>residual(m.groups[k]))errors.push("Cupo excedido "+k);for(const [c,n] of Object.entries(result.demand||{}))if((counts[c]||0)>n||(counts[c]||0)!==result.assigned[c])errors.push("Demanda "+c);return [...new Set(errors)];
  }
  function professorList(m,extras,results){const out={};for(const g of Object.values(m.groups))for(const name of g.professors){const id=norm(name);const p=out[id]??={id,name,groups:[],hours:0,assigned:0,knownEnrolled:0,unknownGroups:0,capacity:0,extras:extras[id]||[]};p.groups.push(g);p.hours+=g.slots.reduce((a,s)=>a+(minutes(s.end)-minutes(s.start))/60,0);p.capacity+=g.capacity;p.assigned+=results?.used?.[g.key]||0;if(g.enrolled===null)p.unknownGroups++;else p.knownEnrolled+=g.enrolled;}return Object.values(out).sort((a,b)=>a.name.localeCompare(b.name,"es"));}

@@ -2,7 +2,7 @@
 
 Cada oferta declara su periodo cuando la fuente lo informa. Véase la [programación departamental 2027-1](#6-programación-departamental-2027-1) para Mecánica y Mecatrónica y la [revisión de agrupaciones de 2026-2](AGRUPACIONES-OFERTA-2026.md) para las ofertas de ese periodo.
 
-**Estado vigente:** 1.2.1. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
+**Estado vigente:** 1.2.2. Esta guía documenta la preparación académica por programa sin modificar ARQ-01 ni el lector web.
 
 ## 1. Propiedad y ubicación
 
@@ -129,3 +129,5 @@ en la malla. Mecánica y Mecatrónica incorporan las opciones comprobadas en los
 En la versión de esquema 1, los grupos de oferta pueden incluir el objeto opcional `planeacion`. Contiene `cuposTotales` e `inscritos` como enteros no negativos o nulos, `periodo`, `fuente` y una `clave` física compartida para desduplicar el mismo grupo entre carreras. `departamento` es opcional. Un cupo desconocido conserva el grupo y sus horarios. El campo previo `cuposDisponibles` conserva su significado y su vigencia. La simulación con cupos históricos es explícita y nunca modifica el contrato.
 
 El cotejo con la programación departamental del 20 de noviembre de 2026 enriqueció 127 grupos físicos existentes. Para verificar integridad, al retirar exclusivamente `planeacion` deben recuperarse los contratos originales sin diferencias en ninguna colección.
+
+En la simulación de primer semestre, Cálculo Diferencial (`1000004-B`) y Programación de Computadores (`2015734`) usan 20 cupos estimados por grupo de Bogotá sin capacidad confirmada. La simulación admite horarios históricos de Bogotá de estas dos asignaturas, incluidos los registros históricos de Mecánica marcados solo para consulta. Los grupos sin horario y los de otras sedes quedan fuera del cálculo. La elegibilidad de cada carrera se calcula aparte y el cupo físico se comparte cuando corresponde.
