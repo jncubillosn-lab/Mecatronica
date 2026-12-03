@@ -22,6 +22,17 @@ class EntradaAcademica {
       throw new Error('Contrato académico JSON no reconocido');
     }
     this.datos = datos;
+    // Una capacidad confirmada complementa la oferta. Cero es un dato
+    // válido; null y la ausencia del objeto representan información faltante.
+    for (const curso of datos.oferta) for (const actividad of curso.actividades || [])
+      for (const grupo of actividad.grupos || []) {
+        const p = grupo.planeacion;
+        if (p === undefined) continue;
+        const contador = n => n === null || Number.isSafeInteger(n) && n >= 0;
+        if (!p || !contador(p.cuposTotales) || !contador(p.inscritos) ||
+            !p.periodo || !p.fuente || !p.clave)
+          throw new Error('Metadatos de planeación inválidos en ' + curso.codigoAsignatura + ' / ' + grupo.id);
+      }
     this.posiciones = new Map(datos.malla.map(p => [p.id, p]));
     if (this.posiciones.size !== datos.malla.length) {
       throw new Error('Identificadores duplicados en la malla normalizada');

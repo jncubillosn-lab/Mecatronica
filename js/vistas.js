@@ -798,3 +798,10 @@ function drawEdges() {
   svg.innerHTML = out;
 }
 
+
+/** Una sola ruta reúne el análisis por asignatura y la edición de sus grupos. */
+function pageOferta(){
+ const grupos=Boolean(ui.ofertaGrupos);
+ const contenido=(grupos?pageGrupos():pageAsig()).replace(/<h1>[^<]*<\/h1>/,'<h1>Asignaturas y grupos</h1>');
+ return '<div class="row oferta-selector"><button class="btn" data-act="oferta-datos" aria-pressed="'+!grupos+'">Análisis por asignatura</button><button class="btn" data-act="oferta-grupos" aria-pressed="'+grupos+'">Consultar y editar grupos</button></div>'+contenido;
+}
